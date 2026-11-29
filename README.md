@@ -31,6 +31,7 @@ vibe-k12/
 │   ├── sudu.json       # 路程·时间·速度（竖版 3:4，89.3s，课本 P79–P80）
 │   ├── dong.json       # 「冬」字演变（竖版 3:4，69.7s，汉字/节气）
 │   ├── xue.json       # 「雪」字演变（竖版 3:4，70.3s，汉字/冬天，含落雪与接雪化水动画）
+│   ├── daxue.json    # 大雪节气 + 「兆」字演变（竖版 3:4，97.4s，含裂纹生长动画）
 │   └── xiangyu.json    # 相遇问题（竖版 3:4，超出课本，练习用）
 ├── engine/
 │   ├── build.py        # 主流程（配音→时间轴→渲染→混音→编码）
@@ -63,6 +64,7 @@ vibe-k12/
 | `out/sudu/sudu.mp4` | 路程·时间·速度（人教版四上 P79–P80 · 竖版 3:4 · 童趣主题 · 含竞走演示） | 89.3s | `content/sudu.json` |
 | `out/dong/dong.mp4` | 「冬」字演变（汉字/节气 · 竖版 3:4 · 童趣主题 · 楷体→甲骨→金文→小篆） | 69.7s | `content/dong.json` |
 | `out/xue/xue.mp4` | 「雪」字演变（汉字/冬天 · 竖版 3:4 · 童趣主题 · 落雪 + 接雪化水动画） | 70.3s | `content/xue.json` |
+| `out/daxue/daxue.mp4` | 大雪节气 + 《江雪》+ 瑞雪民俗 + 「兆」字演变（竖版 3:4 · 裂纹生长动画） | 97.4s | `content/daxue.json` |
 
 ## 跑一条片子
 
@@ -128,14 +130,14 @@ cd vibe-k12
 | `compare` | 左右两栏对比 | `left{title,items[]}` `right{...}` |
 | `timeline` | 横轴四节点，可高亮 | `points[]` `active` `badge` `fact` |
 | `ritual` | 左标题 + 右三步流程 | `title` `steps[{n,t}]` |
-| `food` | 圆角卡片（3~4 张），图标 + 名称 + 说明 | `title` `items[{e,n,d}]` `note` |
+| `food` | 圆角卡片（3~4 张），字符或图标 + 名称 + 说明；`items[].icon` 挂简笔画 | `title` `items[{e|icon,n,d}]` `note` |
 | `table` | 成绩表：表头 + 数据行，可高亮；`rows[].icon` 给首列挂简笔画 | `title` `cols[]` `rows[{cells[],hl,icon}]` `note` |
 | `formula` | 三词公式，逐块落下，每项带释义 | `a` `b` `c` `op` `ca` `cb` `cc` `note` |
 | `motion` | 路面 + 小车匀速行驶 + 时间/路程/速度实时读数 | `v` `path` `tMax` `unitT` `unitD` `title` `note` |
 | `ratio` | 关系三角：路程在顶，速度×时间在下，三个变形公式 | `top` `left` `right` `formulas[]` `note` |
 | `race` | 竞走演示（竖版专用）：三条跑道 + 顶部 0–280 米距离尺 + 小人头顶实时米数 | `title` `len` `tMax` `lanes[{icon,name,t,d,color}]` `note` |
 | `meet` | 相遇演示（竖版专用）：两人相向匀速前进 + 合走进度条 + 相遇闪光 | `title` `len` `v1` `v2` `n1` `n2` `sumText` |
-| `glyph` | 字形演变（竖版专用）：朝代标签 + 白卡内大字/线稿字形 + 注释条目；线稿收在 `GLYPHS` 表 | `era` `glyph`(`kaishu`/`jiagu`/`jinwen`/`xiaozhuan`/`xuejiagu`/`xuejinwen`/`xuexiaozhuan`) `char` `pinyin` `tone` `notes[]` `snow` `anim`(`catch`) |
+| `glyph` | 字形演变（竖版专用）：朝代标签 + 白卡内大字/线稿字形 + 注释条目；线稿收在 `GLYPHS` 表 | `era` `glyph`(`kaishu`/`jiagu`/`jinwen`/`xiaozhuan`/`xuejiagu`/`xuejinwen`/`xuexiaozhuan`/`zhaoxiaozhuan`) `char` `pinyin` `tone` `notes[]` `snow` `anim`(`catch`/`crack`) |
 | `card` | 结尾知识卡（定格收藏）：序号条目 + 脚注 | `title` `items[]` `foot` |
 | `outro` | 结尾三行 + 落款印章 | `lines[]` `tag` |
 
@@ -176,9 +178,9 @@ K12 片子最常见的败笔是"文字很多、图形很少"：念起来都对�
 7. **每期 1–2 个图形动画**。入场弹出、淡入淡出不算动画；每期至少要有 1–2 个"由时间驱动、画面状态真的会变"的图形动作（雪花循环飘落、雪花落手化成水滴、动物沿跑道位移、相遇进度条增长等）。整期只有静态卡片堆叠的片子不合格。
 
 配套写法：
-- 表格类场景直接在 `content/*.json` 里写 `rows[].icon = "rabbit" / "squirrel" / "monkey" / "walker" / "plane" / "sound" / "light" / "van" / "car" / "clock"`，首列会自动挂图。
+- 表格类场景直接在 `content/*.json` 里写 `rows[].icon = "rabbit" / "squirrel" / "monkey" / "walker" / "plane" / "sound" / "light" / "van" / "car" / "clock" / "snowman" / "tanghulu" / "fire" / "porridge" / "skate" / "fisherman"`，首列会自动挂图。
 - 运动类场景用 `race`（多主体同场竞赛）或 `motion` / `meet`（单主体沿路移动）；时间一律随时间线性推进，别用缓入缓出，否则"匀速"会被画成变速。
-- 字形类场景用 `glyph`；`snow:true` 开背景落雪，`anim:"catch"` 开"雪花落手 → 融水滴落"。动画位置必须由 local 时间的纯函数算出，保证可任意跳帧重渲。
+- 字形类场景用 `glyph`；`snow:true` 开背景落雪，`anim:"catch"` 开"雪花落手 → 融水滴落"，`anim:"crack"` 开龟甲裂纹逐条生长。动画位置必须由 local 时间的纯函数算出，保证可任意跳帧重渲。
 
 ## 视觉设计规范（本机实测结论）
 

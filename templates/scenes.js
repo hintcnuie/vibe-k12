@@ -73,6 +73,14 @@
       <path d="M70 222 Q100 212 130 222 T190 222 T230 222"/>
       <path d="M84 246 Q114 236 144 246 T204 246"/>
       <path d="M100 268 Q130 258 160 268 T210 268"/>`,
+    /* 兆 · 小篆：三个卜形（比金文多一个卜） */
+    zhaoxiaozhuan: `
+      <line x1="226" y1="70" x2="226" y2="230"/>
+      <line x1="206" y1="130" x2="244" y2="130"/>
+      <line x1="158" y1="100" x2="158" y2="220"/>
+      <line x1="136" y1="130" x2="176" y2="130"/>
+      <line x1="96" y1="110" x2="96" y2="216"/>
+      <line x1="76" y1="138" x2="114" y2="138"/>`,
     /* 雪 · 小篆：雨字头 + 彗（两枝竹枝）+ 下手形三横带弯尾 */
     xuexiaozhuan: `
       <line x1="90" y1="34" x2="210" y2="34"/>
@@ -401,7 +409,7 @@
         <div class="fd-title">${p_.title || ''}</div>
         <div class="fd-cards">${cards.map(c => `
           <div class="fd-card">
-            <div class="fd-icon">${c.e}</div>
+            <div class="fd-icon">${c.icon ? `<i class="fd-ico">${window.ICONS[c.icon] || ''}</i>` : c.e}</div>
             <div class="fd-name">${c.n}</div>
             <div class="fd-desc">${c.d}</div>
           </div>`).join('')}
@@ -782,9 +790,22 @@
             <ellipse class="gl-drop" cx="150" cy="0" rx="7" ry="10"/>
           </svg>
         </div>` : '';
+      /* 裂纹生长：龟甲灼烧后或横或纵的裂纹逐条显现 */
+      const crackHtml = p_.anim === 'crack' ? `
+        <div class="gl-anim">
+          <svg viewBox="0 0 300 300">
+            <g stroke="currentColor" stroke-width="8" stroke-linecap="round" fill="none">
+              <line class="cr-l" x1="150" y1="60" x2="150" y2="240"/>
+              <line class="cr-l" x1="96" y1="104" x2="96" y2="216"/>
+              <line class="cr-l" x1="74" y1="128" x2="112" y2="128"/>
+              <line class="cr-l" x1="204" y1="104" x2="204" y2="216"/>
+              <line class="cr-l" x1="188" y1="132" x2="226" y2="132"/>
+            </g>
+          </svg>
+        </div>` : '';
       const el = mk('div', 'glyph', `
         <div class="gl-badge">${p_.era || ''}</div>
-        <div class="gl-card">${glyphHtml}${catchHtml}</div>
+        <div class="gl-card">${glyphHtml}${catchHtml}${crackHtml}</div>
         ${snowHtml}
         <div class="gl-notes">${notes.map(n =>
           `<div class="gl-note"><span class="gl-dot"></span><span>${n}</span></div>`).join('')}</div>`);
@@ -793,6 +814,7 @@
       const nts = [...el.querySelectorAll('.gl-note')];
       const flakeEls = [...el.querySelectorAll('.gl-flake')];
       const cf = el.querySelector('.gl-cf'), drop = el.querySelector('.gl-drop');
+      const crLines = [...el.querySelectorAll('.cr-l')];
       return {
         el, update(l) {
           badge.style.opacity = eo(l, 0, .6).toFixed(3);
@@ -819,6 +841,15 @@
             const pr2 = p(l, 2.2, 1.6);
             drop.setAttribute('cy', (180 + 70 * pr2).toFixed(1));
             drop.style.opacity = landed ? ei(l, 2.2, .5).toFixed(3) : 0;
+          }
+          if (crLines.length) {
+            const LEN = 180;
+            crLines.forEach((n, i) => {
+              const pr = p(l, .3 + i * .3, .7);
+              n.style.strokeDasharray = LEN;
+              n.style.strokeDashoffset = (LEN * (1 - pr)).toFixed(1);
+              n.style.opacity = pr > 0 ? 1 : 0;
+            });
           }
         }
       };

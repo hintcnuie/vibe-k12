@@ -541,3 +541,14 @@ body.portrait .subtitle{max-width:920px;font-size:25px;bottom:44px;line-height:1
 .gl-anim svg{width:380px;height:380px;}
 .gl-cf{color:var(--blue);}
 .gl-drop{fill:var(--blue);opacity:0;}
+.fd-ico{display:inline-flex;width:64px;height:64px;color:#fff;}
+.fd-ico svg{width:100%;height:100%;}
+
+/* 食物/卡片组：竖版改两列排布，卡片收窄 */
+body.portrait .fd-cards{flex-wrap:wrap;justify-content:center;gap:26px;max-width:900px;}
+body.portrait .fd-card{width:300px;padding:34px 22px 30px;}
+body.portrait .fd-icon{width:92px;height:92px;margin-bottom:18px;}
+body.portrait .fd-name{font-size:36px;}
+body.portrait .fd-desc{font-size:22px;}
+body.portrait .fd-title{font-size:56px;margin-bottom:36px;}
+body.portrait .fd-note{margin-top:36px;font-size:24px;}

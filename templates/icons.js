@@ -79,6 +79,51 @@
     clock: wrap(`
       <circle cx="50" cy="56" r="26"/>
       <path d="M50 40 v16 l11 7 M50 24 v-8 M42 16 h16"/>`),
+
+    /* 雪人：头尾两球 + 胡萝卜鼻 + 树枝手臂 */
+    snowman: wrap(`
+      <circle cx="50" cy="68" r="22"/>
+      <circle cx="50" cy="34" r="15"/>
+      <path d="M63 35 L79 38 L63 40 Z"/>
+      <circle cx="45" cy="32" r="1.6" fill="currentColor" stroke="none"/>
+      <circle cx="55" cy="32" r="1.6" fill="currentColor" stroke="none"/>
+      <path d="M28 64 L12 54 M72 64 L88 54"/>
+      <circle cx="50" cy="62" r="1.6" fill="currentColor" stroke="none"/>
+      <circle cx="50" cy="72" r="1.6" fill="currentColor" stroke="none"/>`),
+
+    /* 糖葫芦：竹签串五颗红果 */
+    tanghulu: wrap(`
+      <line x1="30" y1="92" x2="66" y2="16"/>
+      <circle cx="62" cy="24" r="9"/>
+      <circle cx="56" cy="39" r="9"/>
+      <circle cx="50" cy="54" r="9"/>
+      <circle cx="44" cy="69" r="9"/>
+      <circle cx="38" cy="84" r="9"/>`),
+
+    /* 火焰：篝火 */
+    fire: wrap(`
+      <path d="M50 16 q15 17 9 30 q10 -5 10 -16 q13 13 6 27 q-5 13 -25 13 q-20 0 -25 -13 q-7 -14 11 -27 q-2 11 9 16 q-7 -13 5 -30 Z"/>
+      <path d="M30 88 h40"/>`),
+
+    /* 热粥：碗 + 热气 */
+    porridge: wrap(`
+      <path d="M20 54 h60 a4 4 0 0 1 -4 10 h-52 a4 4 0 0 1 -4 -10 Z"/>
+      <path d="M28 66 q22 12 44 0"/>
+      <path d="M36 42 q4 -6 0 -12 M50 42 q4 -6 0 -12 M64 42 q4 -6 0 -12"/>`),
+
+    /* 冰鞋：靴筒 + 冰刀 */
+    skate: wrap(`
+      <path d="M18 66 h52 l14 8"/>
+      <path d="M24 66 v-18 l22 -6 16 12 14 6"/>
+      <path d="M30 48 l14 8 M40 44 l14 8"/>`),
+
+    /* 寒江独钓：小船 + 斗笠老翁 + 钓竿 */
+    fisherman: wrap(`
+      <path d="M20 70 h60 l-10 12 h-40 Z"/>
+      <circle cx="50" cy="38" r="9"/>
+      <path d="M36 34 q14 -14 28 0"/>
+      <path d="M50 47 v18"/>
+      <path d="M60 52 l14 -10"/>`),
   };
 
   window.ICONS = ICONS;
