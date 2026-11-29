@@ -137,6 +137,10 @@ def main():
         encoding="utf-8")
     for f in ("player.html", "style.css", "scenes.js", "icons.js"):
         shutil.copy2(ROOT / "templates" / f, out / f)
+    # 剧本专属素材（拓片字形、封面插图等），相对路径 assets/<id>/...
+    assets_src = ROOT / "assets" / meta["id"]
+    if assets_src.is_dir():
+        shutil.copytree(assets_src, out / "assets", dirs_exist_ok=True)
     print(f"■ 时间轴：{total:.2f}s（{int(round(total * fps))} 帧）")
 
     # ---------- 3. 混音 ----------

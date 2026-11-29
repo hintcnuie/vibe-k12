@@ -4,8 +4,8 @@
     "title": "大雪 · 瑞雪兆丰年",
     "subtitle": "二十四节气 · 汉字演变",
     "fps": 30,
-    "width": 1080,
-    "height": 1440,
+    "width": 1920,
+    "height": 1080,
     "theme": "kids",
     "lead_in": 0.8,
     "tail": 2.6,
@@ -27,7 +27,8 @@
         "title": "大雪",
         "sub": "鹅毛大雪，瑞雪兆丰年",
         "seal": "雪",
-        "corner": "节气 · 汉字"
+        "corner": "节气 · 汉字",
+        "art": "assets/cover-bear.png"
       }
     },
     {
@@ -83,9 +84,8 @@
       "narration": "这就是「瑞雪兆丰年」的「兆」。金文是卜兆之形：龟甲钻孔后灼烧，出现或横或纵的裂纹；中间一条线、两侧卜形都是裂纹，卜者据此判断吉凶。",
       "props": {
         "era": "金文 · 兆",
-        "glyph": "zhaojinwen",
+        "img": "assets/zhao-jinwen.png",
         "tone": "var(--blue)",
-        "anim": "crack",
         "snow": true,
         "notes": [
           "「兆」是卜兆之形",
@@ -100,7 +100,7 @@
       "narration": "小篆增加了一个「卜」字，比金文繁杂一些。",
       "props": {
         "era": "小篆 · 兆",
-        "glyph": "zhaoxiaozhuan",
+        "img": "assets/zhao-xiaozhuan.png",
         "tone": "var(--ink)",
         "snow": true,
         "notes": [

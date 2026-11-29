@@ -131,7 +131,8 @@
 
     /* 01 封面 */
     cover(p_) {
-      const el = mk('div', 'cover', `
+      const el = mk('div', 'cover' + (p_.art ? ' has-art' : ''), `
+        ${p_.art ? `<img class="cv-art" src="${p_.art}" alt="">` : ''}
         <div class="cv-kicker">${p_.kicker || ''}</div>
         <div class="cv-title"${p_.size ? ` style="font-size:${p_.size}px"` : ''}>${p_.title || ''}</div>
         <div class="cv-rule"></div>
@@ -140,7 +141,8 @@
         <div class="cv-corner">${p_.corner || ''}</div>`);
       const q = s => el.querySelector(s);
       const kicker = q('.cv-kicker'), title = q('.cv-title'),
-            rule = q('.cv-rule'), sub = q('.cv-sub'), seal = q('.cv-seal');
+            rule = q('.cv-rule'), sub = q('.cv-sub'), seal = q('.cv-seal'),
+            art = q('.cv-art');
       return {
         el, update(l) {
           kicker.style.opacity = eo(l, 0, .6).toFixed(3);
@@ -152,6 +154,12 @@
           const sp = eo(l, 1.75, .65);
           seal.style.opacity = (sp * .92).toFixed(3);
           seal.style.transform = `scale(${(1.14 - .14 * sp).toFixed(3)}) rotate(${(-7 + 7 * sp).toFixed(2)}deg)`;
+          if (art) {
+            /* 插图轻微上下漂浮（连续待机动画，位置由 local 时间纯函数算出） */
+            const ap = eo(l, 1.2, .8);
+            art.style.opacity = ap.toFixed(3);
+            art.style.transform = `translateY(${(Math.sin(l * 1.3) * 10 * ap).toFixed(1)}px)`;
+          }
         }
       };
     },
@@ -769,9 +777,11 @@
     glyph(p_) {
       const notes = p_.notes || [];
       const isChar = p_.glyph === 'kaishu';
-      const glyphHtml = isChar
-        ? `<div class="gl-char">${p_.char || '雪'}</div><div class="gl-py">${p_.pinyin || ''}</div>`
-        : `<svg class="gl-svg" viewBox="0 0 300 300">${GLYPHS[p_.glyph] || ''}</svg>`;
+      const glyphHtml = p_.img
+        ? `<img class="gl-img" src="${p_.img}" alt="">`
+        : isChar
+          ? `<div class="gl-char">${p_.char || '雪'}</div><div class="gl-py">${p_.pinyin || ''}</div>`
+          : `<svg class="gl-svg" viewBox="0 0 300 300">${GLYPHS[p_.glyph] || ''}</svg>`;
       /* 落雪花片：参数由序号推出，update 只按 local 时间算位置（纯函数，可跳帧） */
       const flakes = Array.from({ length: 12 }, (_, i) => ({
         x: (i * 89) % 100, period: 3.4 + (i % 5) * .7,
@@ -805,10 +815,12 @@
         </div>` : '';
       const el = mk('div', 'glyph', `
         <div class="gl-badge">${p_.era || ''}</div>
-        <div class="gl-card">${glyphHtml}${catchHtml}${crackHtml}</div>
-        ${snowHtml}
-        <div class="gl-notes">${notes.map(n =>
-          `<div class="gl-note"><span class="gl-dot"></span><span>${n}</span></div>`).join('')}</div>`);
+        <div class="gl-body">
+          <div class="gl-card">${glyphHtml}${catchHtml}${crackHtml}</div>
+          <div class="gl-notes">${notes.map(n =>
+            `<div class="gl-note"><span class="gl-dot"></span><span>${n}</span></div>`).join('')}</div>
+        </div>
+        ${snowHtml}`);
       el.style.setProperty('--gc', p_.tone || 'var(--ink)');
       const badge = el.querySelector('.gl-badge'), card = el.querySelector('.gl-card');
       const nts = [...el.querySelectorAll('.gl-note')];
@@ -817,17 +829,20 @@
       const crLines = [...el.querySelectorAll('.cr-l')];
       return {
         el, update(l) {
+          const portrait = isPortrait();
           badge.style.opacity = eo(l, 0, .6).toFixed(3);
           const cp = eo(l, .2, .85);
           card.style.opacity = cp.toFixed(3);
-          card.style.transform = `translateX(-50%) scale(${(0.9 + 0.1 * cp).toFixed(3)})`;
+          const sc = (0.9 + 0.1 * cp).toFixed(3);
+          card.style.transform = portrait ? `translateX(-50%) scale(${sc})` : `scale(${sc})`;
           nts.forEach((n, i) => rise(n, eo(l, 1.0 + i * .35, .7), 24));
           if (p_.snow) {
+            const W = window.innerWidth, H = window.innerHeight;
             flakeEls.forEach((elx, i) => {
               const f = flakes[i];
-              const cy = ((l / f.period + f.phase) % 1) * 1440;
-              const cx = f.x / 100 * 1080 + Math.sin(l * .9 + f.phase * 6.28) * f.sway;
-              const o = clamp01(cy / 120) * clamp01((1440 - cy) / 160);
+              const cy = ((l / f.period + f.phase) % 1) * H;
+              const cx = f.x / 100 * W + Math.sin(l * .9 + f.phase * 6.28) * f.sway;
+              const o = clamp01(cy / 120) * clamp01((H - cy) / 160);
               elx.style.opacity = (o * .9).toFixed(3);
               elx.style.transform = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px)`;
             });
