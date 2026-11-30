@@ -357,10 +357,53 @@ renderer: ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630)
 
 ### 精品线：Index TTS（本机自建网关，克隆童声）
 
-跑在 Windows 主机上的 `tts-gateway`（IndexTTS 2.5，CUDA），Mac 这边经局域网调 HTTP 接口。
-网关与 worker 由 Windows 侧的计划任务拉起，开工前先确认 `http://192.168.50.249:8080/health` 返回 `"ok": true`。
+TTS 能力由 Windows 主机上的 `tts-gateway`（IndexTTS 2.5，CUDA）以 **HTTP 服务**形式提供：
+网关本机进程和局域网内其他设备 / 其他服务，都通过同一个 HTTP 端口调用，调用方无需装模型或第三方依赖。
 
-剧本 `voice` 块写法：
+**服务地址**
+
+| 访问位置 | 地址 | 说明 |
+|---|---|---|
+| 网关本机 | `http://127.0.0.1:8080` | 在跑网关的 Windows 上直连 |
+| 局域网 | `http://192.168.50.249:8080` | 同网段任何设备 / 服务可调；监听 `0.0.0.0`，防火墙已放行 TCP 8080 |
+
+开工前先健康检查：`curl http://192.168.50.249:8080/health`，返回 `"ok": true` 即可。
+IP 由 DHCP 分配会漂移（曾从 `.246` 漂到 `.249`）：漂移后改调用方的 `TTS_BASE` 环境变量，或在路由器给网关主机做静态保留。
+
+**HTTP 端点**
+
+| 端点 | 方法 | 用途 |
+|---|---|---|
+| `/health` | GET | 各引擎可用性、device、运行时长 |
+| `/voices` | GET | 音色清单（引擎 + 说明） |
+| `/tts` | POST | 合成一句，返回 24kHz 单声道 16-bit WAV；响应头 `X-Engine / X-Voice / X-Duration / X-Cached` |
+| `/v1/audio/speech` | POST | OpenAI 兼容接口（`response_format` 只认 `wav` / `pcm16`） |
+| `/ui` | GET | 浏览器试听页 |
+
+**直接调 HTTP（任何语言、任何服务都能用）**
+
+```bash
+curl -X POST http://192.168.50.249:8080/tts \
+  -H "Content-Type: application/json" \
+  -d '{"text":"哇！你看那边，石头上真的有光！","voice":"boy_hero","speed":1.0}' \
+  --output line.wav
+```
+
+```python
+# 标准库 urllib，零第三方依赖；本机调用把 BASE 换成 http://127.0.0.1:8080
+import json, urllib.request
+
+BASE = "http://192.168.50.249:8080"
+req = urllib.request.Request(
+    BASE + "/tts",
+    data=json.dumps({"text": "大雪是二十四节气中的第二十一个节气",
+                     "voice": "news_f"}).encode("utf-8"),
+    headers={"Content-Type": "application/json"})
+wav = urllib.request.urlopen(req, timeout=300).read()
+open("line.wav", "wb").write(wav)
+```
+
+工程内已封装好这条通道：`engine/tts_index.py`。剧本 `voice` 块这样选音色：
 
 ```json
 "voice": { "engine": "index", "name": "news_f",
@@ -381,7 +424,7 @@ renderer: ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630)
 - `speed`：语速倍率，0.5~2.0；`duration_factor`：时长因子，>1 变慢（对不齐时长时用）。
 - 网关**不支持** edge 那套 `rate` / `pitch`；情绪走 `emotion` 字段（8 维向量，见网关 README）。
 - 网关出 24kHz 单声道 16-bit WAV，`build.py` 统一重采样到工程 44.1kHz 单声道，混音管线无需改动。
-- 网关地址用环境变量 `TTS_BASE` 覆盖。IP 由 DHCP 分配会漂移：漂移后改环境变量，或在路由器里给网关主机做静态绑定。
+- 网关地址用环境变量 `TTS_BASE` 覆盖（本机 / 局域网切换、IP 漂移时改这个）。
 - 单卡 GPU 串行排队，长句合成 3~8 秒；接口超时上限设的 300 秒，断连会自动重试 2 次。
 - `mock_tone` 是测试音，成片不要选。
 
