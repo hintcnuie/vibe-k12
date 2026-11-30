@@ -259,6 +259,85 @@
       };
     },
 
+    /* 02c 黄道圆盘：圆 → 十字四分 → 12 月 → 24 节气，24 名按黄经落位 */
+    terms_circle(p_) {
+      /* 从春分（0°，正上方）起顺时针；card=二分二至 */
+      const TERMS = [
+        ["春分", 1], ["清明", 0], ["谷雨", 0],
+        ["立夏", 0], ["小满", 0], ["芒种", 0],
+        ["夏至", 1],
+        ["小暑", 0], ["大暑", 0],
+        ["立秋", 0], ["处暑", 0], ["白露", 0],
+        ["秋分", 1],
+        ["寒露", 0], ["霜降", 0],
+        ["立冬", 0], ["小雪", 0], ["大雪", 0],
+        ["冬至", 1],
+        ["小寒", 0], ["大寒", 0],
+        ["立春", 0], ["雨水", 0], ["惊蛰", 0]
+      ];
+      const CX = 300, CY = 300, R = 205, LR = 252;
+      const rad = i => i * 15 * Math.PI / 180;
+      const pt = (r, i) => [CX + r * Math.sin(rad(i)), CY - r * Math.cos(rad(i))];
+
+      const diam = [0, 90, 180, 270];                       // 十字两条直径
+      const m12 = [30, 60, 120, 150, 210, 240, 300, 330];   // 四分之一再三等分
+      const m24 = [15, 45, 75, 105, 135, 165, 195, 225, 255, 285, 315, 345]; // 再二分
+
+      const spokes = arr => arr.map(a => {
+        const i = Math.round(a / 15);
+        const [x2, y2] = pt(R, i);
+        return `<line class="tc-spoke" x1="${CX}" y1="${CY}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+      }).join('');
+
+      const labHtml = TERMS.map(([name, card], i) => {
+        const [lx, ly] = pt(LR, i);
+        return `<text class="tc-lab${card ? ' card' : ''}" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}">${name}</text>`;
+      }).join('');
+
+      const degHtml = [[0, '0°'], [6, '90°'], [12, '180°'], [18, '270°']].map(([i, t]) => {
+        const [dx, dy] = pt(R - 24, i);
+        return `<text class="tc-deg" x="${dx.toFixed(1)}" y="${dy.toFixed(1)}">${t}</text>`;
+      }).join('');
+
+      const el = mk('div', 'tc', `
+        <div class="tc-head">${p_.head || '黄道二十四节气圆盘'}</div>
+        <div class="tc-dial">
+          <svg class="tc-svg" viewBox="0 0 600 600">
+            <circle class="tc-ring" cx="${CX}" cy="${CY}" r="${R}"></circle>
+            <g class="tc-diam">${spokes(diam)}</g>
+            <g class="tc-m12">${spokes(m12)}</g>
+            <g class="tc-m24">${spokes(m24)}</g>
+            <circle class="tc-hub" cx="${CX}" cy="${CY}" r="30"></circle>
+            <text class="tc-hub-t" x="${CX}" y="${CY}">节气</text>
+            ${labHtml}
+            ${degHtml}
+          </svg>
+        </div>`);
+
+      const ring = el.querySelector('.tc-ring');
+      const diamG = el.querySelector('.tc-diam');
+      const spokes12 = [...el.querySelectorAll('.tc-m12 .tc-spoke')];
+      const spokes24 = [...el.querySelectorAll('.tc-m24 .tc-spoke')];
+      const labNodes = [...el.querySelectorAll('.tc-lab')];
+      const hub = el.querySelector('.tc-hub'), hubT = el.querySelector('.tc-hub-t');
+
+      return {
+        el, update(l) {
+          ring.style.opacity = ei(l, 0, .9).toFixed(3);
+          diamG.style.opacity = ei(l, .55, 1.0).toFixed(3);
+          spokes12.forEach((n, i) => n.style.opacity = eo(l, 1.5 + i * .1, .6).toFixed(3));
+          spokes24.forEach((n, i) => n.style.opacity = eo(l, 2.3 + i * .08, .6).toFixed(3));
+          labNodes.forEach((n, i) => {
+            const pr = eo(l, 3.1 + i * .055, .7);
+            n.style.opacity = pr.toFixed(3);
+            n.style.transform = `scale(${(.9 + .1 * pr).toFixed(3)})`;
+          });
+          hub.style.opacity = ei(l, 1.2, .6).toFixed(3);
+          hubT.style.opacity = ei(l, 1.3, .6).toFixed(3);
+        }
+      };
+    },
+
     /* 03 陈述 */
     statement(p_) {
       const lines = p_.lines || [];
@@ -306,9 +385,10 @@
     /* 05 引文 */
     quote(p_) {
       const lines = p_.lines || [];
+      const bodyStyle = p_.font ? `style="font-size:${p_.font}px;"` : '';
       const el = mk('div', 'quote-wrap', `
         <div class="q-rule"></div>
-        <div class="q-body">${lines.map(t => `<div class="q-line">${t}</div>`).join('')}</div>
+        <div class="q-body" ${bodyStyle}>${lines.map(t => `<div class="q-line">${t}</div>`).join('')}</div>
         <div class="q-source">——${p_.source || ''}</div>`);
       const rule = el.querySelector('.q-rule');
       const ls = [...el.querySelectorAll('.q-line')];

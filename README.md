@@ -32,6 +32,7 @@ vibe-k12/
 │   ├── dong.json       # 「冬」字演变（竖版 3:4，69.7s，汉字/节气）
 │   ├── xue.json       # 「雪」字演变（竖版 3:4，70.3s，汉字/冬天，含落雪与接雪化水动画）
 │   ├── daxue.json     # 大雪节气 + 「兆」字演变（横版 16:9 · B站，97.4s，拓片贴图）
+│   ├── jieqi.json     # 二十四节气的由来（横版 16:9 · B站，192.4s，黄道圆盘 24 格动画，Index 童音 boy_hero）
 │   └── xiangyu.json    # 相遇问题（竖版 3:4，超出课本，练习用）
 ├── assets/             # 剧本专属素材（拓片字形、封面插图），按 id 分目录
 │   └── daxue/          # 兆字金文/小篆/楷书拓片、封面角色插图
@@ -68,6 +69,7 @@ vibe-k12/
 | `out/dong/dong.mp4` | 「冬」字演变（汉字/节气 · 竖版 3:4 · 童趣主题 · 楷体→甲骨→金文→小篆） | 69.7s | `content/dong.json` |
 | `out/xue/xue.mp4` | 「雪」字演变（汉字/冬天 · 竖版 3:4 · 童趣主题 · 落雪 + 接雪化水动画） | 70.3s | `content/xue.json` |
 | `out/daxue/daxue.mp4` | 大雪节气 + 《江雪》+ 瑞雪民俗 + 「兆」字演变（横版 16:9 · B站 · 拓片贴图 + 封面插图漂浮） | 97.4s | `content/daxue.json` |
+| `out/jieqi/jieqi.mp4` | 二十四节气的由来（横版 16:9 · B站 · 黄道圆盘 24 格动画 · Index TTS 真人童音 boy_hero · 节气歌竖排） | 192.4s | `content/jieqi.json` |
 
 ## 跑一条片子
 
@@ -127,13 +129,14 @@ cd vibe-k12
 | `cover` | 封面大标题 + 印章（可选 `size` 覆盖字号，长标题防换行）；`art` 挂右侧插图，带轻微上下漂浮 | `kicker` `title` `sub` `seal` `corner` `size` `art` |
 | `seasons_pie` | 大圆切成四块披萨扇形，逐块旋转生长，末块描红弧 | `head` `items[{t,s}]` `active` |
 | `seasons` | 四个圆环并列（早期版，保留兼容） | `items[{t,s}]` `active` |
+| `terms_circle` | 黄道圆盘：圆环 → 十字四分 → 12 月辐条 → 24 节气辐条逐条生长，24 个节气名按黄经落位，二分二至（春分/夏至/秋分/冬至）描红 | `head` |
 | `statement` | 两行大字陈述 + 脚注 | `lines[]` `foot` |
 | `bigchar` | 超大单字 + 拼音 + 释义 + 对照条目 | `char` `pinyin` `gloss` `pairs[{k,v}]` |
-| `quote` | 竖排引文 + 出处 | `lines[]` `source` |
+| `quote` | 竖排引文 + 出处；`lines[]` 每列为一句（≤7 字防自动折列），`font` 可覆盖竖排字号 | `lines[]` `source` `font` |
 | `compare` | 左右两栏对比 | `left{title,items[]}` `right{...}` |
 | `timeline` | 横轴四节点，可高亮 | `points[]` `active` `badge` `fact` |
 | `ritual` | 左标题 + 右三步流程 | `title` `steps[{n,t}]` |
-| `food` | 圆角卡片（3~4 张），字符或图标 + 名称 + 说明；`items[].icon` 挂简笔画 | `title` `items[{e|icon,n,d}]` `note` |
+| `food` | 圆角卡片（3~5 张），字符或图标 + 名称 + 说明；`items[].icon` 挂简笔画 | `title` `items[{e|icon,n,d}]` `note` |
 | `table` | 成绩表：表头 + 数据行，可高亮；`rows[].icon` 给首列挂简笔画 | `title` `cols[]` `rows[{cells[],hl,icon}]` `note` |
 | `formula` | 三词公式，逐块落下，每项带释义 | `a` `b` `c` `op` `ca` `cb` `cc` `note` |
 | `motion` | 路面 + 小车匀速行驶 + 时间/路程/速度实时读数 | `v` `path` `tMax` `unitT` `unitD` `title` `note` |
