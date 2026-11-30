@@ -20,6 +20,7 @@ import soundfile as sf
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "engine"))
 import tts_edge      # noqa: E402
+import tts_index     # noqa: E402
 import bgm           # noqa: E402
 import render        # noqa: E402
 
@@ -53,6 +54,13 @@ def synth(text, dst_wav, voice_cfg):
              "--text", text, "--out", str(mp3),
              "--voice", voice_cfg.get("name", "zf_xiaobei"),
              "--speed", str(voice_cfg.get("speed", 1.0))])
+    elif eng == "index":
+        tts_index.synth(
+            text, str(mp3),
+            voice=voice_cfg.get("name", tts_index.DEFAULT_VOICE),
+            speed=voice_cfg.get("speed", 1.0),
+            duration_factor=voice_cfg.get("duration_factor", 1.0),
+            emotion=voice_cfg.get("emotion"))
     else:
         raise SystemExit(f"未知配音引擎：{eng}")
     run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3),

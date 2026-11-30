@@ -38,6 +38,7 @@ vibe-k12/
 ├── engine/
 │   ├── build.py        # 主流程（配音→时间轴→渲染→混音→编码）
 │   ├── tts_edge.py     # edge-tts 配音（在线合成，少年音）
+│   ├── tts_index.py    # Index TTS 网关配音（克隆童声精品线）
 │   ├── tts_kokoro.py   # Kokoro 离线配音（断网兜底）
 │   ├── bgm.py          # 程序化配乐（五声音阶，零版权）
 │   ├── render.py       # Playwright 逐帧截图
@@ -117,7 +118,7 @@ cd vibe-k12
 - `narration`：这一屏的旁白。**场景时长 = 旁白时长 + pad**，自动算时间轴，不用手调。
 - `pad`：旁白说完后多停留几秒，给画面呼吸。
 - 不写 `narration` 时用 `dur` 指定固定秒数。
-- 换配音引擎：`"engine": "kokoro"`，`name` 改成 `zf_xiaobei` 之类（见下）。
+- 换配音引擎：`"engine": "index"`（克隆童声，见下）或 `"engine": "kokoro"`，`name` 改成对应音色。
 
 ## 可用的场景模板
 
@@ -353,6 +354,42 @@ renderer: ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630)
 | 低沉男声 | `zh-CN-YunjianNeural` | `--pitch=-8Hz` |
 
 注意：免费端点**没有童声** `zh-CN-XiaoshuangNeural`（Azure 付费专属）。
+
+### 精品线：Index TTS（本机自建网关，克隆童声）
+
+跑在 Windows 主机上的 `tts-gateway`（IndexTTS 2.5，CUDA），Mac 这边经局域网调 HTTP 接口。
+网关与 worker 由 Windows 侧的计划任务拉起，开工前先确认 `http://192.168.50.249:8080/health` 返回 `"ok": true`。
+
+剧本 `voice` 块写法：
+
+```json
+"voice": { "engine": "index", "name": "news_f",
+           "speed": 1.0, "duration_factor": 1.0 }
+```
+
+| 音色 | 用途 |
+|---|---|
+| `boy_hero` | 真人小男孩·正义感强，短句有力（男主首选） |
+| `hero_boy` | 早期合成种子，音色偏电（对比用） |
+| `girl_real` | 真人小女孩·语气稳（女主） |
+| `girl_jie` | 真人小孩姐·更俏、语速偏快 |
+| `news_f` | 新闻主播女声·播报腔（科普旁白，默认） |
+| `villain_m` | 低沉男声·纪录片旁白（反派） |
+
+参数与注意：
+
+- `speed`：语速倍率，0.5~2.0；`duration_factor`：时长因子，>1 变慢（对不齐时长时用）。
+- 网关**不支持** edge 那套 `rate` / `pitch`；情绪走 `emotion` 字段（8 维向量，见网关 README）。
+- 网关出 24kHz 单声道 16-bit WAV，`build.py` 统一重采样到工程 44.1kHz 单声道，混音管线无需改动。
+- 网关地址用环境变量 `TTS_BASE` 覆盖。IP 由 DHCP 分配会漂移：漂移后改环境变量，或在路由器里给网关主机做静态绑定。
+- 单卡 GPU 串行排队，长句合成 3~8 秒；接口超时上限设的 300 秒，断连会自动重试 2 次。
+- `mock_tone` 是测试音，成片不要选。
+
+命令行自检：
+
+```bash
+.venv/bin/python engine/tts_index.py "大雪是二十四节气中的第二十一个节气" out.wav --voice news_f
+```
 
 ### 兜底：Kokoro-82M（完全离线）
 
