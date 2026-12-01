@@ -33,6 +33,7 @@ vibe-k12/
 │   ├── xue.json       # 「雪」字演变（竖版 3:4，70.3s，汉字/冬天，含落雪与接雪化水动画）
 │   ├── daxue.json     # 大雪节气 + 「兆」字演变（横版 16:9 · B站，97.4s，拓片贴图）
 │   ├── jieqi.json     # 二十四节气的由来（横版 16:9 · B站，192.4s，黄道圆盘 24 格动画，Index 童音 boy_hero）
+│   ├── dianci.json    # 电磁铁与电磁起重机（横版 16:9 · B站，~224s，通电吸起/断电掉落演示 + 拼装步骤，Index 童音 boy_hero）
 │   └── xiangyu.json    # 相遇问题（竖版 3:4，超出课本，练习用）
 ├── assets/             # 剧本专属素材（拓片字形、封面插图），按 id 分目录
 │   └── daxue/          # 兆字金文/小篆/楷书拓片、封面角色插图
@@ -70,6 +71,7 @@ vibe-k12/
 | `out/xue/xue.mp4` | 「雪」字演变（汉字/冬天 · 竖版 3:4 · 童趣主题 · 落雪 + 接雪化水动画） | 70.3s | `content/xue.json` |
 | `out/daxue/daxue.mp4` | 大雪节气 + 《江雪》+ 瑞雪民俗 + 「兆」字演变（横版 16:9 · B站 · 拓片贴图 + 封面插图漂浮） | 97.4s | `content/daxue.json` |
 | `out/jieqi/jieqi.mp4` | 二十四节气的由来（横版 16:9 · B站 · 黄道圆盘 24 格动画 · Index TTS 真人童音 boy_hero · 节气歌竖排） | 192.4s | `content/jieqi.json` |
+| `out/dianci/dianci.mp4` | 电磁铁与电磁起重机（横版 16:9 · B站 · 通电吸起/断电掉落演示 · 五步拼装流程 · Index TTS 真人童音 boy_hero） | ~224s | `content/dianci.json` |
 
 ## 跑一条片子
 
@@ -145,6 +147,7 @@ cd vibe-k12
 | `meet` | 相遇演示（竖版专用）：两人相向匀速前进 + 合走进度条 + 相遇闪光 | `title` `len` `v1` `v2` `n1` `n2` `sumText` |
 | `glyph` | 字形演变：朝代标签 + 白卡内字形 + 注释条目；线稿收在 `GLYPHS` 表，也可用 `img` 挂真实拓片/字形图（横版左图右注，竖版上下排布） | `era` `img` 或 `glyph`(`kaishu`/`jiagu`/`jinwen`/`xiaozhuan`/`xuejiagu`/`xuejinwen`/`xuexiaozhuan`/`zhaoxiaozhuan`) `char` `pinyin` `tone` `notes[]` `snow` `anim`(`catch`/`crack`) |
 | `card` | 结尾知识卡（定格收藏）：序号条目 + 脚注 | `title` `items[]` `foot` |
+| `magnet` | 电磁铁演示：电池 + 开关 + 线圈铁芯，前半段通电吸起回形针、后半段断电掉落，状态徽章随时间切换 | `title` |
 | `outro` | 结尾三行 + 落款印章 | `lines[]` `tag` |
 
 要加新模板：在 `templates/scenes.js` 里加一个函数，返回 `{el, update(local,dur)}`，

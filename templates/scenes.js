@@ -950,6 +950,79 @@
       };
     },
 
+    /* 17 电磁铁演示：电池 + 开关 + 线圈铁芯，通电吸起回形针，断电掉落 */
+    magnet(p_) {
+      const clips = [0, 1, 2, 3, 4].map(i => ({ x: 540 + i * 36 }));
+      const el = mk('div', 'mg', `
+        <div class="mg-title">${p_.title || '通电吸起 · 断电落下'}</div>
+        <div class="mg-status"></div>
+        <svg class="mg-svg" viewBox="0 0 1200 640">
+          <g class="mg-wires" fill="none" stroke="var(--ink-2)" stroke-width="4" stroke-linecap="round">
+            <path class="mg-w1" d="M260 300 L330 252 L560 196"/>
+            <path class="mg-w2" d="M640 396 L640 470 L260 470 L260 400"/>
+          </g>
+          <g class="mg-batt">
+            <rect x="90" y="300" width="170" height="100" rx="16" fill="#fff" stroke="var(--ink-2)" stroke-width="3"/>
+            <line x1="175" y1="300" x2="175" y2="400" stroke="var(--line)" stroke-width="2"/>
+            <text x="132" y="362" class="mg-txt" text-anchor="middle">+</text>
+            <text x="218" y="362" class="mg-txt" text-anchor="middle">−</text>
+          </g>
+          <g class="mg-switch">
+            <circle cx="330" cy="252" r="8" fill="var(--ink-2)"/>
+            <circle cx="392" cy="252" r="8" fill="var(--ink-2)"/>
+            <line class="mg-lever" x1="330" y1="252" x2="392" y2="252"
+                  stroke="var(--ink-2)" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <ellipse class="mg-glow" cx="600" cy="396" rx="100" ry="24" fill="var(--red)" opacity="0"/>
+          <rect class="mg-core" x="572" y="170" width="56" height="230" rx="12"
+                fill="#DCE7F0" stroke="var(--ink-2)" stroke-width="3"/>
+          <g class="mg-coil" stroke="#C07A4A" stroke-width="7" stroke-linecap="round">
+            ${Array.from({ length: 8 }, (_, k) =>
+              `<line x1="560" y1="${(196 + k * 26).toFixed(0)}" x2="640" y2="${(212 + k * 26).toFixed(0)}"/>`).join('')}
+          </g>
+          <g class="mg-clips">
+            ${clips.map(c => `<g class="mg-clip" data-x="${c.x}" transform="translate(${c.x},508)">
+              <rect x="-13" y="-18" width="26" height="36" rx="9" fill="none"
+                    stroke="var(--ink-2)" stroke-width="4"/>
+              <line x1="-5" y1="-10" x2="-5" y2="10" stroke="var(--ink-2)" stroke-width="3"/>
+            </g>`).join('')}
+          </g>
+          <line class="mg-ground" x1="470" y1="540" x2="730" y2="540" stroke="var(--line)" stroke-width="3"/>
+          <text class="mg-cap" x="600" y="592" text-anchor="middle">线圈绕在铁芯上，就是电磁铁探头</text>
+        </svg>`);
+      const title = el.querySelector('.mg-title');
+      const status = el.querySelector('.mg-status');
+      const lever = el.querySelector('.mg-lever');
+      const glow = el.querySelector('.mg-glow');
+      const core = el.querySelector('.mg-core');
+      const clipEls = [...el.querySelectorAll('.mg-clip')];
+      const ATT = 396, REST = 508;
+      return {
+        el, update(l, D) {
+          title.style.opacity = eo(l, 0, .6).toFixed(3);
+          const mid = Math.max(1.2, (D || 6) * 0.55);
+          const on = l < mid;
+          status.textContent = on ? '通电 · 有磁性' : '断电 · 失磁性';
+          status.classList.toggle('on', on);
+          const ang = on ? 0 : -28;
+          lever.setAttribute('transform', `rotate(${ang} 330 252)`);
+          glow.style.opacity = on ? (eo(l, .4, .5) * 0.22).toFixed(3) : 0;
+          core.style.stroke = on ? 'var(--red)' : 'var(--ink-2)';
+          clipEls.forEach((c, i) => {
+            let y;
+            if (on) {
+              const rise = eo(l, .3 + i * .05, .7);
+              y = REST - (REST - ATT) * rise;
+            } else {
+              const fall = p(l, mid, .7);
+              y = ATT + (REST - ATT) * fall;
+            }
+            c.setAttribute('transform', `translate(${c.dataset.x},${y.toFixed(1)})`);
+          });
+        }
+      };
+    },
+
     /* 16 知识卡：结尾定格，方便家长截图收藏 */
     card(p_) {
       const items = p_.items || [];

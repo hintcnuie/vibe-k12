@@ -265,10 +265,10 @@ body{ -webkit-font-smoothing:antialiased; }
 /* ---------- 12 公式 ---------- */
 .fm{position:absolute;inset:0;display:flex;flex-direction:column;
   align-items:center;justify-content:center;}
-.fm-grid{display:grid;grid-template-columns:250px 76px 250px 76px 250px;
+.fm-grid{display:grid;grid-template-columns:300px 76px 300px 76px 300px;
   align-items:center;justify-items:center;row-gap:22px;}
 .fm-term{font-family:var(--serif);font-size:92px;color:var(--ink);
-  letter-spacing:.06em;line-height:1.1;}
+  letter-spacing:.06em;line-height:1.1;white-space:nowrap;}
 .fm-term.t0{color:var(--red);}
 .fm-op{font-family:var(--serif);font-size:72px;color:var(--ink-2);}
 .fm-op.o0{font-size:64px;}
@@ -323,6 +323,21 @@ body{ -webkit-font-smoothing:antialiased; }
   border:1.5px solid var(--line);border-radius:999px;padding:11px 24px;}
 .ra-f.f0{border-color:var(--red);color:var(--red);}
 .ra-note{font-family:var(--sans);font-size:23px;color:var(--mute);margin-top:22px;}
+
+/* ---------- 17 电磁铁演示 ---------- */
+.mg{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;}
+.mg-title{font-family:var(--serif);font-size:44px;color:var(--ink);
+  letter-spacing:.12em;margin-bottom:18px;}
+.mg-status{position:absolute;top:150px;right:13%;font-family:var(--sans);
+  font-size:30px;letter-spacing:.16em;padding:12px 28px;border-radius:999px;
+  border:2px solid var(--line);color:var(--mute);background:#fff;}
+.mg-status.on{border-color:var(--red);color:var(--red);background:#FFF0EE;}
+.mg-svg{width:1100px;height:587px;}
+.mg-txt{font-family:var(--sans);font-size:30px;fill:var(--ink-2);
+  text-anchor:middle;dominant-baseline:central;}
+.mg-cap{font-family:var(--sans);font-size:24px;fill:var(--mute);
+  letter-spacing:.1em;text-anchor:middle;}
 
 /* ---------- 字幕 ---------- */
 .subtitle{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);
