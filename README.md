@@ -457,6 +457,52 @@ open("line.wav", "wb").write(wav)
 实测（Intel Mac，CPU）：5.16 秒音频约 6 秒算完（含 3 秒模型加载），≈1 倍实时。
 童声化：`ffmpeg -i in.wav -af "rubberband=pitch=1.12" out.wav`
 
+## 配图素材：本地 SVG 矢量化服务
+
+做片子需要插图（教材图标、零件示意、纹样/印章、位图重绘成可编辑矢量）时，可调本机自建的
+SVG 服务，把位图转成可改色、可描边动画的 SVG。服务代码与部署说明在独立仓库
+[`hintcnuie/unlimited-svg`](https://github.com/hintcnuie/unlimited-svg)，与本生产线解耦：
+需要时先在那台 Windows ROG 上把服务起起来。
+
+| 项 | 值 |
+|---|---|
+| 本机地址 | `http://127.0.0.1:8081`（局域网 `http://192.168.50.249:8081`） |
+| 接口 | `POST /api/svg`，表单字段 `image=<图片>`，或直接提交图片字节（`Content-Type: image/*`） |
+| 引擎 | `engine=tracer`（VTracer 确定性描边，CPU、快、忠实轮廓）／`engine=ai`（Unlimited-SVG 生成式，GPU，可分层/语义重绘） |
+| 返回 | 默认 SVG 文本；`?format=json` 返回 `{ok, svg, raw, warnings, options}` |
+
+选型：
+
+- **黑白线稿 / 剪影 / 印章 / 对称卷草纹样** → 用 `tracer`，沿像素轮廓描边、不臆造形状，是教材插图首选。
+- **彩色插画、需要分层 / 改色 / 文字重绘** → 用 `ai`，产出后人工质检；复杂对称纹样 AI 容易丢半边或笔画粘连。
+
+```python
+# 标准库 urllib，零第三方依赖；本机 BASE 用 http://127.0.0.1:8081
+import json, urllib.request
+
+BASE = "http://192.168.50.249:8081"
+
+def raster_to_svg(image_bytes: bytes, engine: str = "tracer") -> str:
+    boundary = "----vk12svg"
+    body = (
+        f"--{boundary}\r\nContent-Disposition: form-data; name=\"engine\"\r\n\r\n{engine}\r\n"
+        f"--{boundary}\r\nContent-Disposition: form-data; name=\"image\"; filename=\"in.png\"\r\n"
+        f"Content-Type: image/png\r\n\r\n"
+    ).encode() + image_bytes + f"\r\n--{boundary}--\r\n".encode()
+    req = urllib.request.Request(
+        BASE + "/api/svg?format=json", data=body,
+        headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
+    data = json.loads(urllib.request.urlopen(req, timeout=180).read())
+    return data["svg"]
+```
+
+产物落 `assets/<期号>/`，在模板里当贴图或 `<svg>` 内联引用；单色线稿可并入 `templates/icons.js` 风格库。
+
+注意：
+
+- `ai` 引擎有 180 秒看门狗，超时会熔断，熔断后需重启该服务；`tracer` 不经该 CUDA 上下文，仍可用。
+- 服务跑在 ROG 笔记本上，换机器 / IP 漂移时改 BASE；`tracer` 完全离线，`ai` 权重也在本地。
+
 ## 平台发布规范（抖音 / 小红书 / B 站）
 
 同一条片子投三个平台，要求完全不同。**下面这张表是生成内容前的检查依据**，不是发完再补。
