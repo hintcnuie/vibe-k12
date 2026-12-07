@@ -21,6 +21,72 @@ python3 -m venv .venv
 `render.py` 会自动在 `~/Library/Caches/ms-playwright` 下找 Chromium，
 也可用环境变量 `VK12_CHROMIUM` 指定路径。
 
+## 成片编码兼容规范
+
+### 故障现象与根因
+
+**现象**：微信 / 豆包内嵌预览、部分播放器打开成片 MP4 提示"暂不支持查看"，或黑屏、无声。
+
+实测排查定位到三类共性缺陷（画面轨本身往往正常，问题出在封装参数与音频）：
+
+| 缺陷 | 实测结果 | 后果 |
+|---|---|---|
+| moov 在 mdat 之后（未 faststart） | box 顺序 `ftyp, free, mdat, moov`，索引在文件尾部 | 内嵌/网页播放器先读文件头解封装，找不到 moov 就解析失败，直接报不支持 |
+| 音频非常规采样率 | AAC LC 24000 / 22050 Hz，未重采样 | 部分播放器不认，无声或打不开 |
+| 全范围标签 `yuvj420p` / pc | 源帧全范围，输出只写 `-pix_fmt yuv420p` 仍可能保留 pc 范围标签 | QuickTime、部分浏览器黑屏或偏色 |
+
+### 强制编码规范
+
+交付 MP4 必须同时满足（`engine/build.py` 已按此写死）：
+
+- 容器 MP4；视频 H.264 **High profile / level 4.0**，30fps
+- 像素 **yuv420p**，`color_range tv`（有限范围）；禁止 `yuvj420p` / pc 标签
+- 音频 **AAC LC，44100 Hz**，码率 ≥128k
+- **moov 前置**（faststart），内嵌/网页可边下边播
+- 分辨率按节目：横版 1920×1080，竖版 1080×1920 / 1080×1440
+
+标准 ffmpeg 参数块：
+
+```bash
+ffmpeg -y \
+  -framerate 30 -i frames/%05d.jpg \
+  -i mix.wav \
+  -c:v libx264 -profile:v high -level 4.0 \
+  -pix_fmt yuv420p -color_range tv -crf 18 \
+  -c:a aac -ar 44100 -ac 2 -b:a 192k \
+  -movflags +faststart \
+  out.mp4
+```
+
+三个不能省的参数：
+
+- `-movflags +faststart`：省了 moov 就留在文件尾部，内嵌预览直接失败。
+- `-ar 44100`：源配音是 24k / 22.05k 时必须重采样，不能直接打包。
+- `-color_range tv`：配合 `-pix_fmt yuv420p`，防止全范围帧被打成 `yuvj420p` / pc 标签。
+
+### 自检
+
+```bash
+python3 tools/check_video.py             # 检查 out/ 全部 mp4
+python3 tools/check_video.py 某文件.mp4   # 检查指定文件
+```
+
+通过标准：`faststart: True`；视频 `h264 (High) ... yuv420p ... range=tv`；音频 `aac ... 44100 Hz`。任一项不达标，不得交付。
+
+### 旧片批量修复
+
+```bash
+python3 tools/repair_mp4.py              # 按规范重编码 out/ 全部 mp4
+```
+
+### 已踩坑记录
+
+1. **moov 后置**：不加 `+faststart`，微信 / 豆包内嵌预览提示"暂不支持查看"。
+2. **`yuvj420p` 全范围标签**：必须加 `-color_range tv`，否则 QuickTime / 部分浏览器黑屏或偏色。
+3. **非常规音频采样率**：24000 / 22050 Hz AAC 在部分播放器无声或打不开，统一重采样到 44100 Hz。
+4. **编码前后都要验**：编码命令写对不等于封装合规；交付前跑 `tools/check_video.py` 留结果。
+5. **聊天卡片缓存的是旧版成片**：参数修复后旧消息卡片不会自动更新，仍指向当时缓存的旧文件；必须重新发送当前合规的 MP4 附件，旧卡片打不开不代表新片有问题。
+
 ## 目录
 
 ```
@@ -50,6 +116,9 @@ vibe-k12/
 │   ├── icons.js        # 简笔画图标库（动物/人/飞机/声音/光/车，单色线稿）
 │   ├── style.css       # 视觉系统：色板/字体/版式
 │   └── scenes.js       # 场景模板库
+├── tools/
+│   ├── check_video.py  # 成片编码 / 封装自检（faststart、yuv420p/tv、44100Hz）
+│   └── repair_mp4.py   # 旧片按规范批量合规重编码
 ├── out/<id>/           # 产物：mp4、mix.wav、frames、timeline.json、sheet.jpg
 ├── docs/
 │   ├── scripts/           # 讲稿文字版（每期一个 JSON：画面文字+旁白+课本出处）

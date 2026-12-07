@@ -208,7 +208,9 @@ def main():
          "-i", str(out / "mix.wav"),
          "-t", f"{dur_out:.2f}",
          "-c:v", "libx264", "-preset", "medium", "-crf", "18",
-         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+         "-profile:v", "high", "-level", "4.0",
+         "-vf", "format=yuv420p", "-color_range", "tv", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-ar", "44100", "-ac", "2", "-b:a", "192k",
          "-movflags", "+faststart", str(dst)])
 
     # ---------- 6. 联系表（自检用） ----------
