@@ -100,9 +100,11 @@ vibe-k12/
 │   ├── daxue.json     # 大雪节气 + 「兆」字演变（横版 16:9 · B站，97.4s，拓片贴图）
 │   ├── jieqi.json     # 二十四节气的由来（横版 16:9 · B站，192.4s，黄道圆盘 24 格动画，Index 童音 boy_hero）
 │   ├── dianci.json    # 电磁铁与电磁起重机（横版 16:9 · B站，~224s，通电吸起/断电掉落演示 + 拼装步骤，Index 童音 boy_hero）
+│   ├── dongzhi.json   # 冬至的故事（横版 16:9 · B站，219.9s，圆盘聚焦冬至 + 九九消寒图 81 瓣染色，Index 童音 boy_hero）
 │   └── xiangyu.json    # 相遇问题（竖版 3:4，超出课本，练习用）
 ├── assets/             # 剧本专属素材（拓片字形、封面插图），按 id 分目录
-│   └── daxue/          # 兆字金文/小篆/楷书拓片、封面角色插图
+│   ├── daxue/          # 兆字金文/小篆/楷书拓片、封面角色插图
+│   └── dongzhi/        # 医圣张仲景像（含 @2x 放大版）、九字消寒图、梅花消寒图
 ├── engine/
 │   ├── build.py        # 主流程（配音→时间轴→渲染→混音→编码）
 │   ├── tts_edge.py     # edge-tts 配音（在线合成，少年音）
@@ -141,6 +143,7 @@ vibe-k12/
 | `out/daxue/daxue.mp4` | 大雪节气 + 《江雪》+ 瑞雪民俗 + 「兆」字演变（横版 16:9 · B站 · 拓片贴图 + 封面插图漂浮） | 97.4s | `content/daxue.json` |
 | `out/jieqi/jieqi.mp4` | 二十四节气的由来（横版 16:9 · B站 · 黄道圆盘 24 格动画 · Index TTS 真人童音 boy_hero · 节气歌竖排） | 192.4s | `content/jieqi.json` |
 | `out/dianci/dianci.mp4` | 电磁铁与电磁起重机（横版 16:9 · B站 · 通电吸起/断电掉落演示 · 五步拼装流程 · Index TTS 真人童音 boy_hero） | ~224s | `content/dianci.json` |
+| `out/dongzhi/dongzhi.mp4` | 冬至的故事（横版 16:9 · B站 · 节气圆盘聚焦冬至 · 张仲景与娇耳汤 · 九九消寒图 81 瓣逐日染色 · Index TTS 真人童音 boy_hero） | 219.9s | `content/dongzhi.json` |
 
 ## 跑一条片子
 
@@ -200,10 +203,10 @@ cd vibe-k12
 | `cover` | 封面大标题 + 印章（可选 `size` 覆盖字号，长标题防换行）；`art` 挂右侧插图，带轻微上下漂浮 | `kicker` `title` `sub` `seal` `corner` `size` `art` |
 | `seasons_pie` | 大圆切成四块披萨扇形，逐块旋转生长，末块描红弧 | `head` `items[{t,s}]` `active` |
 | `seasons` | 四个圆环并列（早期版，保留兼容） | `items[{t,s}]` `active` |
-| `terms_circle` | 黄道圆盘：圆环 → 十字四分 → 12 月辐条 → 24 节气辐条逐条生长，24 个节气名按黄经落位，二分二至（春分/夏至/秋分/冬至）描红 | `head` |
+| `terms_circle` | 黄道圆盘：圆环 → 十字四分 → 12 月辐条 → 24 节气辐条逐条生长，24 个节气名按黄经落位，二分二至（春分/夏至/秋分/冬至）描红；`focus` 指到某个节气时，那一块扇形从圆心长出来并呼吸，标签放大描红加光环，其余节气压暗 | `head` `focus` |
 | `statement` | 两行大字陈述 + 脚注 | `lines[]` `foot` |
 | `bigchar` | 超大单字 + 拼音 + 释义 + 对照条目 | `char` `pinyin` `gloss` `pairs[{k,v}]` |
-| `quote` | 竖排引文 + 出处；`lines[]` 每列为一句（≤7 字防自动折列），`font` 可覆盖竖排字号 | `lines[]` `source` `font` |
+| `quote` | 竖排引文 + 出处；`lines[]` 每列为一句（≤7 字防自动折列），`font` 可覆盖竖排字号；`mode:"h"` 改横排童谣体（长句子、多行歌词用它，避免竖排顶到装饰线） | `lines[]` `source` `font` `mode` |
 | `compare` | 左右两栏对比 | `left{title,items[]}` `right{...}` |
 | `timeline` | 横轴四节点，可高亮 | `points[]` `active` `badge` `fact` |
 | `ritual` | 左标题 + 右三步流程 | `title` `steps[{n,t}]` |
@@ -217,6 +220,8 @@ cd vibe-k12
 | `glyph` | 字形演变：朝代标签 + 白卡内字形 + 注释条目；线稿收在 `GLYPHS` 表，也可用 `img` 挂真实拓片/字形图（横版左图右注，竖版上下排布） | `era` `img` 或 `glyph`(`kaishu`/`jiagu`/`jinwen`/`xiaozhuan`/`xuejiagu`/`xuejinwen`/`xuexiaozhuan`/`zhaoxiaozhuan`) `char` `pinyin` `tone` `notes[]` `snow` `anim`(`catch`/`crack`) |
 | `card` | 结尾知识卡（定格收藏）：序号条目 + 脚注 | `title` `items[]` `foot` |
 | `magnet` | 电磁铁演示：电池 + 开关 + 线圈铁芯，前半段通电吸起回形针、后半段断电掉落，状态徽章随时间切换 | `title` |
+| `figure` | 附件原图展示位：左图（白衬纸 + 投影 + 极慢推近）右文（小题 + 大标题 + 圆点条目 + 图注），给文物/画像/拓片这类"必须用真图"的素材 | `img` `kicker` `title` `lines[]` `cap` `wide` |
+| `plum` | 九九消寒图动画：九朵梅 × 九瓣 = 81 瓣，按天数一瓣一瓣染红（右下角可挂原图对照），同时跑「第 N 天」计数与进度条 | `head` `note` `done` `ref` |
 | `outro` | 结尾三行 + 落款印章 | `lines[]` `tag` |
 
 要加新模板：在 `templates/scenes.js` 里加一个函数，返回 `{el, update(local,dur)}`，
@@ -454,6 +459,19 @@ IP 由 DHCP 分配会漂移（曾从 `.246` 漂到 `.249`）：漂移后改调�
 | `/tts` | POST | 合成一句，返回 24kHz 单声道 16-bit WAV；响应头 `X-Engine / X-Voice / X-Duration / X-Cached` |
 | `/v1/audio/speech` | POST | OpenAI 兼容接口（`response_format` 只认 `wav` / `pcm16`） |
 | `/ui` | GET | 浏览器试听页 |
+
+**Mac 连不上局域网 8080 时（2026-12 实测）**
+
+Windows 主机 Wi-Fi 网络类别若是「公用(Public)」，防火墙默认**拦掉一切入站**：
+Mac 上表现为 `ping` 不通、`curl` 直接 connection refused（错误码 7），
+但网关本身在 Windows 本机 `http://127.0.0.1:8080` 完全正常。
+三个修法任选（都需要管理员权限，选一个即可，不必三个都做）：
+
+1. 把网络切到「专用」：`设置 → 网络和 Internet → Wi-Fi → 当前网络属性 → 专用网络`；
+2. 放行端口：`New-NetFirewallRule -DisplayName "tts-gateway 8080" -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow -Profile Private,Domain`；
+3. 免权限兜底（本机合成、再把成品音频搬过去）：在 Windows 上按剧本逐句 POST `/tts` 存 `seg_NN.wav`，
+   `ffmpeg -ac 1 -ar 44100` 重采样（网关只出 24kHz，工程要求 44.1kHz —— `--skip-tts` 不会帮你转，会直接报采样率不一致），
+   丢进 `out/<id>/audio/`，Mac 端 `build.py ... --skip-tts` 只渲画面。
 
 **直接调 HTTP（任何语言、任何服务都能用）**
 

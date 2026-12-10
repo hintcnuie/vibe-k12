@@ -122,6 +122,9 @@ body{ -webkit-font-smoothing:antialiased; }
   writing-mode:vertical-rl;font-family:var(--kai);font-size:88px;
   line-height:1.45;color:var(--ink);letter-spacing:.08em;}
 .q-line{margin-left:18px;}
+.q-body.h{writing-mode:horizontal-tb;text-align:center;line-height:1.62;}
+.q-body.h .q-line{margin-left:0;}
+.quote-wrap.h .q-rule{top:13%;}
 .q-source{position:absolute;left:50%;transform:translateX(-50%);bottom:23%;
   font-family:var(--sans);font-size:26px;color:var(--red);letter-spacing:.18em;}
 
@@ -247,6 +250,11 @@ body{ -webkit-font-smoothing:antialiased; }
 .tc-lab.card{fill:var(--red);font-weight:700;font-size:27px;}
 .tc-deg{font-family:var(--sans);font-size:18px;fill:var(--mute);
   text-anchor:middle;dominant-baseline:central;}
+/* 聚焦某个节气：扇形高亮 + 标签描红放大（terms_circle 的 focus 参数） */
+.tc-wedge{fill:var(--red);fill-opacity:.26;stroke:var(--red);stroke-width:2.2;opacity:0;}
+.tc-halo{fill:none;stroke:var(--red);stroke-width:2.2;opacity:0;}
+.tc-lab.focus{fill:var(--red);font-weight:700;transform-box:fill-box;
+  transform-origin:center;}
 
 /* ---------- 11 成绩表 ---------- */
 .tb{position:absolute;inset:0;display:flex;flex-direction:column;
@@ -602,3 +610,62 @@ body.portrait .fd-name{font-size:36px;}
 body.portrait .fd-desc{font-size:22px;}
 body.portrait .fd-title{font-size:56px;margin-bottom:36px;}
 body.portrait .fd-note{margin-top:36px;font-size:24px;}
+
+/* ---------- 21 图片（附件原图：文物 / 画像 / 拓片） ---------- */
+.fg{position:absolute;inset:0;display:flex;align-items:center;
+  gap:86px;padding:0 130px;}
+.fg-art{position:relative;flex:0 0 auto;width:auto;display:flex;
+  align-items:center;justify-content:center;}
+.fg.wide .fg-art{max-width:620px;}
+.fg-art img{position:relative;z-index:2;max-width:100%;max-height:640px;
+  object-fit:contain;border-radius:4px;
+  filter:drop-shadow(0 16px 34px rgba(18,58,90,.16));}
+/* 衬纸：图片后面垫一张略大的浅色卡，让扫描件不"浮"在背景上 */
+.fg-mat{position:absolute;inset:-22px;background:#fff;border:1px solid rgba(18,58,90,.10);
+  border-radius:8px;box-shadow:0 18px 44px rgba(18,58,90,.10);}
+.fg-txt{flex:1 1 auto;display:flex;flex-direction:column;}
+.fg-kicker{font-family:var(--sans);font-size:24px;letter-spacing:.34em;
+  color:var(--mute);margin-bottom:22px;}
+.fg-title{font-family:var(--serif);font-size:92px;line-height:1.14;
+  color:var(--ink);font-weight:600;letter-spacing:.04em;margin-bottom:34px;}
+.fg-line{font-family:var(--sans);font-size:38px;line-height:1.58;color:var(--ink-2);
+  margin-bottom:14px;}
+.fg-line::before{content:"";display:inline-block;width:10px;height:10px;
+  border-radius:50%;background:var(--red);opacity:.8;margin-right:18px;
+  vertical-align:6px;}
+.fg-cap{font-family:var(--sans);font-size:24px;line-height:1.6;color:var(--mute);
+  margin-top:26px;padding-left:2px;border-left:2px solid rgba(255,91,91,.45);
+  padding-left:16px;}
+
+/* ---------- 22 九九消寒图（九朵梅 × 九瓣，逐日染色） ---------- */
+.pl{position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;gap:60px;}
+.pl-head{position:absolute;top:74px;left:0;right:0;text-align:center;
+  font-family:var(--sans);font-size:26px;letter-spacing:.42em;color:var(--mute);}
+.pl-grid{display:grid;grid-template-columns:repeat(3,168px);
+  grid-template-rows:repeat(3,168px);gap:10px 18px;}
+.pl-flower{position:relative;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;}
+.pl-flower svg{width:158px;height:158px;display:block;}
+.pl-petal{fill:rgba(18,58,90,.045);stroke:var(--ink-2);stroke-width:2.1;
+  transition:none;}
+.pl-petal.on{fill:var(--red);stroke:var(--red);fill-opacity:.86;}
+.pl-core{fill:var(--yellow);stroke:var(--ink-2);stroke-width:2;}
+.pl-tag{font-family:var(--serif);font-size:19px;color:var(--mute);
+  letter-spacing:.14em;margin-top:-4px;}
+.pl-tag.on{color:var(--red);font-weight:700;}
+.pl-side{width:430px;display:flex;flex-direction:column;align-items:flex-start;}
+.pl-day{display:flex;align-items:baseline;gap:10px;font-family:var(--sans);
+  color:var(--ink);}
+.pl-num{font-family:var(--serif);font-size:132px;line-height:1;font-weight:600;
+  font-variant-numeric:tabular-nums;}
+.pl-unit{font-size:34px;color:var(--mute);letter-spacing:.1em;}
+.pl-bar{width:100%;height:10px;border-radius:6px;background:rgba(18,58,90,.10);
+  margin:22px 0 26px;overflow:hidden;}
+.pl-bar i{display:block;height:100%;width:0;border-radius:6px;
+  background:linear-gradient(90deg,var(--yellow),var(--red));}
+.pl-note{font-family:var(--sans);font-size:26px;line-height:1.62;color:var(--ink-2);}
+.pl-done{font-family:var(--serif);font-size:44px;color:var(--red);
+  font-weight:600;letter-spacing:.12em;margin-top:20px;}
+.pl-ref{width:100%;max-height:200px;object-fit:contain;margin-top:auto;
+  opacity:.92;border-radius:4px;}

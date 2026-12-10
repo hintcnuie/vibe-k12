@@ -299,11 +299,27 @@
         return `<text class="tc-deg" x="${dx.toFixed(1)}" y="${dy.toFixed(1)}">${t}</text>`;
       }).join('');
 
+      /* 可选：focus = "冬至" —— 把一块「披萨」拉出来高亮（issue #1 要求强调冬至） */
+      const focusName = p_.focus || '';
+      const fi = focusName ? TERMS.findIndex(t => t[0] === focusName) : -1;
+      const fA = fi >= 0 ? fi * 15 : 0;
+      const wedgeD = r => {
+        const [x0, y0] = [CX + r * Math.sin((fA - 7.5) * Math.PI / 180),
+                          CY - r * Math.cos((fA - 7.5) * Math.PI / 180)];
+        const [x1, y1] = [CX + r * Math.sin((fA + 7.5) * Math.PI / 180),
+                          CY - r * Math.cos((fA + 7.5) * Math.PI / 180)];
+        return `M${CX},${CY} L${x0.toFixed(2)},${y0.toFixed(2)} ` +
+               `A${r.toFixed(2)},${r.toFixed(2)} 0 0,1 ${x1.toFixed(2)},${y1.toFixed(2)} Z`;
+      };
+      const [hlx, hly] = pt(LR, fi >= 0 ? fi : 0);
+
       const el = mk('div', 'tc', `
         <div class="tc-head">${p_.head || '黄道二十四节气圆盘'}</div>
         <div class="tc-dial">
           <svg class="tc-svg" viewBox="0 0 600 600">
             <circle class="tc-ring" cx="${CX}" cy="${CY}" r="${R}"></circle>
+            ${fi >= 0 ? `<path class="tc-wedge" d=""></path>
+            <ellipse class="tc-halo" cx="${hlx.toFixed(1)}" cy="${hly.toFixed(1)}" rx="41" ry="26"></ellipse>` : ''}
             <g class="tc-diam">${spokes(diam)}</g>
             <g class="tc-m12">${spokes(m12)}</g>
             <g class="tc-m24">${spokes(m24)}</g>
@@ -320,6 +336,10 @@
       const spokes24 = [...el.querySelectorAll('.tc-m24 .tc-spoke')];
       const labNodes = [...el.querySelectorAll('.tc-lab')];
       const hub = el.querySelector('.tc-hub'), hubT = el.querySelector('.tc-hub-t');
+      const wedge = el.querySelector('.tc-wedge');
+      const halo = el.querySelector('.tc-halo');
+      /* 高亮从最后一个标签出现之后开始，给够「先看全盘、再点出冬至」的节奏 */
+      const F0 = fi >= 0 ? 4.5 : 9999;
 
       return {
         el, update(l) {
@@ -327,13 +347,30 @@
           diamG.style.opacity = ei(l, .55, 1.0).toFixed(3);
           spokes12.forEach((n, i) => n.style.opacity = eo(l, 1.5 + i * .1, .6).toFixed(3));
           spokes24.forEach((n, i) => n.style.opacity = eo(l, 2.3 + i * .08, .6).toFixed(3));
+          const ft = fi >= 0 ? eo(l, F0, .6) : 0;        // 聚焦进度 0→1
           labNodes.forEach((n, i) => {
             const pr = eo(l, 3.1 + i * .055, .7);
-            n.style.opacity = pr.toFixed(3);
-            n.style.transform = `scale(${(.9 + .1 * pr).toFixed(3)})`;
+            const dim = i === fi ? 1 : 1 - .5 * ft;      // 其余节气压暗，视线只留冬至
+            n.style.opacity = (pr * dim).toFixed(3);
+            const s = i === fi ? .9 + .1 * pr + .22 * ft : .9 + .1 * pr;
+            n.style.transform = `scale(${s.toFixed(3)})`;
+            if (i === fi) n.classList.toggle('focus', ft > .02);
           });
           hub.style.opacity = ei(l, 1.2, .6).toFixed(3);
           hubT.style.opacity = ei(l, 1.3, .6).toFixed(3);
+          if (wedge) {
+            /* 扇形从圆心「长」出来，落在冬至那一格；之后缓慢呼吸 */
+            const gr = eBack(p(l, F0, .75));
+            wedge.setAttribute('d', wedgeD(Math.max(R * gr, .5)));
+            const breathe = .84 + .16 * Math.sin((l - F0) * 2.2);
+            wedge.style.opacity = (ft * breathe).toFixed(3);
+          }
+          if (halo) {
+            const rp = 1 + .10 * Math.sin((l - F0) * 3.0);
+            halo.style.opacity = (.66 * ft).toFixed(3);
+            halo.setAttribute('rx', (41 * (rp * ft + (1 - ft))).toFixed(2));
+            halo.setAttribute('ry', (26 * (rp * ft + (1 - ft))).toFixed(2));
+          }
         }
       };
     },
@@ -386,9 +423,10 @@
     quote(p_) {
       const lines = p_.lines || [];
       const bodyStyle = p_.font ? `style="font-size:${p_.font}px;"` : '';
-      const el = mk('div', 'quote-wrap', `
+      const horiz = p_.mode === 'h' ? ' h' : '';   // 长句/童谣用横排，竖排一行放不下
+      const el = mk('div', 'quote-wrap' + horiz, `
         <div class="q-rule"></div>
-        <div class="q-body" ${bodyStyle}>${lines.map(t => `<div class="q-line">${t}</div>`).join('')}</div>
+        <div class="q-body${horiz}" ${bodyStyle}>${lines.map(t => `<div class="q-line">${t}</div>`).join('')}</div>
         <div class="q-source">——${p_.source || ''}</div>`);
       const rule = el.querySelector('.q-rule');
       const ls = [...el.querySelectorAll('.q-line')];
@@ -1019,6 +1057,94 @@
             }
             c.setAttribute('transform', `translate(${c.dataset.x},${y.toFixed(1)})`);
           });
+        }
+      };
+    },
+
+    /* 17 图片：给附件原图（文物/画像/拓片）一个稳妥的展示位
+       props: img / kicker / title / lines[] / cap / wide(图片占更宽) */
+    figure(p_) {
+      const lines = p_.lines || [];
+      const el = mk('div', 'fg' + (p_.wide ? ' wide' : ''), `
+        <div class="fg-art"><img src="${p_.img || ''}" alt=""><div class="fg-mat"></div></div>
+        <div class="fg-txt">
+          <div class="fg-kicker">${p_.kicker || ''}</div>
+          <div class="fg-title">${p_.title || ''}</div>
+          <div class="fg-lines">${lines.map(t => `<div class="fg-line">${t}</div>`).join('')}</div>
+          <div class="fg-cap">${p_.cap || ''}</div>
+        </div>`);
+      const art = el.querySelector('.fg-art'), img = el.querySelector('.fg-art img');
+      const kicker = el.querySelector('.fg-kicker'), title = el.querySelector('.fg-title');
+      const ls = [...el.querySelectorAll('.fg-line')], cap = el.querySelector('.fg-cap');
+      return {
+        el, update(l) {
+          const ap = eo(l, 0, .9);
+          art.style.opacity = ap.toFixed(3);
+          art.style.transform = `translateY(${(1 - ap) * 24}px) scale(${(.97 + .03 * ap).toFixed(3)})`;
+          /* 极慢的推近，让静态图也有呼吸感（位置由 local 纯函数算出） */
+          img.style.transform = `scale(${(1 + .012 * ei(l, .6, 12)).toFixed(4)})`;
+          kicker.style.opacity = eo(l, .35, .6).toFixed(3);
+          rise(title, eo(l, .55, .85), 24);
+          ls.forEach((n, i) => rise(n, eo(l, 1.15 + i * .55, .8), 22));
+          cap.style.opacity = eo(l, 1.15 + lines.length * .55, .9).toFixed(3);
+        }
+      };
+    },
+
+    /* 18 九九消寒图：九朵梅 × 九瓣 = 81 瓣，一天染一瓣（时间驱动的主图形动画）
+       props: head / note / done / ref（右下角可放原图对照） */
+    plum(p_) {
+      const CX = 50, CY = 44, PR = 25, RR = 12.6;   // 单朵：花心 + 9 瓣
+      const petal = a => {
+        const x = CX + PR * Math.cos(a * Math.PI / 180);
+        const y = CY + PR * Math.sin(a * Math.PI / 180);
+        return `<circle class="pl-petal" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${RR}"></circle>`;
+      };
+      const flower = i => `
+        <div class="pl-flower">
+          <svg viewBox="0 0 100 100">
+            ${[0, 40, 80, 120, 160, 200, 240, 280, 320].map(petal).join('')}
+            <circle class="pl-core" cx="${CX}" cy="${CY}" r="7.5"></circle>
+          </svg>
+          <div class="pl-tag">${['一九', '二九', '三九', '四九', '五九', '六九', '七九', '八九', '九九'][i]}</div>
+        </div>`;
+      const el = mk('div', 'pl', `
+        <div class="pl-head">${p_.head || '九九消寒图'}</div>
+        <div class="pl-grid">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(flower).join('')}</div>
+        <div class="pl-side">
+          <div class="pl-day"><span class="pl-num">0</span><span class="pl-unit">天</span></div>
+          <div class="pl-bar"><i></i></div>
+          <div class="pl-note">${p_.note || '一天染一瓣，染满八十一瓣，冬天就过完了'}</div>
+          <div class="pl-done">${p_.done || '九九尽，春已归'}</div>
+          ${p_.ref ? `<img class="pl-ref" src="${p_.ref}" alt="">` : ''}
+        </div>`);
+      const num = el.querySelector('.pl-num'), bar = el.querySelector('.pl-bar i');
+      const note = el.querySelector('.pl-note'), done = el.querySelector('.pl-done');
+      const tags = [...el.querySelectorAll('.pl-tag')];
+      const petals = [...el.querySelectorAll('.pl-petal')];   // 81 瓣，按 九朵×九瓣 顺序
+      const S0 = 1.2;                                        // 从几句解说之后再开始染
+      return {
+        el, update(l, dur) {
+          const span = Math.max(2.2, (dur || 9) - S0 - 1.6);
+          const prog = Math.min(1, Math.max(0, (l - S0) / span));
+          const k = Math.round(prog * 81);                     // 已染瓣数
+          petals.forEach((n, i) => {
+            const on = i < k;
+            n.classList.toggle('on', on);
+            if (on) {
+              /* 刚染上的那一瓣轻轻弹一下 */
+              const age = Math.min(1, (k - i) / 2.5);
+              n.style.transform = `scale(${(1 + .12 * (1 - age)).toFixed(3)})`;
+              n.style.transformBox = 'fill-box';
+              n.style.transformOrigin = 'center';
+            }
+          });
+          num.textContent = k;
+          bar.style.width = (prog * 100).toFixed(2) + '%';
+          const cur = Math.min(8, Math.floor(k / 9) - (k % 9 === 0 ? 1 : 0));
+          tags.forEach((t, i) => t.classList.toggle('on', i === cur && k > 0));
+          note.style.opacity = eo(l, .6, .9).toFixed(3);
+          done.style.opacity = eo(l, S0 + span + .1, .9).toFixed(3);
         }
       };
     },
