@@ -102,6 +102,9 @@ vibe-k12/
 │   ├── dianci.json    # 电磁铁与电磁起重机（横版 16:9 · B站，~224s，通电吸起/断电掉落演示 + 拼装步骤，Index 童音 boy_hero）
 │   ├── dongzhi.json   # 冬至的故事（横版 16:9 · B站，219.9s，圆盘聚焦冬至 + 九九消寒图 81 瓣染色，Index 童音 boy_hero）
 │   └── xiangyu.json    # 相遇问题（竖版 3:4，超出课本，练习用）
+├── english/            # ★ 第二条生产线：课本跟读视频（课本页原图 + 镜头跟随 + 字幕条）
+│   ├── README.md       # 系列规范：新做一期照这里抄
+│   └── unit5-weather/  # 人教五上 Unit 5 Weather（横版 16:9，294s，59 句）
 ├── assets/             # 剧本专属素材（拓片字形、封面插图），按 id 分目录
 │   ├── daxue/          # 兆字金文/小篆/楷书拓片、封面角色插图
 │   └── dongzhi/        # 医圣张仲景像（含 @2x 放大版）、九字消寒图、梅花消寒图
@@ -143,6 +146,7 @@ vibe-k12/
 | `out/daxue/daxue.mp4` | 大雪节气 + 《江雪》+ 瑞雪民俗 + 「兆」字演变（横版 16:9 · B站 · 拓片贴图 + 封面插图漂浮） | 97.4s | `content/daxue.json` |
 | `out/jieqi/jieqi.mp4` | 二十四节气的由来（横版 16:9 · B站 · 黄道圆盘 24 格动画 · Index TTS 真人童音 boy_hero · 节气歌竖排） | 192.4s | `content/jieqi.json` |
 | `out/dianci/dianci.mp4` | 电磁铁与电磁起重机（横版 16:9 · B站 · 通电吸起/断电掉落演示 · 五步拼装流程 · Index TTS 真人童音 boy_hero） | ~224s | `content/dianci.json` |
+| `english/unit5-weather/out/unit5-weather.mp4` | 第五单元 Weather 课文跟读（人教五上 · 横版 16:9 · 课本页镜头跟随 + 英中字幕条 · Index 童音 · 语速 90%） | 294.2s | `english/unit5-weather/dialogue.json` |
 | `out/dongzhi/dongzhi.mp4` | 冬至的故事（横版 16:9 · B站 · 节气圆盘聚焦冬至 · 张仲景与娇耳汤 · 九九消寒图 81 瓣逐日染色 · Index TTS 真人童音 boy_hero） | 219.9s | `content/dongzhi.json` |
 
 ## 跑一条片子
@@ -195,6 +199,23 @@ cd vibe-k12
 - `pad`：旁白说完后多停留几秒，给画面呼吸。
 - 不写 `narration` 时用 `dur` 指定固定秒数。
 - 换配音引擎：`"engine": "index"`（克隆童声，见下）或 `"engine": "kokoro"`，`name` 改成对应音色。
+
+## English 系列：课本跟读视频
+
+主线是「Agent 画界面」，这套是**不画界面**：底片直接用课本页照片，只做镜头跟随 + 字幕条。
+孩子认的是自己那页书，重绘反而让他们觉得陌生。完整规范见 [`english/README.md`](english/README.md)。
+
+新做一期的硬性要点（踩过坑才定的，别改）：
+
+1. **台词先补全**：课本替换句型只给一组范例，必须逐条展开（六城市 / 五列天气 / 四城看图问答 / 天气×活动四组），一句一条不漏。
+2. **手写笔记不读不写**：铅笔字（Sun→Sunny、10/ten）不进内容，画面保留原图。
+3. **底片 cover 裁切到 4K**，不用 contain 补白边。
+4. **镜头 0.55 秒内到位后静止**（`SETTLE`），别整句线性推拉——那会让家长觉得"语音和画面对不上"。
+5. **逐句对准气泡**：坐标是相对课本页的归一化 (x, y, z)；横跨半页的长句要把 z 降到 ~1.24，否则句子被切边。
+6. **语速 90%**；句间 1.0s、替换段 1.35s、换节 1.8s、问句再 +0.5s（实测 1.2–2.0s）。
+7. **字幕**：白底卡 + 说话人 pill + 英中双行；正文在中部的板块（明信片）字幕移到顶部。
+8. **音色**：旁白与课文里的女孩统一 `girl_english_gentle`，普通男声 `man_english_nanshen`，其余男孩童声。
+9. **交付前**：`loudnorm=I=-16:TP=-1.5`、逐板块抽帧核对、`+faststart`。
 
 ## 可用的场景模板
 

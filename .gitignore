@@ -15,3 +15,7 @@ __pycache__/
 # 渲染帧
 frames/
 f_*.png
+
+# English 系列的中间产物（母版/字幕 PNG/分段 mp4/音频）
+english/**/build/
+english/**/out/

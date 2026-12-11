@@ -1,0 +1,523 @@
+{
+ "title": "Unit 5 Weather · 第五单元 天气",
+ "voices": {
+  "Mark": "boy_sunny_nanhai",
+  "John": "boy_linjia_nanhai",
+  "Girl": "girl_english_gentle",
+  "Boy": "boy_excited_xingfen_nan",
+  "Dad": "man_english_nanshen",
+  "Narr": "girl_english_gentle"
+ },
+ "cities": {
+  "Beijing": {
+   "cn": "北京",
+   "emoji": "☀️",
+   "temp": "15°",
+   "feel": "cool and sunny"
+  },
+  "London": {
+   "cn": "伦敦",
+   "emoji": "🌧️",
+   "temp": "5°",
+   "feel": "cold and rainy"
+  },
+  "Toronto": {
+   "cn": "多伦多",
+   "emoji": "🌧️",
+   "temp": "11°",
+   "feel": "cool and rainy"
+  },
+  "Sydney": {
+   "cn": "悉尼",
+   "emoji": "☀️",
+   "temp": "23°",
+   "feel": "warm and sunny"
+  },
+  "Singapore": {
+   "cn": "新加坡",
+   "emoji": "☀️",
+   "temp": "30°",
+   "feel": "hot and sunny"
+  },
+  "Moscow": {
+   "cn": "莫斯科",
+   "emoji": "🌧️",
+   "temp": "2°",
+   "feel": "cold and rainy"
+  }
+ },
+ "lines": [
+  {
+   "sec": "intro",
+   "speaker": "Narr",
+   "lang": "ZH",
+   "en": "人教版英语，第五单元，Weather。",
+   "en_sub": "PEP English · Unit 5 · Weather",
+   "focus": ""
+  },
+  {
+   "sec": "intro",
+   "speaker": "Narr",
+   "lang": "ZH",
+   "en": "今天我们把课文里的对话一段一段串起来，看着图，一句一句跟读。",
+   "en_sub": "Let's read the whole unit together, picture by picture.",
+   "focus": ""
+  },
+  {
+   "sec": "call",
+   "speaker": "Mark",
+   "lang": "EN",
+   "en": "Hello! Mark speaking.",
+   "zh": "你好！我是马克。",
+   "focus": "Mark"
+  },
+  {
+   "sec": "call",
+   "speaker": "John",
+   "lang": "EN",
+   "en": "Hi, Mark! This is John. What's the weather like in Sydney?",
+   "zh": "嗨，马克！我是约翰。悉尼的天气怎么样？",
+   "focus": "John"
+  },
+  {
+   "sec": "call",
+   "speaker": "Mark",
+   "lang": "EN",
+   "en": "Well, it's sunny today.",
+   "zh": "嗯，今天是晴天。",
+   "focus": "Sydney"
+  },
+  {
+   "sec": "call",
+   "speaker": "John",
+   "lang": "EN",
+   "en": "Is it hot?",
+   "zh": "热吗？",
+   "focus": "John"
+  },
+  {
+   "sec": "call",
+   "speaker": "Mark",
+   "lang": "EN",
+   "en": "No, it isn't. It's twenty-one degrees.",
+   "zh": "不热，二十一度。",
+   "focus": "Sydney"
+  },
+  {
+   "sec": "call",
+   "speaker": "John",
+   "lang": "EN",
+   "en": "That's not bad. It's only two degrees in Beijing.",
+   "zh": "那还不错。北京只有两度。",
+   "focus": "Beijing"
+  },
+  {
+   "sec": "call",
+   "speaker": "Mark",
+   "lang": "EN",
+   "en": "Wow! It's cold!",
+   "zh": "哇！好冷啊！",
+   "focus": "Beijing"
+  },
+  {
+   "sec": "weather",
+   "speaker": "Boy",
+   "lang": "EN",
+   "en": "What's the weather like in Beijing?",
+   "zh": "北京的天气怎么样？",
+   "focus": "Beijing"
+  },
+  {
+   "sec": "weather",
+   "speaker": "Girl",
+   "lang": "EN",
+   "en": "It's cool and sunny. It's fifteen degrees.",
+   "zh": "凉爽又晴朗，十五度。",
+   "focus": "Beijing"
+  },
+  {
+   "sec": "weather",
+   "speaker": "Boy",
+   "lang": "EN",
+   "en": "How about London?",
+   "zh": "那伦敦呢？",
+   "focus": "London"
+  },
+  {
+   "sec": "weather",
+   "speaker": "Girl",
+   "lang": "EN",
+   "en": "It's cold and rainy. It's five degrees.",
+   "zh": "又冷又下雨，五度。",
+   "focus": "London"
+  },
+  {
+   "sec": "weather",
+   "speaker": "Boy",
+   "lang": "EN",
+   "en": "What about Toronto?",
+   "zh": "多伦多呢？",
+   "focus": "Toronto"
+  },
+  {
+   "sec": "weather",
+   "speaker": "Girl",
+   "lang": "EN",
+   "en": "It's cool and rainy. It's eleven degrees.",
+   "zh": "凉爽还下雨，十一度。",
+   "focus": "Toronto"
+  },
+  {
+   "sec": "weather",
+   "speaker": "Boy",
+   "lang": "EN",
+   "en": "And Sydney?",
+   "zh": "悉尼呢？",
+   "focus": "Sydney"
+  },
+  {
+   "sec": "weather",
+   "speaker": "Girl",
+   "lang": "EN",
+   "en": "It's warm and sunny. It's twenty-three degrees.",
+   "zh": "温暖又晴朗，二十三度。",
+   "focus": "Sydney"
+  },
+  {
+   "sec": "weather",
+   "speaker": "Boy",
+   "lang": "EN",
+   "en": "How about Singapore?",
+   "zh": "新加坡呢？",
+   "focus": "Singapore"
+  },
+  {
+   "sec": "weather",
+   "speaker": "Girl",
+   "lang": "EN",
+   "en": "It's hot and sunny. It's thirty degrees.",
+   "zh": "又热又是晴天，三十度。",
+   "focus": "Singapore"
+  },
+  {
+   "sec": "weather",
+   "speaker": "Boy",
+   "lang": "EN",
+   "en": "What's the weather like in Moscow?",
+   "zh": "莫斯科的天气怎么样？",
+   "focus": "Moscow"
+  },
+  {
+   "sec": "weather",
+   "speaker": "Girl",
+   "lang": "EN",
+   "en": "It's cold and rainy. It's only two degrees.",
+   "zh": "又冷又下雨，只有两度。",
+   "focus": "Moscow"
+  },
+  {
+   "sec": "tomorrow",
+   "speaker": "Boy",
+   "lang": "EN",
+   "en": "What's the weather like in Beijing tomorrow?",
+   "zh": "北京明天天气怎么样？",
+   "focus": "Beijing"
+  },
+  {
+   "sec": "tomorrow",
+   "speaker": "Girl",
+   "lang": "EN",
+   "en": "It's cool and sunny. It's eighteen degrees.",
+   "zh": "凉爽晴朗，十八度。",
+   "focus": "Beijing"
+  },
+  {
+   "sec": "tomorrow",
+   "speaker": "Boy",
+   "lang": "EN",
+   "en": "How about Sydney?",
+   "zh": "悉尼呢？",
+   "focus": "Sydney"
+  },
+  {
+   "sec": "tomorrow",
+   "speaker": "Girl",
+   "lang": "EN",
+   "en": "It's warm and windy. It's twenty-three degrees.",
+   "zh": "温暖有风，二十三度。",
+   "focus": "Sydney"
+  },
+  {
+   "sec": "tomorrow",
+   "speaker": "Boy",
+   "lang": "EN",
+   "en": "What about Singapore?",
+   "zh": "新加坡呢？",
+   "focus": "Singapore"
+  },
+  {
+   "sec": "tomorrow",
+   "speaker": "Girl",
+   "lang": "EN",
+   "en": "It's hot and cloudy. It's thirty-two degrees.",
+   "zh": "炎热多云，三十二度。",
+   "focus": "Singapore"
+  },
+  {
+   "sec": "tomorrow",
+   "speaker": "Boy",
+   "lang": "EN",
+   "en": "And London?",
+   "zh": "伦敦呢？",
+   "focus": "London"
+  },
+  {
+   "sec": "tomorrow",
+   "speaker": "Girl",
+   "lang": "EN",
+   "en": "It's cold and rainy. It's six degrees.",
+   "zh": "又冷又下雨，六度。",
+   "focus": "London"
+  },
+  {
+   "sec": "tomorrow",
+   "speaker": "Boy",
+   "lang": "EN",
+   "en": "How about Moscow?",
+   "zh": "莫斯科呢？",
+   "focus": "Moscow"
+  },
+  {
+   "sec": "tomorrow",
+   "speaker": "Girl",
+   "lang": "EN",
+   "en": "It's cold and snowy. It's six degrees below zero.",
+   "zh": "又冷又下雪，零下六度。",
+   "focus": "Moscow"
+  },
+  {
+   "sec": "pictures",
+   "speaker": "Boy",
+   "lang": "EN",
+   "en": "Look at this photo. What's the weather like in Harbin?",
+   "zh": "看这张照片，哈尔滨天气怎么样？",
+   "focus": "Harbin"
+  },
+  {
+   "sec": "pictures",
+   "speaker": "Girl",
+   "lang": "EN",
+   "en": "It's cold and snowy. The boy is having fun in the snow.",
+   "zh": "又冷又下雪，男孩在雪里玩得很开心。",
+   "focus": "Harbin"
+  },
+  {
+   "sec": "pictures",
+   "speaker": "Boy",
+   "lang": "EN",
+   "en": "How about Guilin?",
+   "zh": "桂林呢？",
+   "focus": "Guilin"
+  },
+  {
+   "sec": "pictures",
+   "speaker": "Girl",
+   "lang": "EN",
+   "en": "It's rainy. The girl is taking a photo in the rain.",
+   "zh": "下雨了，女孩在雨里拍照。",
+   "focus": "Guilin"
+  },
+  {
+   "sec": "pictures",
+   "speaker": "Boy",
+   "lang": "EN",
+   "en": "What's the weather like in Wuhan?",
+   "zh": "武汉天气怎么样？",
+   "focus": "Wuhan"
+  },
+  {
+   "sec": "pictures",
+   "speaker": "Girl",
+   "lang": "EN",
+   "en": "It's cloudy. The girl is drawing the Yellow Crane Tower.",
+   "zh": "多云，女孩在画黄鹤楼。",
+   "focus": "Wuhan"
+  },
+  {
+   "sec": "pictures",
+   "speaker": "Boy",
+   "lang": "EN",
+   "en": "And Guangzhou?",
+   "zh": "广州呢？",
+   "focus": "Guangzhou"
+  },
+  {
+   "sec": "pictures",
+   "speaker": "Girl",
+   "lang": "EN",
+   "en": "It's sunny and hot. The boy is eating ice cream.",
+   "zh": "又晴又热，男孩在吃冰淇淋。",
+   "focus": "Guangzhou"
+  },
+  {
+   "sec": "activity",
+   "speaker": "Boy",
+   "lang": "EN",
+   "en": "On sunny days, we can play basketball.",
+   "zh": "晴天，我们可以打篮球。",
+   "focus": "sunny"
+  },
+  {
+   "sec": "activity",
+   "speaker": "Girl",
+   "lang": "EN",
+   "en": "On cloudy days, we can fly a kite.",
+   "zh": "多云天，我们可以放风筝。",
+   "focus": "cloudy"
+  },
+  {
+   "sec": "activity",
+   "speaker": "Boy",
+   "lang": "EN",
+   "en": "On rainy days, we can see a film.",
+   "zh": "下雨天，我们可以看电影。",
+   "focus": "rainy"
+  },
+  {
+   "sec": "activity",
+   "speaker": "Girl",
+   "lang": "EN",
+   "en": "On snowy days, we can make a snowman.",
+   "zh": "下雪天，我们可以堆雪人。",
+   "focus": "snowy"
+  },
+  {
+   "sec": "postcard",
+   "speaker": "Dad",
+   "lang": "EN",
+   "en": "Hi, John! How are you?",
+   "zh": "嗨，约翰！你好吗？",
+   "focus": "p1"
+  },
+  {
+   "sec": "postcard",
+   "speaker": "Dad",
+   "lang": "EN",
+   "en": "I'm in a big park in Sydney today. It's hot and sunny here.",
+   "zh": "我今天在悉尼的一个大公园里，这里又热又晴。",
+   "focus": "p2"
+  },
+  {
+   "sec": "postcard",
+   "speaker": "Dad",
+   "lang": "EN",
+   "en": "It's fun to go to the park with my new friends. We play basketball together.",
+   "zh": "和新朋友去公园很有意思，我们一起打篮球。",
+   "focus": "p3"
+  },
+  {
+   "sec": "postcard",
+   "speaker": "Dad",
+   "lang": "EN",
+   "en": "Their children swim in the pool.",
+   "zh": "他们的孩子在游泳池里游泳。",
+   "focus": "p4"
+  },
+  {
+   "sec": "postcard",
+   "speaker": "Dad",
+   "lang": "EN",
+   "en": "How about you? Is it cold and windy in Beijing? Can you fly your kite?",
+   "zh": "你呢？北京又冷又刮风吗？你能放风筝吗？",
+   "focus": "p5"
+  },
+  {
+   "sec": "postcard",
+   "speaker": "Dad",
+   "lang": "EN",
+   "en": "Love, Dad.",
+   "zh": "爱你的，爸爸。",
+   "focus": "p6"
+  },
+  {
+   "sec": "qa",
+   "speaker": "Girl",
+   "lang": "EN",
+   "en": "Where is Dad?",
+   "zh": "爸爸在哪里？",
+   "focus": "q1"
+  },
+  {
+   "sec": "qa",
+   "speaker": "Mark",
+   "lang": "EN",
+   "en": "He is in a big park in Sydney.",
+   "zh": "他在悉尼的一个大公园里。",
+   "focus": "a1"
+  },
+  {
+   "sec": "qa",
+   "speaker": "Girl",
+   "lang": "EN",
+   "en": "What's the weather like in Sydney?",
+   "zh": "悉尼天气怎么样？",
+   "focus": "q2"
+  },
+  {
+   "sec": "qa",
+   "speaker": "Mark",
+   "lang": "EN",
+   "en": "It's hot and sunny.",
+   "zh": "又热又晴。",
+   "focus": "a2"
+  },
+  {
+   "sec": "qa",
+   "speaker": "Girl",
+   "lang": "EN",
+   "en": "What do they do in the park?",
+   "zh": "他们在公园做什么？",
+   "focus": "q3"
+  },
+  {
+   "sec": "qa",
+   "speaker": "Mark",
+   "lang": "EN",
+   "en": "They play basketball, and the children swim in the pool.",
+   "zh": "他们打篮球，孩子们在游泳池游泳。",
+   "focus": "a3"
+  },
+  {
+   "sec": "qa",
+   "speaker": "Girl",
+   "lang": "EN",
+   "en": "Is it cold and windy in Beijing?",
+   "zh": "北京又冷又刮风吗？",
+   "focus": "q4"
+  },
+  {
+   "sec": "qa",
+   "speaker": "Mark",
+   "lang": "EN",
+   "en": "Yes, it is. And John can fly his kite there.",
+   "zh": "是的，约翰可以在那里放风筝。",
+   "focus": "a4"
+  },
+  {
+   "sec": "outro",
+   "speaker": "Narr",
+   "lang": "ZH",
+   "en": "最后记住第一个句型：What's the weather like in …？",
+   "en_sub": "What's the weather like in … ?",
+   "focus": "s1"
+  },
+  {
+   "sec": "outro",
+   "speaker": "Narr",
+   "lang": "ZH",
+   "en": "再记住两句：It's cool and sunny；On sunny days, we can。",
+   "en_sub": "It's cool and sunny. · On sunny days, we can … .",
+   "focus": "s2"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh">
+<head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;width:1920px;height:1080px;background:transparent;overflow:hidden;
+    font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .bar{position:absolute;left:96px;bottom:56px;max-width:1620px;
+    background:rgba(255,255,255,.95);border-radius:22px;padding:24px 34px 26px;
+    box-shadow:0 14px 40px rgba(20,50,80,.16)}
+  .who{display:inline-flex;align-items:center;gap:10px;font-size:23px;font-weight:700;letter-spacing:.12em;
+    color:#0f4c81;background:rgba(15,76,129,.08);padding:7px 16px;border-radius:999px}
+  .who i{width:9px;height:9px;border-radius:50%;background:#0f4c81;display:block}
+  body.top .bar{bottom:auto;top:52px}
+  .en{font-size:46px;line-height:1.32;color:#0d2233;font-weight:700;margin-top:14px;letter-spacing:.01em}
+  .en.sm{font-size:37px}
+  .zh{font-size:27px;color:#5d7488;margin-top:12px;line-height:1.4}
+
+</style></head>
+<body>
+  <div class="bar">
+    <div class="who" id="who"><i></i><span id="name"></span></div>
+    <div class="en" id="en"></div>
+    <div class="zh" id="zh"></div>
+  </div>
+<script>
+const DATA = /*DATA*/;
+const SECS = {intro:"开场",call:"Let's talk · 打电话问天气",weather:"Look and say · 六个城市",
+  tomorrow:"Let's learn · 明天的天气",pictures:"Look, ask and answer · 看图说天气",
+  activity:"Let's learn · 天气和活动",postcard:"Read and write · 爸爸的明信片",
+  qa:"Read · 回答问题",outro:"小结"};
+window.render = function(i){
+  const L = DATA.lines[i];
+  const zh = L.zh || L.en_sub || "";
+  document.body.classList.toggle("top", L.sec === "postcard" || L.sec === "qa");
+  document.getElementById("name").textContent = L.speaker === "Narr" ? "跟读提示" : L.speaker;
+  const enEl = document.getElementById("en");
+  enEl.textContent = L.en;
+  enEl.className = "en" + (L.en.length > 60 ? " sm" : "");
+  document.getElementById("zh").textContent = zh;
+};
+</script>
+</body></html>
