@@ -21,6 +21,8 @@ python3 -m venv .venv
 `render.py` 会自动在 `~/Library/Caches/ms-playwright` 下找 Chromium，
 也可用环境变量 `VK12_CHROMIUM` 指定路径。
 
+一台 Mac mini M4 上的实际版本、出片命令、渲染速度和出片实测记录，见 [`LOCAL-SETUP.md`](LOCAL-SETUP.md)。
+
 ## 成片编码兼容规范
 
 ### 故障现象与根因
