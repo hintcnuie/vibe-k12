@@ -48,10 +48,23 @@
       if (!visible) continue;
       const local = t - s.start;
       b.node.update(local, s.dur);
-      if (tl.meta.subtitles !== false && s.narration) {
+      if (tl.meta.subtitles !== false && (s.narration || s.lines)) {
         const a = Math.min(1, local / 0.5);
         const o = Math.min(1, Math.max(0, (s.dur - local) / 0.35));
-        sub.textContent = s.narration;
+        /* 多音色对话：字幕只显示"正在说的那一句"，带说话人 */
+        let txt = s.narration, who = '';
+        if (s.lines && s.lines.length) {
+          const sp = tl.meta.speakers || {};
+          let cur = s.lines[0];
+          for (const ln of s.lines) {
+            if (local + 0.12 >= ln.start) cur = ln; else break;
+          }
+          who = cur.who ? (sp[cur.who] || cur.who) : '';
+          txt = cur.text;
+        }
+        sub.textContent = (who ? who + '：' : '') + txt;
+        sub.classList.toggle('sub-girl', who === (tl.meta.speakers || {}).girl);
+        sub.classList.toggle('sub-boy', who === (tl.meta.speakers || {}).boy);
         sub.style.opacity = (a * o * 0.88).toFixed(3);
       } else {
         sub.style.opacity = '0';

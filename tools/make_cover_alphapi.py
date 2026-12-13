@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""AlphaPi 期 B 站封面（1920×1080，内容全在居中 1440 宽安全区）。
+
+用法：.venv/bin/python tools/make_cover_alphapi.py
+产物：covers/alphapi/cover-alphapi.png（入库留档，out/ 被 gitignore）
+自检：ffmpeg -i covers/alphapi/cover-alphapi.png -vf crop=1440:1080:240:0 covers/alphapi/preview-4x3.png
+"""
+import base64
+import sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from engine.render import find_chromium  # noqa: E402
+
+IMG = ROOT / "assets/alphapi/images/board-front.jpg"
+OUT = ROOT / "covers/alphapi/cover-alphapi.png"
+
+
+def data_uri(p: Path) -> str:
+    return "data:image/jpeg;base64," + base64.b64encode(p.read_bytes()).decode()
+
+
+HTML = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+#stage{position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(120% 95% at 84% 6%,#FFFFFF 0%,#EAFBF3 46%,#D8F0EC 100%)}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(18,58,90,.02) 0 1px,transparent 1px 4px),
+             repeating-linear-gradient(0deg,rgba(18,58,90,.014) 0 1px,transparent 1px 5px)}
+.safe{position:absolute;left:240px;top:0;width:1440px;height:1080px}
+.blob{position:absolute;border-radius:50%;filter:blur(2px)}
+.b1{width:520px;height:520px;left:-180px;top:-170px;background:#BFE6FF;opacity:.5}
+.b2{width:420px;height:420px;right:-150px;bottom:-140px;background:#C9F0D8;opacity:.55}
+.kicker{position:absolute;left:52px;top:196px;font-size:26px;letter-spacing:6px;
+  color:#3C7A66;font-weight:600}
+h1{position:absolute;left:52px;top:250px;width:860px;font-size:82px;line-height:1.18;
+  color:#123A5A;font-weight:800;letter-spacing:-1px}
+h1 em{font-style:normal;color:#1D8A6B}
+.sub{position:absolute;left:52px;top:498px;width:820px;font-size:34px;line-height:1.6;
+  color:#3D637D;font-weight:500}
+.tags{position:absolute;left:52px;top:640px;display:flex;gap:16px}
+.pill{border:2px solid #9BD6C2;border-radius:999px;padding:12px 26px;font-size:26px;
+  color:#1D7A62;background:#F2FCF8;font-weight:600}
+.pill.solid{background:#1D8A6B;color:#fff;border-color:#1D8A6B}
+.quote{position:absolute;left:52px;top:742px;width:760px;font-size:25px;line-height:1.85;
+  color:#5C7F97}
+.quote b{color:#123A5A}
+.card{position:absolute;right:6px;top:214px;width:458px;height:640px;background:#fff;
+  border-radius:26px;box-shadow:0 26px 60px rgba(16,60,90,.16);transform:rotate(-3.5deg);
+  overflow:hidden;border:8px solid #fff}
+.card img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.badge{position:absolute;right:22px;top:150px;transform:rotate(4deg);
+  background:#FF7A59;color:#fff;font-size:24px;font-weight:700;padding:10px 20px;
+  border-radius:12px;box-shadow:0 10px 22px rgba(255,90,60,.28)}
+.seal{position:absolute;right:6px;bottom:196px;width:120px;height:120px;border-radius:8px;
+  border:5px solid #C8402F;color:#C8402F;display:flex;align-items:center;justify-content:center;
+  font-size:44px;font-weight:800;line-height:1.05;text-align:center;letter-spacing:2px;
+  transform:rotate(-6deg);background:rgba(255,255,255,.72)}
+.corner{position:absolute;right:0;bottom:96px;font-size:22px;color:#6E93A8;letter-spacing:1px}
+</style></head><body><div id="stage"><div class="safe">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="kicker">VIBE · K12 上板第一课</div>
+  <h1>从 <em>ESP32</em><br>到 <em>AlphaPi</em></h1>
+  <div class="sub">单片机是什么？<br>两块小脑子怎么分工，板子怎么玩？</div>
+  <div class="tags"><span class="pill solid">小学生也能玩</span>
+    <span class="pill">全程一问一答</span><span class="pill">真板实拍</span></div>
+  <div class="quote">一块比指甲盖大一点的芯片，<b>一秒想一亿六千万次</b>；<br>
+    口袋里能装下程序、加速度计，还有一把能改的旋钮。</div>
+  <div class="card"><img src="__IMG__"></div>
+  <div class="badge">AlphaPi STEM</div>
+  <div class="seal">上板<br>说明</div>
+  <div class="corner">vibe-k12 · 单片机第一课</div>
+</div></div></body></html>"""
+
+
+def main():
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    html = HTML.replace("__IMG__", data_uri(IMG))
+    tmp = Path("/tmp/cover_alphapi.html")
+    tmp.write_text(html, encoding="utf-8")
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(executable_path=find_chromium(), args=["--font-render-hinting=none"])
+        pg = b.new_page(viewport={"width": 1920, "height": 1080}, device_scale_factor=1)
+        pg.goto(tmp.as_uri())
+        pg.wait_for_timeout(1200)
+        pg.screenshot(path=str(OUT))
+        b.close()
+    print(OUT)
+
+
+if __name__ == "__main__":
+    main()

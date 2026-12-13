@@ -99,13 +99,50 @@ def main():
     print(f"■ 项目：{meta['title']}  场景 {len(scenes)} 个")
 
     # ---------- 1. 配音 ----------
-    wavs, dur = [], []
+    wavs, dur, ltim = [], [], []
+    voices = cfg.get("voices") or {}          # 多音色对话：who -> voice_cfg
     for i, sc in enumerate(scenes):
         narr = (sc.get("narration") or "").strip()
         wav = audio_dir / f"seg_{i:02d}.wav"
+        lines = sc.get("lines") or []
+        if lines:
+            # ---- 多音色对话：逐句合成，按 gap 拼接成一段对白 ----
+            parts, lt, cursor = [], [], 0.0
+            for j, ln in enumerate(lines):
+                text = (ln.get("text") or "").strip()
+                if not text:
+                    continue
+                gap = float(ln.get("gap", 0.32))
+                lw = audio_dir / f"seg_{i:02d}_l{j}.wav"
+                vcfg = voices.get(ln.get("who")) or cfg.get("voice")
+                if not vcfg:
+                    raise SystemExit(f"第 {i} 屏第 {j} 句缺少音色（who={ln.get('who')}）")
+                if a.skip_tts and lw.exists():
+                    print(f"  [{i:02d}] 复用配音({ln.get('who', '')}) {text[:18]}…")
+                else:
+                    print(f"  [{i:02d}] 配音({ln.get('who', '')}) {text[:18]}…")
+                    synth(text, lw, vcfg)
+                data, sr = sf.read(lw, dtype="float32", always_2d=False)
+                if sr != SR:
+                    raise SystemExit(f"采样率不一致：{lw} {sr}")
+                if parts:
+                    cursor += gap
+                lt.append({"who": ln.get("who", ""), "text": text,
+                           "start": round(VOICE_LEAD + cursor, 3),
+                           "dur": round(len(data) / SR, 3)})
+                parts.append(data)
+                cursor += len(data) / SR
+            audio = (np.concatenate(parts).astype(np.float32)
+                     if parts else np.zeros(SR // 2, dtype=np.float32))
+            sf.write(wav, audio, SR)
+            wavs.append(wav)
+            dur.append(len(audio) / SR)
+            ltim.append(lt)
+            continue
         if not narr:
             wavs.append(None)
             dur.append(float(sc.get("dur", 3.0)))
+            ltim.append(None)
             continue
         if a.skip_tts and wav.exists():
             print(f"  [{i:02d}] 复用配音 {narr[:18]}…")
@@ -114,18 +151,24 @@ def main():
             synth(narr, wav, cfg["voice"])
         wavs.append(wav)
         dur.append(dur_of(wav))
+        ltim.append(None)
     print(f"  配音完成，总时长 {sum(dur):.1f}s")
+
 
     # ---------- 2. 时间轴 ----------
     entries, t = [], lead
     for i, sc in enumerate(scenes):
         pad = float(sc.get("pad", 1.4))
         d = max(dur[i] + pad, 2.6)
+        narr = sc.get("narration") or ""
+        if not narr and ltim[i]:
+            narr = " ".join(x["text"] for x in ltim[i])
         entries.append({
             "index": i,
             "template": sc["template"],
             "props": sc.get("props", {}),
-            "narration": sc.get("narration", ""),
+            "narration": narr,
+            "lines": ltim[i],          # 多音色对话的逐句时间（相对场景起点）
             "start": round(t, 3),
             "dur": round(d, 3),
             "audio_dur": round(dur[i], 3),

@@ -103,13 +103,15 @@ vibe-k12/
 │   ├── jieqi.json     # 二十四节气的由来（横版 16:9 · B站，192.4s，黄道圆盘 24 格动画，Index 童音 boy_hero）
 │   ├── dianci.json    # 电磁铁与电磁起重机（横版 16:9 · B站，~224s，通电吸起/断电掉落演示 + 拼装步骤，Index 童音 boy_hero）
 │   ├── dongzhi.json   # 冬至的故事（横版 16:9 · B站，219.9s，圆盘聚焦冬至 + 九九消寒图 81 瓣染色，Index 童音 boy_hero）
+│   ├── alphapi.json   # 从 ESP32 到 AlphaPi（横版 16:9 · B站，童趣主题，23 屏 108 句双人对话，girl_real + boy_hero）
 │   └── xiangyu.json    # 相遇问题（竖版 3:4，超出课本，练习用）
 ├── english/            # ★ 第二条生产线：课本跟读视频（课本页原图 + 镜头跟随 + 字幕条）
 │   ├── README.md       # 系列规范：新做一期照这里抄
 │   └── unit5-weather/  # 人教五上 Unit 5 Weather（横版 16:9，294s，59 句）
 ├── assets/             # 剧本专属素材（拓片字形、封面插图），按 id 分目录
 │   ├── daxue/          # 兆字金文/小篆/楷书拓片、封面角色插图
-│   └── dongzhi/        # 医圣张仲景像（含 @2x 放大版）、九字消寒图、梅花消寒图
+│   ├── dongzhi/        # 医圣张仲景像（含 @2x 放大版）、九字消寒图、梅花消寒图
+│   └── alphapi/        # AlphaPi 主板正/背面实拍、单片机/两个小脑子/三个动作卡通插画（来自 alphapi-playground）
 ├── engine/
 │   ├── build.py        # 主流程（配音→时间轴→渲染→混音→编码）
 │   ├── tts_edge.py     # edge-tts 配音（在线合成，少年音）
@@ -131,7 +133,8 @@ vibe-k12/
 │   ├── scripts/           # 讲稿文字版（每期一个 JSON：画面文字+旁白+课本出处）
 │   │   └── sudu.json
 │   ├── lucheng-lesson.md  # 课本梳理 + 讲稿 + 易错点
-│   └── storyboard.md      # 立冬分镜
+│   ├── storyboard.md      # 立冬分镜
+│   └── alphapi-storyboard.md  # AlphaPi 分期分镜（23 屏，从 content/alphapi.json 生成）
 └── .venv               # 项目环境
 ```
 
@@ -150,6 +153,7 @@ vibe-k12/
 | `out/dianci/dianci.mp4` | 电磁铁与电磁起重机（横版 16:9 · B站 · 通电吸起/断电掉落演示 · 五步拼装流程 · Index TTS 真人童音 boy_hero） | ~224s | `content/dianci.json` |
 | `english/unit5-weather/out/unit5-weather.mp4` | 第五单元 Weather 课文跟读（人教五上 · 横版 16:9 · 课本页镜头跟随 + 英中字幕条 · Index 童音 · 语速 90%） | 294.2s | `english/unit5-weather/dialogue.json` |
 | `out/dongzhi/dongzhi.mp4` | 冬至的故事（横版 16:9 · B站 · 节气圆盘聚焦冬至 · 张仲景与娇耳汤 · 九九消寒图 81 瓣逐日染色 · Index TTS 真人童音 boy_hero） | 219.9s | `content/dongzhi.json` |
+| `out/alphapi/alphapi.mp4` | 从 ESP32 到 AlphaPi —— 单片机是什么，AlphaPi 怎么玩（横版 16:9 · B站 · 童趣主题 · 23 屏 108 句哥哥妹妹一问一答 · 流程图/加速度计演示 · girl_real + boy_hero） | 516.4s | `content/alphapi.json` |
 
 ## 跑一条片子
 
@@ -234,7 +238,7 @@ cd vibe-k12
 | `timeline` | 横轴四节点，可高亮 | `points[]` `active` `badge` `fact` |
 | `ritual` | 左标题 + 右三步流程 | `title` `steps[{n,t}]` |
 | `food` | 圆角卡片（3~5 张），字符或图标 + 名称 + 说明；`items[].icon` 挂简笔画 | `title` `items[{e|icon,n,d}]` `note` |
-| `table` | 成绩表：表头 + 数据行，可高亮；`rows[].icon` 给首列挂简笔画 | `title` `cols[]` `rows[{cells[],hl,icon}]` `note` |
+| `table` | 成绩表：表头 + 数据行，可高亮；`rows[].icon` 给首列挂简笔画。`widths`（如 `[0.8,1.0,1.5]`）调列宽，`scale`（如 `0.82`）+ `width` 整体缩放，5 行以上的密表用它压到字幕线以上 | `title` `cols[]` `rows[{cells[],hl,icon}]` `note` `widths` `scale` `width` |
 | `formula` | 三词公式，逐块落下，每项带释义 | `a` `b` `c` `op` `ca` `cb` `cc` `note` |
 | `motion` | 路面 + 小车匀速行驶 + 时间/路程/速度实时读数 | `v` `path` `tMax` `unitT` `unitD` `title` `note` |
 | `ratio` | 关系三角：路程在顶，速度×时间在下，三个变形公式 | `top` `left` `right` `formulas[]` `note` |
@@ -246,6 +250,8 @@ cd vibe-k12
 | `figure` | 附件原图展示位：左图（白衬纸 + 投影 + 极慢推近）右文（小题 + 大标题 + 圆点条目 + 图注），给文物/画像/拓片这类"必须用真图"的素材 | `img` `kicker` `title` `lines[]` `cap` `wide` |
 | `plum` | 九九消寒图动画：九朵梅 × 九瓣 = 81 瓣，按天数一瓣一瓣染红（右下角可挂原图对照），同时跑「第 N 天」计数与进度条 | `head` `note` `done` `ref` |
 | `outro` | 结尾三行 + 落款印章 | `lines[]` `tag` |
+| `flow` | 流程图：一串节点带箭头逐段长出（`dir:"td"` 改纵向），可挂简笔画图标与脚注 | `head` `dir` `nodes[{t,s,icon}]` `links[]` `note` |
+| `tilt` | 加速度计演示：板子按场景时间分四段（平放 → 摇 → 倾斜 → 翻面），右侧 x/y/z/合量实时数字，合量越界变红 | `title` `note` |
 
 要加新模板：在 `templates/scenes.js` 里加一个函数，返回 `{el, update(local,dur)}`，
 并在 `style.css` 加样式。**update 必须是纯函数**——给定时间 t 画面状态唯一确定，
@@ -467,7 +473,7 @@ TTS 能力由 Windows 主机上的 `tts-gateway`（IndexTTS 2.5，CUDA）以 **H
 
 | 访问位置 | 地址 | 说明 |
 |---|---|---|
-| 网关本机 | `http://127.0.0.1:8080` | 在跑网关的 Windows 上直连 |
+| 网关本机 | `http://127.0.0.1:8080` | 在跑网关的机器上直连（Windows 主机，或 Mac 上装的 TTS Gateway.app） |
 | 局域网 | `http://192.168.50.249:8080` | 同网段任何设备 / 服务可调；监听 `0.0.0.0`，防火墙已放行 TCP 8080 |
 
 开工前先健康检查：`curl http://192.168.50.249:8080/health`，返回 `"ok": true` 即可。
@@ -495,6 +501,46 @@ Mac 上表现为 `ping` 不通、`curl` 直接 connection refused（错误码 7�
 3. 免权限兜底（本机合成、再把成品音频搬过去）：在 Windows 上按剧本逐句 POST `/tts` 存 `seg_NN.wav`，
    `ffmpeg -ac 1 -ar 44100` 重采样（网关只出 24kHz，工程要求 44.1kHz —— `--skip-tts` 不会帮你转，会直接报采样率不一致），
    丢进 `out/<id>/audio/`，Mac 端 `build.py ... --skip-tts` 只渲画面。
+
+**Mac 本机网关（2026-12 起）**
+
+Mac mini M4 上也装了同一套 `TTS Gateway.app`（IndexTTS 2.5 · mlx int8 · Apple Silicon Metal），
+地址同样是 `http://127.0.0.1:8080`，19 个音色。没有 Windows 主机在手时：
+
+```bash
+curl http://127.0.0.1:8080/health          # "ok": true, engines.indextts.loaded
+TTS_BASE=http://127.0.0.1:8080 .venv/bin/python engine/build.py content/alphapi.json
+```
+
+**坑**：`engine/tts_index.py` 的默认 `BASE` 指向局域网 `192.168.50.249:8080`（Windows 主机）。
+Windows 主机关着，或换了网段的 Mac 上跑片，不带 `TTS_BASE` 会卡在重试里空转，
+日志只停在「配音(...)」一行不动。先 `curl 127.0.0.1:8080/health`，再决定指向哪个。
+本机网关比 Windows 独显慢（实测 RTF≈4：6.6s 音频要 26s 合成），百句级片子光配音就半小时，
+跑片请放后台（`nohup ... &`，再用 `tail -f build.log` 看进度）。
+
+### 多音色对话（一屏多人说话）
+
+默认一屏只有一句旁白（`voice` + `text`）。要一问一答，屏里写 `lines[]`，剧本顶层写 `voices` 映射：
+
+```json
+"voices": { "girl": "girl_real", "boy": "boy_hero" },
+"speakers": { "girl": "妹妹", "boy": "哥哥" },
+"scenes": [{
+  "template": "figure", "duration": 0,
+  "lines": [
+    { "who": "girl", "text": "哥哥，这块小板子是什么呀？" },
+    { "who": "boy",  "text": "这是 AlphaPi，一块会听话的小板子。", "gap": 1.2 }
+  ]
+}]
+```
+
+- `who` 对应 `voices` 的键；`gap` 是这句**后面**的留白（秒，默认 0.9）。
+- `duration: 0` 按音频长度自动撑开；一屏时长 = 所有句子 + 所有 gap。
+- build 逐句合成 `seg_XX_lJ.wav`，再拼接成 `seg_XX.wav`；时间轴每屏多一条 `lines`（`start`/`dur`/`who`/`text`）。
+- `player.html` 见到 `lines` 就把字幕切成「当前正在说的那一句」，前缀说话人名，女孩 `#C0407A`、男孩 `#17496B` 着色。
+- `who` 没有对应音色会直接报错，不会悄悄退回默认音色。
+
+样例：`content/alphapi.json`（23 屏 / 108 句，妹妹 + 哥哥）。
 
 **直接调 HTTP（任何语言、任何服务都能用）**
 

@@ -557,14 +557,17 @@
     table(p_) {
       const cols = p_.cols || [];
       const rows = p_.rows || [];
+      const widths = (p_.widths || cols.map(() => 1)).map(w => w + 'fr').join(' ');
       const el = mk('div', 'tb', `
+        <div class="tb-inner" style="transform:scale(${p_.scale || 1})">
         <div class="tb-title">${p_.title || ''}</div>
-        <div class="tb-grid" style="grid-template-columns:repeat(${cols.length},1fr)">
+        <div class="tb-grid" style="grid-template-columns:${widths};${p_.width ? `width:${p_.width}px;` : ''}">
           ${cols.map(c => `<div class="tb-cell tb-head">${c}</div>`).join('')}
           ${rows.map((r, i) => r.cells.map((c, j) =>
             `<div class="tb-cell tb-body" data-row="${i}">${j === 0 && r.icon && window.ICONS[r.icon] ? `<i class="tb-ico">${window.ICONS[r.icon]}</i>` : ''}${c}</div>`).join('')).join('')}
         </div>
-        <div class="tb-note">${p_.note || ''}</div>`);
+        <div class="tb-note">${p_.note || ''}</div>
+        </div>`);
       const title = el.querySelector('.tb-title'), note = el.querySelector('.tb-note');
       const heads = [...el.querySelectorAll('.tb-head')];
       const bodies = [...el.querySelectorAll('.tb-body')];
@@ -626,6 +629,10 @@
         <div class="fm-note">${p_.note || ''}</div>`);
       const terms = [...el.querySelectorAll('.fm-term')];
       const ops = [...el.querySelectorAll('.fm-op')];
+      if (p_.fs) {   // 词条太长时整体缩字号（默认 92px 只装得下 3 个字）
+        terms.forEach(n => n.style.fontSize = p_.fs + 'px');
+        ops.forEach(n => n.style.fontSize = Math.round(p_.fs * .78) + 'px');
+      }
       const caps = [...el.querySelectorAll('.fm-cap')];
       const note = el.querySelector('.fm-note');
       return {
@@ -1069,7 +1076,7 @@
         <div class="fg-art"><img src="${p_.img || ''}" alt=""><div class="fg-mat"></div></div>
         <div class="fg-txt">
           <div class="fg-kicker">${p_.kicker || ''}</div>
-          <div class="fg-title">${p_.title || ''}</div>
+          <div class="fg-title"${p_.fs ? ` style="font-size:${p_.fs}px"` : ''}>${p_.title || ''}</div>
           <div class="fg-lines">${lines.map(t => `<div class="fg-line">${t}</div>`).join('')}</div>
           <div class="fg-cap">${p_.cap || ''}</div>
         </div>`);
@@ -1145,6 +1152,122 @@
           tags.forEach((t, i) => t.classList.toggle('on', i === cur && k > 0));
           note.style.opacity = eo(l, .6, .9).toFixed(3);
           done.style.opacity = eo(l, S0 + span + .1, .9).toFixed(3);
+        }
+      };
+    },
+
+    /* 19 流程图：一串节点 + 箭头，逐段长出来
+       props: head / dir("lr"|"td") / nodes[{t,s,icon}] / links[每段箭头的文字] / note */
+    flow(p_) {
+      const nodes = p_.nodes || [];
+      const links = p_.links || [];
+      const td = (p_.dir || 'lr') === 'td';
+      const el = mk('div', 'fl' + (td ? ' fl-td' : ''), `
+        <div class="fl-head">${p_.head || ''}</div>
+        <div class="fl-row">
+          ${nodes.map((n, i) => `
+            ${i ? `<div class="fl-link"><span class="fl-lb">${links[i - 1] || ''}</span><i class="fl-arrow"></i></div>` : ''}
+            <div class="fl-node">
+              ${n.icon && window.ICONS[n.icon] ? `<i class="fl-ico">${window.ICONS[n.icon]}</i>` : ''}
+              <div class="fl-t">${n.t || ''}</div>
+              <div class="fl-s">${(n.s || '').replace(/\n/g, '<br>')}</div>
+            </div>`).join('')}
+        </div>
+        <div class="fl-note">${p_.note || ''}</div>`);
+      const head = el.querySelector('.fl-head'), note = el.querySelector('.fl-note');
+      const ns = [...el.querySelectorAll('.fl-node')];
+      const as = [...el.querySelectorAll('.fl-arrow')];
+      const lbs = [...el.querySelectorAll('.fl-lb')];
+      const S = 0.5;      // 节点之间的出场间隔
+      return {
+        el, update(l) {
+          head.style.opacity = eo(l, 0, .6).toFixed(3);
+          ns.forEach((n, i) => pop(n, eo(l, .35 + i * S, .7), .9));
+          as.forEach((a, i) => {
+            const q = ei(l, .35 + i * S + .26, .45);
+            a.style.transform = (td
+              ? `scaleY(${q.toFixed(3)})`
+              : `scaleX(${q.toFixed(3)})`);
+          });
+          lbs.forEach((b, i) => { b.style.opacity = eo(l, .35 + i * S + .38, .5).toFixed(3); });
+          note.style.opacity = eo(l, .35 + nodes.length * S, .8).toFixed(3);
+        }
+      };
+    },
+
+    /* 20 加速度计：板子在 平放 → 摇一摇 → 倾斜 → 翻面 之间切换，读数实时变
+       props: head / note */
+    tilt(p_) {
+      const dots = Array.from({ length: 25 }, () => '<span></span>').join('');
+      const el = mk('div', 'tlt', `
+        <div class="tlt-head">${p_.head || ''}</div>
+        <div class="tlt-body">
+          <div class="tlt-stage">
+            <div class="tlt-board"><div class="tlt-5">${dots}</div><div class="tlt-name">AlphaPi</div></div>
+            <div class="tlt-badge">平放</div>
+          </div>
+          <div class="tlt-read">
+            ${['x', 'y', 'z'].map(k => `
+              <div class="tlt-row"><span class="tlt-k">${k}</span>
+                <div class="tlt-bar"><i></i><em></em></div>
+                <span class="tlt-v">0</span></div>`).join('')}
+            <div class="tlt-row tlt-mag"><span class="tlt-k">合量</span>
+              <div class="tlt-bar"><span class="tlt-lo"></span><span class="tlt-hi"></span><i></i></div>
+              <span class="tlt-v">0</span></div>
+            <div class="tlt-note">${p_.note || ''}</div>
+          </div>
+        </div>`);
+      const board = el.querySelector('.tlt-board'), badge = el.querySelector('.tlt-badge');
+      const rows = [...el.querySelectorAll('.tlt-row')].filter(r => !r.classList.contains('tlt-mag'));
+      const magRow = el.querySelector('.tlt-mag');
+      const MAG_LO = 400, MAG_HI = 1300;
+
+      const setBar = (row, v, lo, hi, fromCenter) => {
+        const f = clamp01((v - lo) / (hi - lo));
+        const fill = row.querySelector('i');
+        if (fromCenter) {
+          if (f >= .5) { fill.style.left = '50%'; fill.style.width = ((f - .5) * 100).toFixed(1) + '%'; }
+          else { fill.style.left = (f * 100).toFixed(1) + '%'; fill.style.width = ((.5 - f) * 100).toFixed(1) + '%'; }
+        } else {
+          fill.style.left = '0'; fill.style.width = (f * 100).toFixed(1) + '%';
+        }
+        row.querySelector('.tlt-v').textContent = Math.round(v);
+        return f;
+      };
+
+      return {
+        el, update(l, dur) {
+          const f = clamp01(l / Math.max(dur, 1));
+          let x = 30, y = 60, z = -900, mag = 875, name = '平放', cls = '';
+          if (f < .22) {                       /* 平放 */
+            x = 30; y = 60; z = -900; mag = 875;
+          } else if (f < .5) {                 /* 摇一摇 */
+            const s = Math.sin(l * 7.5);
+            x = 30 + 110 * s; y = 60 + 60 * Math.cos(l * 7.5 * 0.6);
+            z = -900 + 40 * s; mag = 875 + 320 * s;
+            name = '摇一摇'; cls = 'shake';
+          } else if (f < .74) {                /* 倾斜 */
+            x = 520; y = 300; z = -640; mag = 875;
+            name = '倾斜'; cls = 'tilt';
+          } else {                             /* 翻面 */
+            x = 30; y = 60; z = 870; mag = 872;
+            name = '翻面'; cls = 'flip';
+          }
+          /* 板子动作：平放静止；摇-横向抖动；倾斜-侧转；翻面-上下颠倒 */
+          let tr = '';
+          if (cls === 'shake') tr = `translateX(${(Math.sin(l * 7.5) * 26).toFixed(1)}px) rotate(${(Math.sin(l * 7.5) * 4).toFixed(2)}deg)`;
+          else if (cls === 'tilt') tr = 'rotate(34deg)';
+          else if (cls === 'flip') tr = 'rotateX(180deg)';
+          board.style.transform = tr || 'none';
+          board.className = 'tlt-board' + (cls === 'shake' ? ' is-shake' : '');
+          badge.textContent = name;
+          badge.className = 'tlt-badge' + (cls ? ' ' + cls : '');
+          setBar(rows[0], x, -1000, 1000, true);
+          setBar(rows[1], y, -1000, 1000, true);
+          setBar(rows[2], z, -1000, 1000, true);
+          const mf = setBar(magRow, mag, MAG_LO, MAG_HI, false);
+          magRow.classList.toggle('out', mag > 1150 || mag < 550);
+          magRow.style.opacity = eo(l, 0, .6).toFixed(3);
         }
       };
     },
