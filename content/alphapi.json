@@ -1,7 +1,7 @@
 {
   "meta": {
     "id": "alphapi",
-    "title": "从 ESP32 到 AlphaPi",
+    "title": "给小学生介绍 AlphaPi，顺便普及一点单片机知识",
     "subtitle": "一块会说话的小板子，是怎么想、怎么做的",
     "fps": 30,
     "width": 1920,
@@ -43,7 +43,7 @@
         {
           "who": "boy",
           "text": "这是 AlphaPi Zero，一块会说话的小板子。",
-          "say": "这是阿尔法派零，一块会说话的小板子。"
+          "say": "这是阿尔法派 zero，一块会说话的小板子。"
         },
         {
           "who": "girl",
@@ -52,12 +52,12 @@
       ],
       "props": {
         "kicker": "vibe 知识 · 一块会说话的小板子",
-        "title": "从 ESP32 到 AlphaPi",
-        "sub": "它是怎么想、怎么说、怎么做的",
+        "title": "给小学生介绍 AlphaPi",
+        "sub": "顺便普及一点单片机知识",
         "seal": "芯",
         "corner": "核桃 AlphaPi Zero · 小学生上板说明书",
         "art": "assets/images/board-front.jpg",
-        "size": 132
+        "size": 66
       }
     },
     {
