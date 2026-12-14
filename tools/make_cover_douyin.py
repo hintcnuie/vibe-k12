@@ -53,11 +53,11 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
 .pill.solid{background:#1D8A6B;color:#fff;border-color:#1D8A6B}
 </style></head><body><div id="stage">
   <div class="kicker">VIBE · K12 单片机第一课</div>
-  <div class="t1">指甲盖大的小电脑</div>
+  <div class="t1">会看、会听、会摇</div>
   <div class="t2">小学生也能玩</div>
   <div class="card"><img src="__IMG__"></div>
   <div class="badge">AlphaPi Zero</div>
-  <div class="tagline">会看、会听、会摇 · 5 分钟认识这块板子</div>
+  <div class="tagline">这块板子叫什么、能做什么 · 5 分钟</div>
   <div class="pills"><span class="pill solid">真板实拍</span><span class="pill">零基础</span></div>
 </div></body></html>"""
 
