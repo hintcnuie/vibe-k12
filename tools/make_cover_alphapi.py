@@ -71,7 +71,7 @@ h1 em{font-style:normal;color:#1D8A6B}
   <div class="quote">一块比指甲盖大一点的芯片，<b>一秒想一亿六千万次</b>；<br>
     口袋里能装下程序、加速度计，还有一把能改的旋钮。</div>
   <div class="card"><img src="__IMG__"></div>
-  <div class="badge">AlphaPi STEM</div>
+  <div class="badge">AlphaPi Zero</div>
   <div class="seal">上板<br>说明</div>
   <div class="corner">vibe-k12 · 单片机第一课</div>
 </div></div></body></html>"""
