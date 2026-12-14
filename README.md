@@ -791,6 +791,8 @@ tools/commit-with-issue.sh "feat(scope): 做了什么"   # 不装钩子时的替
 ```
 
 钩子会自动建 issue 并回填 `Refs #N`，正文先铺骨架（带 TODO 标记），提交者再用 `gh issue edit <N> --body-file <文件>` 补实。
+
+> 踩过的坑：`git commit --amend --no-edit -m "..."` 里的 `--no-edit` 会盖掉 `-m`，amend 出来还是原消息、`Refs` 永远落不了盘。必须写成 `git commit --amend -q -m "$MSG" -m "Refs #$NUM"`（两个 `-m` 分两段，不加 `--no-edit`）。
 纯错别字/格式化这类不产生行为的提交可以 `SKIP_ISSUE_HOOK=1 git commit ...` 跳过，但当天要在相关 issue 里留一句。
 
 ## 已知约束

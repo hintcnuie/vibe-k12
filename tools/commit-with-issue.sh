@@ -32,10 +32,7 @@ NUM=$(printf '%s' "$OUT" | sed -E 's/^#([0-9]+).*/\1/')
 URL=$(printf '%s' "$OUT" | grep -o 'https://[^ ]*' | head -1)
 echo "已建 issue #$NUM：$URL"
 
-TMP=$(mktemp)
-printf '%s\n\nRefs #%s\n' "$BODY" "$NUM" > "$TMP"
-SKIP_ISSUE_HOOK=1 git commit --amend --no-edit -q -F "$TMP"
-rm -f "$TMP"
+SKIP_ISSUE_HOOK=1 git commit --amend -q -m "$BODY" -m "Refs #$NUM"
 
 echo "提交已回填引用：$(git log -1 --oneline)"
 echo "补写 issue 正文：gh issue edit $NUM -R hintcnuie/vibe-k12 --body-file <文件>"
