@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>vibe-k12 vertical player</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+  body{position:relative;font-family:"PingFang SC","Hiragino Sans GB",sans-serif;
+    background:radial-gradient(115% 70% at 50% 4%,#FFFFFF 0%,#EAFBF3 40%,#D2EDE8 100%)}
+  body::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(90deg,rgba(18,58,90,.02) 0 1px,transparent 1px 4px),
+               repeating-linear-gradient(0deg,rgba(18,58,90,.014) 0 1px,transparent 1px 5px)}
+  .top{position:absolute;left:0;right:0;top:88px;text-align:center;
+    font-size:34px;letter-spacing:3px;color:#7FA8B8;font-weight:600}
+  .card{position:absolute;left:0;top:180px;width:1080px;height:608px;overflow:hidden;
+    border-radius:26px;border:3px solid #fff;box-shadow:0 26px 60px rgba(16,60,90,.18);
+    background:#fff}
+  #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;
+    transform:scale(.5625);transform-origin:0 0}
+  .label{position:absolute;left:60px;width:960px;top:852px;text-align:center;
+    font-size:46px;font-weight:700;color:#20556F;letter-spacing:1px}
+  .cap{position:absolute;left:60px;width:880px;top:958px;text-align:left;
+    font-size:84px;line-height:1.36;font-weight:700;color:#123A5A;opacity:0}
+  .cap .who{color:#C0407A}
+  .cap.boy .who{color:#17496B}
+  .foot{position:absolute;left:0;right:0;bottom:300px;text-align:center;
+    font-size:30px;color:#7FA8B8;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="top">vibe-k12 · 单片机第一课</div>
+<div class="card"><div id="stage"></div></div>
+<div class="label" id="label"></div>
+<div class="cap" id="cap"></div>
+<div class="foot">完整工程与实测数据 · 评论区置顶</div>
+<script src="timeline.js"></script>
+<script src="icons.js"></script>
+<script src="scenes.js"></script>
+<script>
+(function () {
+  const tl = window.__TIMELINE__;
+  if (!tl) throw new Error('缺少 timeline.js');
+  const stage = document.getElementById('stage');
+  const labelEl = document.getElementById('label');
+  const capEl = document.getElementById('cap');
+
+  // 竖版每屏的小标题（横版里的英文大标题在手机上太小，换成一句中文）
+  const LABELS = [
+    '开场 · 这块小板子是什么','正面：点阵屏和三个按键','单片机 = 一颗小电脑','它和电脑差在哪',
+    '只做三件事：输入 · 判断 · 输出','它藏在电饭锅和电梯里','芯片参数：ESP32-C3',
+    '两个小脑子：一个想，一个做','连线图：USB-C 与 UART','为什么不让一个全干','小书包：四个文件',
+    '三个动作，三句话','加速度计读到的数字','三种动作，三把尺子','你可以自己拧的旋钮','本期小结','下一期：把它拆开'
+  ];
+
+  document.body.classList.add('theme-' + (tl.meta.theme || 'paper'));
+
+  const built = tl.scenes.map(s => {
+    const tpl = window.SCENES[s.template];
+    if (!tpl) throw new Error('未知模板: ' + s.template);
+    const node = tpl(s.props || {});
+    const sec = document.createElement('section');
+    sec.className = 'scene';
+    sec.appendChild(node.el);
+    stage.appendChild(sec);
+    return { sec, node, s };
+  });
+
+  const total = tl.total;
+  window.__TOTAL__ = total;
+
+  window.renderFrame = function (t) {
+    if (t < 0) t = 0;
+    if (t > total) t = total;
+    for (let i = 0; i < built.length; i++) {
+      const b = built[i], s = b.s;
+      const visible = t >= s.start && t < s.start + s.dur;
+      b.sec.style.display = visible ? 'block' : 'none';
+      if (!visible) continue;
+      const local = t - s.start;
+      b.node.update(local, s.dur);
+
+      labelEl.textContent = LABELS[i] || '';
+      labelEl.style.opacity = Math.min(1, local / .4).toFixed(3);
+
+      let txt = s.narration, who = '';
+      if (s.lines && s.lines.length) {
+        const sp = tl.meta.speakers || {};
+        let cur = s.lines[0];
+        for (const ln of s.lines) { if (local + 0.12 >= ln.start) cur = ln; else break; }
+        who = cur.who ? (sp[cur.who] || cur.who) : '';
+        txt = cur.text;
+      }
+      const a = Math.min(1, local / 0.45);
+      const o = Math.min(1, Math.max(0, (s.dur - local) / 0.4));
+      capEl.style.opacity = (a * o).toFixed(3);
+      capEl.innerHTML = (who ? '<span class="who">' + who + '</span>：' : '') + txt;
+      capEl.className = 'cap' + (who === (tl.meta.speakers || {}).girl ? ' girl' : (who === (tl.meta.speakers || {}).boy ? ' boy' : ''));
+      // 长句自动缩字号，保证落在大字区里
+      const chars = txt.length + (who ? who.length + 1 : 0);
+      capEl.style.fontSize = (chars > 40 ? 62 : chars > 30 ? 70 : chars > 20 ? 78 : 84) + 'px';
+    }
+  };
+
+  window.renderFrame(0);
+  window.__READY__ = true;
+})();
+</script>
+</body>
+</html>

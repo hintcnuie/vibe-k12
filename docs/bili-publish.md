@@ -1,6 +1,8 @@
 # B站投稿：给小学生介绍 AlphaPi
 
-> 本期成片 `out/alphapi/alphapi.mp4`（327.9s / 27.2MB），封面 `covers/alphapi/cover-bili-16x9.png`，
+> 本期成片（带字幕 B站母版）已备份至 NAS：`/Volumes/video/2026/单片机/从 ESP32 到 AlphaPi-小学生上板说明书.mp4`
+> （md5 `3fce60b242f42837a43788a9710b83cf`，327.9s / 27.2MB）；本地 `out/alphapi/alphapi.mp4` 现为无字幕母版。
+> 封面 `covers/alphapi/cover-bili-16x9.png`，
 > 首页图 `covers/alphapi/cover-bili-4x3.png`。本文档是投稿时对着填的清单。
 
 ## 一、成片自检（对照 B站投稿要求）
@@ -55,7 +57,6 @@
 
 片子里那块板子是核桃编程送的 AlphaPi Zero（不是广告，实测记录见仓库）。
 
-章节：
 章节：
 00:00 开场：这块小板子是什么
 00:13 正面：点阵屏和三个按键

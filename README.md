@@ -153,7 +153,8 @@ vibe-k12/
 | `out/dianci/dianci.mp4` | 电磁铁与电磁起重机（横版 16:9 · B站 · 通电吸起/断电掉落演示 · 五步拼装流程 · Index TTS 真人童音 boy_hero） | ~224s | `content/dianci.json` |
 | `english/unit5-weather/out/unit5-weather.mp4` | 第五单元 Weather 课文跟读（人教五上 · 横版 16:9 · 课本页镜头跟随 + 英中字幕条 · Index 童音 · 语速 90%） | 294.2s | `english/unit5-weather/dialogue.json` |
 | `out/dongzhi/dongzhi.mp4` | 冬至的故事（横版 16:9 · B站 · 节气圆盘聚焦冬至 · 张仲景与娇耳汤 · 九九消寒图 81 瓣逐日染色 · Index TTS 真人童音 boy_hero） | 219.9s | `content/dongzhi.json` |
-| `out/alphapi/alphapi.mp4` | 给小学生介绍 AlphaPi，顺便普及一点单片机知识（B站标题；片内标题卡「给小学生介绍 AlphaPi」·横版 16:9 · B站 · 童趣主题 · 17 屏 63 句哥哥妹妹一问一答 · 流程图/加速度计演示 · girl_jie + boy_hero · 板子叫 AlphaPi Zero，念作「阿尔法派 zero」） | 327.9s | `content/alphapi.json` |
+| `out/alphapi/alphapi.mp4`（带字幕 B站母版在 NAS，本地这张是 `alphapi-nosub.mp4`） | 给小学生介绍 AlphaPi，顺便普及一点单片机知识（B站标题；片内标题卡「给小学生介绍 AlphaPi」·横版 16:9 · B站 · 童趣主题 · 17 屏 63 句哥哥妹妹一问一答 · 流程图/加速度计演示 · girl_jie + boy_hero · 板子叫 AlphaPi Zero，念作「阿尔法派 zero」） | 327.9s | `content/alphapi.json` |
+| `out/alphapi/douyin/alphapi-douyin.mp4` | 同上的抖音竖版（1080×1920 · 9:16 · 上半卡片放横版画面 + 下半 84px 大字幕 · 同一配音同一时间轴 · `templates/player-v.html` 逐帧渲染） | 327.9s | `content/alphapi.json` |
 
 ## 跑一条片子
 
@@ -731,6 +732,24 @@ ffmpeg -i /tmp/c43.png -vf scale=520:-1 /tmp/c43s.png                        # �
 2. **不卖 K12 学科类课程**（数学思维、奥数、速算都算学科类）；不挂学科类小程序，挂教育类小程序的直播间必须真人教学。
 3. 不写“提分 / 包会 / 名师”，视频内不出现微信、二维码、群号（导流本身违规）。
 4. 不用“最 / 第一 / 百分百”这类极限词，也不用编造“90% 孩子”这类数据。
+
+### 横版 16:9 → 竖版 9:16：`player-v.html` 方案（本机唯一可行路）
+
+本机 ffmpeg 9.1 **没有 `ass`/`subtitles` filter**（`Unknown filter 'ass'`），`delogo` 盖掉横版小字幕又会留竖条纹，所以竖版不能后期合成，只能**另写一个竖版播放页逐帧渲染**：
+
+- `templates/player-v.html`：画布 1080×1920；`.card`（y 180/高 608）里放 `#stage` 1920×1080，用 `transform:scale(.5625)` 等比缩，不变形也不裁切；`.label` 每屏中文小标题；`.cap` 当前这句台词（top 958 / 宽 880 / 84px，按字数 62→84 自动缩字号，`who` 妹妹粉 `#C0407A`、哥哥蓝 `#17496B`）；`.foot` 底部一行固定说明。
+- `tools/build_douyin.py`：拷 `player-v.html`/`style.css`/`scenes.js`/`icons.js`/`timeline.js` 到 `out/<slug>/dy/`，`dy/assets` 软链到 `out/<slug>/assets`，`render_frames(1080,1920,fmt="jpg")` 渲帧，再用 ffmpeg **只取横版的音轨**编竖版（`scale=out_range=tv` + `-crf 19` + yuv420p，否则 jpg 进 x264 会出 `yuvj420p` 全范围）。
+- 音轨来源是横版**无字幕母版** `out/<slug>/<slug>-nosub.mp4`（`meta.subtitles=false` 出片后改名），所以竖版不用重配 TTS。
+- 跑法：`.venv/bin/python tools/build_douyin.py`（带一个数字参数 = 只渲前 N 秒做 QA）。整片 9836 帧约 6 分钟渲染 + 2 分钟编码。
+
+```
+# 1) 出横版无字幕母版（配音已缓存，几乎瞬时）
+#    content/alphapi.json 临时把 meta.subtitles 设为 false → build → mv out/alphapi/alphapi.mp4 out/alphapi/alphapi-nosub.mp4
+# 2) 出竖版
+.venv/bin/python tools/build_douyin.py
+# 3) 出抖音封面（9:16 与 3:4）
+.venv/bin/python tools/make_cover_douyin.py
+```
 
 ### 改版式的工作量（重要）
 
