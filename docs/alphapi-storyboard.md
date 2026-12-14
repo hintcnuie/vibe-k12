@@ -4,7 +4,7 @@
 - 片内标题卡：给小学生介绍 AlphaPi / 顺便普及一点单片机知识
 - 系列：vibe-k12（横版 16:9 · 童趣主题 · B站）
 - 脚本：`content/alphapi.json`（17 屏 / 63 句）
-- 配音：`girl_real`（妹妹）+ `boy_hero`（哥哥），Index TTS 2.5 本机网关
+- 配音：`girl_jie`（妹妹）+ `boy_hero`（哥哥），Index TTS 2.5 本机网关
 - 素材：`assets/alphapi/images/`（来源 `hintcnuie/alphapi-playground` docs/images）
 - 改编自：《小学生的上板说明书》（`alphapi-playground/docs/02-...md`）
 

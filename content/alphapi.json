@@ -20,7 +20,7 @@
   "voices": {
     "girl": {
       "engine": "index",
-      "name": "girl_real",
+      "name": "girl_jie",
       "speed": 1.0,
       "duration_factor": 1.0
     },
