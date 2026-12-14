@@ -671,6 +671,8 @@ def raster_to_svg(image_bytes: bytes, engine: str = "tracer") -> str:
 
 同一条片子投三个平台，要求完全不同。**下面这张表是生成内容前的检查依据**，不是发完再补。
 
+本期 AlphaPi 已经按平台拆好了两份可照着填的清单：横版 B 站见 `docs/alphapi-bili-publish.md`，竖版抖音见 `docs/alphapi-douyin-publish.md`。
+
 | 维度 | 抖音 | 小红书 | B 站 |
 |---|---|---|---|
 | 分发逻辑 | 推荐流，完播率定生死 | 搜索 + 封面点击 + 收藏 | 搜索 + 知识区推荐，吃深度 |

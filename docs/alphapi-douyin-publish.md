@@ -1,8 +1,13 @@
-# 抖音投稿：给小学生介绍 AlphaPi（竖版）
+# AlphaPi 期 · 抖音投稿清单（竖版 9:16）
+
+**这份文件是什么**：给《给小学生介绍 AlphaPi》竖版片子上传抖音时照着做的一张单子——
+第一节是竖版成片的量化自检（含"为什么不能开自动字幕"），第二节是上传页面每一项填什么，
+第三节是可直接复制的作品文案与话题，第四节是 A/B 备选标题，第五节是评论区运营，
+第六节是竖版与横版 B 站版的逐项差异对照。横版的清单在 `docs/alphapi-bili-publish.md`。
 
 > 竖版成片 `out/alphapi/douyin/alphapi-douyin.mp4`（1080×1920 / 327.9s），
 > 封面 `covers/alphapi/cover-douyin-9x16.png`（作品页竖版）与 `cover-douyin-3x4.png`（主页作品卡）。
-> 横版 B站母版另见 `docs/bili-publish.md`。本文档是抖音上传时照着填的清单。
+> 横版 B站母版与投稿清单另见 `docs/alphapi-bili-publish.md`。
 
 ## 一、竖版成片自检
 
