@@ -37,30 +37,30 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
 .b2{width:420px;height:420px;right:-150px;bottom:-140px;background:#C9F0D8;opacity:.55}
 .kicker{position:absolute;left:52px;top:196px;font-size:26px;letter-spacing:6px;
   color:#3C7A66;font-weight:600}
-h1{position:absolute;left:52px;top:250px;width:860px;font-size:82px;line-height:1.18;
+h1{position:absolute;left:52px;top:250px;width:760px;font-size:84px;line-height:1.18;
   color:#123A5A;font-weight:800;letter-spacing:-1px}
 h1 em{font-style:normal;color:#1D8A6B}
-.sub{position:absolute;left:52px;top:498px;width:820px;font-size:34px;line-height:1.6;
+.sub{position:absolute;left:52px;top:512px;width:700px;font-size:36px;line-height:1.6;
   color:#3D637D;font-weight:500}
 .tags{position:absolute;left:52px;top:640px;display:flex;gap:16px}
 .pill{border:2px solid #9BD6C2;border-radius:999px;padding:12px 26px;font-size:26px;
   color:#1D7A62;background:#F2FCF8;font-weight:600}
 .pill.solid{background:#1D8A6B;color:#fff;border-color:#1D8A6B}
-.quote{position:absolute;left:52px;top:742px;width:760px;font-size:25px;line-height:1.85;
+.quote{position:absolute;left:52px;top:742px;width:700px;font-size:25px;line-height:1.85;
   color:#5C7F97}
 .quote b{color:#123A5A}
-.card{position:absolute;right:6px;top:214px;width:458px;height:640px;background:#fff;
+.card{position:absolute;right:40px;top:196px;width:530px;height:660px;background:#fff;
   border-radius:26px;box-shadow:0 26px 60px rgba(16,60,90,.16);transform:rotate(-3.5deg);
   overflow:hidden;border:8px solid #fff}
-.card img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
-.badge{position:absolute;right:22px;top:150px;transform:rotate(4deg);
+.card img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.badge{position:absolute;right:6px;top:132px;transform:rotate(4deg);
   background:#FF7A59;color:#fff;font-size:24px;font-weight:700;padding:10px 20px;
   border-radius:12px;box-shadow:0 10px 22px rgba(255,90,60,.28)}
-.seal{position:absolute;right:6px;bottom:196px;width:120px;height:120px;border-radius:8px;
-  border:5px solid #C8402F;color:#C8402F;display:flex;align-items:center;justify-content:center;
-  font-size:44px;font-weight:800;line-height:1.05;text-align:center;letter-spacing:2px;
+.seal{position:absolute;left:52px;bottom:86px;width:96px;height:96px;border-radius:8px;
+  border:4px solid #C8402F;color:#C8402F;display:flex;align-items:center;justify-content:center;
+  font-size:34px;font-weight:800;line-height:1.05;text-align:center;letter-spacing:2px;
   transform:rotate(-6deg);background:rgba(255,255,255,.72)}
-.corner{position:absolute;right:0;bottom:96px;font-size:22px;color:#6E93A8;letter-spacing:1px}
+.corner{position:absolute;right:60px;bottom:96px;font-size:22px;color:#6E93A8;letter-spacing:1px}
 </style></head><body><div id="stage"><div class="safe">
   <div class="blob b1"></div><div class="blob b2"></div>
   <div class="kicker">VIBE · K12 上板第一课</div>

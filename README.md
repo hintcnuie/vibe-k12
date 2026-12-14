@@ -103,7 +103,7 @@ vibe-k12/
 │   ├── jieqi.json     # 二十四节气的由来（横版 16:9 · B站，192.4s，黄道圆盘 24 格动画，Index 童音 boy_hero）
 │   ├── dianci.json    # 电磁铁与电磁起重机（横版 16:9 · B站，~224s，通电吸起/断电掉落演示 + 拼装步骤，Index 童音 boy_hero）
 │   ├── dongzhi.json   # 冬至的故事（横版 16:9 · B站，219.9s，圆盘聚焦冬至 + 九九消寒图 81 瓣染色，Index 童音 boy_hero）
-│   ├── alphapi.json   # 从 ESP32 到 AlphaPi（横版 16:9 · B站，童趣主题，23 屏 108 句双人对话，girl_real + boy_hero）
+│   ├── alphapi.json   # 从 ESP32 到 AlphaPi（横版 16:9 · B站，童趣主题，17 屏 63 句双人对话，girl_real + boy_hero）
 │   └── xiangyu.json    # 相遇问题（竖版 3:4，超出课本，练习用）
 ├── english/            # ★ 第二条生产线：课本跟读视频（课本页原图 + 镜头跟随 + 字幕条）
 │   ├── README.md       # 系列规范：新做一期照这里抄
@@ -134,7 +134,7 @@ vibe-k12/
 │   │   └── sudu.json
 │   ├── lucheng-lesson.md  # 课本梳理 + 讲稿 + 易错点
 │   ├── storyboard.md      # 立冬分镜
-│   └── alphapi-storyboard.md  # AlphaPi 分期分镜（23 屏，从 content/alphapi.json 生成）
+│   └── alphapi-storyboard.md  # AlphaPi 分期分镜（17 屏，从 content/alphapi.json 生成）
 └── .venv               # 项目环境
 ```
 
@@ -153,7 +153,7 @@ vibe-k12/
 | `out/dianci/dianci.mp4` | 电磁铁与电磁起重机（横版 16:9 · B站 · 通电吸起/断电掉落演示 · 五步拼装流程 · Index TTS 真人童音 boy_hero） | ~224s | `content/dianci.json` |
 | `english/unit5-weather/out/unit5-weather.mp4` | 第五单元 Weather 课文跟读（人教五上 · 横版 16:9 · 课本页镜头跟随 + 英中字幕条 · Index 童音 · 语速 90%） | 294.2s | `english/unit5-weather/dialogue.json` |
 | `out/dongzhi/dongzhi.mp4` | 冬至的故事（横版 16:9 · B站 · 节气圆盘聚焦冬至 · 张仲景与娇耳汤 · 九九消寒图 81 瓣逐日染色 · Index TTS 真人童音 boy_hero） | 219.9s | `content/dongzhi.json` |
-| `out/alphapi/alphapi.mp4` | 从 ESP32 到 AlphaPi —— 单片机是什么，AlphaPi 怎么玩（横版 16:9 · B站 · 童趣主题 · 23 屏 108 句哥哥妹妹一问一答 · 流程图/加速度计演示 · girl_real + boy_hero） | 516.4s | `content/alphapi.json` |
+| `out/alphapi/alphapi.mp4` | 从 ESP32 到 AlphaPi —— 单片机是什么，AlphaPi 怎么玩（横版 16:9 · B站 · 童趣主题 · 17 屏 63 句哥哥妹妹一问一答 · 流程图/加速度计演示 · girl_real + boy_hero） | 321.2s | `content/alphapi.json` |
 
 ## 跑一条片子
 
@@ -540,7 +540,7 @@ Windows 主机关着，或换了网段的 Mac 上跑片，不带 `TTS_BASE` 会�
 - `player.html` 见到 `lines` 就把字幕切成「当前正在说的那一句」，前缀说话人名，女孩 `#C0407A`、男孩 `#17496B` 着色。
 - `who` 没有对应音色会直接报错，不会悄悄退回默认音色。
 
-样例：`content/alphapi.json`（23 屏 / 108 句，妹妹 + 哥哥）。
+样例：`content/alphapi.json`（17 屏 / 63 句，妹妹 + 哥哥）。
 
 **直接调 HTTP（任何语言、任何服务都能用）**
 
