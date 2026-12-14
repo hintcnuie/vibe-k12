@@ -113,6 +113,8 @@ def main():
                 if not text:
                     continue
                 gap = float(ln.get("gap", 0.32))
+                # say：只用于配音的读法（字幕仍显示 text），用来修发音
+                say = (ln.get("say") or "").strip() or text
                 lw = audio_dir / f"seg_{i:02d}_l{j}.wav"
                 vcfg = voices.get(ln.get("who")) or cfg.get("voice")
                 if not vcfg:
@@ -121,7 +123,7 @@ def main():
                     print(f"  [{i:02d}] 复用配音({ln.get('who', '')}) {text[:18]}…")
                 else:
                     print(f"  [{i:02d}] 配音({ln.get('who', '')}) {text[:18]}…")
-                    synth(text, lw, vcfg)
+                    synth(say, lw, vcfg)
                 data, sr = sf.read(lw, dtype="float32", always_2d=False)
                 if sr != SR:
                     raise SystemExit(f"采样率不一致：{lw} {sr}")
@@ -144,11 +146,12 @@ def main():
             dur.append(float(sc.get("dur", 3.0)))
             ltim.append(None)
             continue
+        say = (sc.get("say") or "").strip() or narr
         if a.skip_tts and wav.exists():
             print(f"  [{i:02d}] 复用配音 {narr[:18]}…")
         else:
             print(f"  [{i:02d}] 配音 {narr[:18]}…")
-            synth(narr, wav, cfg["voice"])
+            synth(say, wav, cfg["voice"])
         wavs.append(wav)
         dur.append(dur_of(wav))
         ltim.append(None)

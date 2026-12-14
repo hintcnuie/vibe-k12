@@ -153,7 +153,7 @@ vibe-k12/
 | `out/dianci/dianci.mp4` | 电磁铁与电磁起重机（横版 16:9 · B站 · 通电吸起/断电掉落演示 · 五步拼装流程 · Index TTS 真人童音 boy_hero） | ~224s | `content/dianci.json` |
 | `english/unit5-weather/out/unit5-weather.mp4` | 第五单元 Weather 课文跟读（人教五上 · 横版 16:9 · 课本页镜头跟随 + 英中字幕条 · Index 童音 · 语速 90%） | 294.2s | `english/unit5-weather/dialogue.json` |
 | `out/dongzhi/dongzhi.mp4` | 冬至的故事（横版 16:9 · B站 · 节气圆盘聚焦冬至 · 张仲景与娇耳汤 · 九九消寒图 81 瓣逐日染色 · Index TTS 真人童音 boy_hero） | 219.9s | `content/dongzhi.json` |
-| `out/alphapi/alphapi.mp4` | 从 ESP32 到 AlphaPi —— 单片机是什么，AlphaPi 怎么玩（横版 16:9 · B站 · 童趣主题 · 17 屏 63 句哥哥妹妹一问一答 · 流程图/加速度计演示 · girl_real + boy_hero） | 321.2s | `content/alphapi.json` |
+| `out/alphapi/alphapi.mp4` | 从 ESP32 到 AlphaPi —— 单片机是什么，AlphaPi 怎么玩（横版 16:9 · B站 · 童趣主题 · 17 屏 63 句哥哥妹妹一问一答 · 流程图/加速度计演示 · girl_real + boy_hero · AlphaPi 念作「Alpha 派」） | 321.5s | `content/alphapi.json` |
 
 ## 跑一条片子
 
@@ -539,6 +539,13 @@ Windows 主机关着，或换了网段的 Mac 上跑片，不带 `TTS_BASE` 会�
 - build 逐句合成 `seg_XX_lJ.wav`，再拼接成 `seg_XX.wav`；时间轴每屏多一条 `lines`（`start`/`dur`/`who`/`text`）。
 - `player.html` 见到 `lines` 就把字幕切成「当前正在说的那一句」，前缀说话人名，女孩 `#C0407A`、男孩 `#17496B` 着色。
 - `who` 没有对应音色会直接报错，不会悄悄退回默认音色。
+- **发音纠偏用 `say`**：`say` 只给 TTS 读，字幕仍显示 `text`。遇到 TTS 念不清的词（如 `AlphaPi` 会被念成字母串），
+  写 `"text": "这是 AlphaPi STEM…", "say": "这是 Alpha 派 STEM…"`，画面照旧、耳朵听到中文读音。旁白屏同理写顶层 `say`。
+
+```json
+{ "who": "boy", "text": "这是 AlphaPi STEM，一块会说话的小板子。",
+                 "say":  "这是 Alpha 派 STEM，一块会说话的小板子。" }
+```
 
 样例：`content/alphapi.json`（17 屏 / 63 句，妹妹 + 哥哥）。
 

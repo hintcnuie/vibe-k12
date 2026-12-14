@@ -42,7 +42,8 @@
         },
         {
           "who": "boy",
-          "text": "这是 AlphaPi STEM，一块会说话的小板子。"
+          "text": "这是 AlphaPi STEM，一块会说话的小板子。",
+          "say": "这是 Alpha 派 STEM，一块会说话的小板子。"
         },
         {
           "who": "girl",
