@@ -761,6 +761,38 @@ ffmpeg -i /tmp/c43.png -vf scale=520:-1 /tmp/c43s.png                        # �
 - **抖音 9:16**：需要竖版版式（重排模板）。
 - **小红书 3:4**：同样需要重排；**折中方案是先只做 3:4 竖版封面 + 横屏视频**，成本最低、先把点击率拉起来。
 
+## 提交纪律：一次提交配一个 issue
+
+**规则（写死在流程里，不是建议）**：每完成一个功能点就提交一次，**同一次提交必须在仓库里留下一个 issue**。
+issue 不是 changelog，是给下次 review 的人看的：为什么改、改了什么、哪里最容易看漏、还剩什么没做、画面长什么样。
+
+正文固定五段，缺哪段都算没写完：
+
+| 段落 | 写什么 | 常见错误 |
+|---|---|---|
+| 这篇 issue 是什么 | 一句话：解决了什么问题、给谁用 | 抄提交标题，等于没写 |
+| 功能点 | 用户能感知的变化，一条一行 | 把 `git diff` 的文件列表当功能点 |
+| 上下文 | 触发需求的原话、缺陷现象、上一版为什么不够 | 只写「优化」「调整」 |
+| 重点（reviewer 看这里） | 1–3 条取舍/踩坑/反直觉处 | 写成「无」，其实有 |
+| 后续 | 还没做的、故意不做的及原因 | 空着 |
+
+另外两件硬要求：
+
+1. **截图必须进仓库**，放 `docs/issues/<期-功能>/`，随功能提交一起带上；issue 正文用 raw URL 引用（`tools/new_issue.py` 自动生成）。成片类改动至少给 1 张关键帧或封面，UI 类改动给前后对比。
+2. **提交信息末尾带 `Refs #N`**，issue 与 commit 双向可查。
+
+**工具（已装好，正常 commit 就自动走）**：
+
+```bash
+tools/install-hooks.sh                  # 一次性：装 post-commit 钩子（当前仓库已装）
+tools/commit-with-issue.sh "feat(scope): 做了什么"   # 不装钩子时的替代：提交→建 issue→回填 Refs #N
+.venv/bin/python tools/new_issue.py --from-commit e8240f4 --body-file /tmp/x.md   # 给历史提交补 issue
+.venv/bin/python tools/new_issue.py --from-commit HEAD --print-only              # 只看会生成什么
+```
+
+钩子会自动建 issue 并回填 `Refs #N`，正文先铺骨架（带 TODO 标记），提交者再用 `gh issue edit <N> --body-file <文件>` 补实。
+纯错别字/格式化这类不产生行为的提交可以 `SKIP_ISSUE_HOOK=1 git commit ...` 跳过，但当天要在相关 issue 里留一句。
+
 ## 已知约束
 
 - **无独显的 Intel Mac**：逐帧截图约 2.9 fps，1 分钟片 ≈ 9 分钟渲染；4 分钟片 ≈ 35 分钟。用 `--clip` 先试。
