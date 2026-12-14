@@ -467,6 +467,48 @@
       };
     },
 
+    /* 代码卡片：文件条 + 行号 + 行级高亮（第二期讲代码用）
+       props: file / tag / lines[{t,k:'c'|'k',hl}] / note / fs / w */
+    code(p_) {
+      const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const rows = p_.lines || [];
+      const el = mk('div', 'cd', `
+        <div class="cd-bar">
+          <span class="cd-dot"></span><span class="cd-dot"></span><span class="cd-dot"></span>
+          <span class="cd-file">${esc(p_.file || 'demo.py')}</span>
+          <span class="cd-tag">${esc(p_.tag || 'Python')}</span>
+        </div>
+        <div class="cd-body">
+          ${rows.map((r, i) => {
+            const t = typeof r === 'string' ? { t: r } : r;
+            const cls = 'cd-line' + (t.hl ? ' hl' : '') + (t.k ? ' ' + t.k : '');
+            return `<div class="${cls}"><span class="cd-num">${i + 1}</span>` +
+                   `<span class="cd-src">${esc(t.t)}</span>` +
+                   `${t.hl ? '<span class="cd-band"></span>' : ''}</div>`;
+          }).join('')}
+        </div>
+        ${p_.note ? `<div class="cd-note">${p_.note}</div>` : ''}`);
+      if (p_.w) el.style.width = p_.w + 'px';
+      if (p_.fs) el.style.setProperty('--cd-fs', p_.fs + 'px');
+      const bar = el.querySelector('.cd-bar'), note = el.querySelector('.cd-note');
+      const ls = [...el.querySelectorAll('.cd-line')];
+      const bands = [...el.querySelectorAll('.cd-band')];
+      return {
+        el, update(l) {
+          bar.style.opacity = eo(l, .1, .5).toFixed(3);
+          ls.forEach((n, i) => rise(n, eo(l, .35 + i * .11, .6), 16));
+          bands.forEach(b => {
+            const row = b.parentElement;
+            const idx = ls.indexOf(row);
+            const pr = ei(l, .6 + idx * .11, .7);
+            b.style.transform = `scaleX(${pr.toFixed(3)})`;
+            b.style.opacity = (.9 * pr).toFixed(3);
+          });
+          if (note) note.style.opacity = eo(l, .5 + rows.length * .11, .8).toFixed(3);
+        }
+      };
+    },
+
     /* 07 时间线 */
     timeline(p_) {
       const pts = p_.points || [];

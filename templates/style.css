@@ -750,3 +750,32 @@ body.portrait .fd-note{margin-top:36px;font-size:24px;}
 .sub-boy{color:#17496B;}
 .tb-inner{display:flex;flex-direction:column;align-items:center;
   transform-origin:center center;}
+
+/* ---------- 代码卡片（第二期） ---------- */
+.cd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:1320px;background:#FFFDF7;border-radius:26px;overflow:hidden;
+  box-shadow:0 26px 60px rgba(16,60,90,.16);border:1px solid rgba(18,58,90,.10)}
+.cd-bar{display:flex;align-items:center;gap:12px;padding:20px 30px;
+  background:#F1EDE2;border-bottom:1px solid rgba(18,58,90,.10)}
+.cd-dot{width:16px;height:16px;border-radius:50%;background:#D9D3C4}
+.cd-dot:nth-child(1){background:#F5A79E}
+.cd-dot:nth-child(2){background:#F3D08A}
+.cd-dot:nth-child(3){background:#A9D6B8}
+.cd-file{font-family:var(--mono,Menlo,monospace);font-size:26px;color:#3E5A6B;
+  margin-left:10px;letter-spacing:.02em}
+.cd-tag{margin-left:auto;font-family:var(--sans);font-size:22px;letter-spacing:.14em;
+  color:#1D8A6B;background:#E7F7EF;border:1px solid #BFE7D6;border-radius:999px;
+  padding:6px 18px}
+.cd-body{padding:30px 24px 26px}
+.cd-line{position:relative;display:flex;align-items:flex-start;
+  font-family:var(--mono,Menlo,monospace);font-size:var(--cd-fs,36px);
+  line-height:1.62;color:#22404F;white-space:pre}
+.cd-num{width:52px;flex:0 0 52px;text-align:right;margin-right:18px;
+  color:#B8C2C9;font-size:calc(var(--cd-fs,36px) * .74);line-height:1.8}
+.cd-src{position:relative;z-index:2}
+.cd-line.c .cd-src{color:#8C9AA3}
+.cd-line.k .cd-src{color:#1D6FA5;font-weight:600}
+.cd-band{position:absolute;left:70px;top:-2px;right:0;bottom:-2px;z-index:1;
+  background:#FFF2C7;border-radius:10px;transform-origin:left center}
+.cd-note{font-family:var(--sans);font-size:28px;color:#4E7C90;padding:0 76px 28px;
+  line-height:1.5}

@@ -155,6 +155,7 @@ vibe-k12/
 | `out/dongzhi/dongzhi.mp4` | 冬至的故事（横版 16:9 · B站 · 节气圆盘聚焦冬至 · 张仲景与娇耳汤 · 九九消寒图 81 瓣逐日染色 · Index TTS 真人童音 boy_hero） | 219.9s | `content/dongzhi.json` |
 | `out/alphapi/alphapi.mp4`（带字幕 B站母版在 NAS，本地这张是 `alphapi-nosub.mp4`） | 给小学生介绍 AlphaPi，顺便普及一点单片机知识（B站标题；片内标题卡「给小学生介绍 AlphaPi」·横版 16:9 · B站 · 童趣主题 · 17 屏 63 句哥哥妹妹一问一答 · 流程图/加速度计演示 · girl_jie + boy_hero · 板子叫 AlphaPi Zero，念作「阿尔法派 zero」） | 327.9s | `content/alphapi.json` |
 | `out/alphapi/douyin/alphapi-douyin.mp4` | 同上的抖音竖版（1080×1920 · 9:16 · 上半卡片放横版画面 + 下半 84px 大字幕 · 同一配音同一时间轴 · `templates/player-v.html` 逐帧渲染） | 327.9s | `content/alphapi.json` |
+| `out/alphapi2/alphapi2.mp4` | 用代码跑通 AlphaPi：从写一行字到板子自己动（第二期 · 横版 16:9 · B站 · 19 屏 77 句 · MicroPython 不用编译 / 书包四样 / boot→main→demo 开机点名 / alp.py 三件事与两条规矩 / 五条命令 / 主循环与心跳 / demos 01_hello + 03_doorbell 逐行讲 / 自己可改的三处 · girl_jie + boy_hero · 新增 `code` 代码模板） | 356.3s | `content/alphapi2.json` |
 
 ## 跑一条片子
 
@@ -206,6 +207,8 @@ cd vibe-k12
 - `pad`：旁白说完后多停留几秒，给画面呼吸。
 - 不写 `narration` 时用 `dur` 指定固定秒数。
 - 换配音引擎：`"engine": "index"`（克隆童声，见下）或 `"engine": "kokoro"`，`name` 改成对应音色。
+- **配图放哪**：剧本里写 `"art": "assets/images/board-front.jpg"` 只是网页里的相对路径，真正能把图带进 `out/` 的只有 `assets/<meta.id>/` 这一个目录（build 会整目录拷到 `out/<id>/assets/`）。所以图要放 `assets/alphapi2/images/board-front.jpg`；只放在 `assets/images/` 里，封面上那张图会**静默不显示**（不报错，最容易漏）。
+- **念法修正**：字幕显示英文/文件名，配音要换读法时给这一句加 `say`（如 `text: "读 main.py。"` + `say: "读 main 点 P Y。"`）。`--skip-tts` 会复用旧 wav，改了 `say` 必须先把那句的 `out/<id>/audio/seg_XX_lY.wav` 删掉再跑，否则读的还是老音。
 
 ## English 系列：课本跟读视频
 
@@ -253,6 +256,7 @@ cd vibe-k12
 | `outro` | 结尾三行 + 落款印章 | `lines[]` `tag` |
 | `flow` | 流程图：一串节点带箭头逐段长出（`dir:"td"` 改纵向），可挂简笔画图标与脚注 | `head` `dir` `nodes[{t,s,icon}]` `links[]` `note` |
 | `tilt` | 加速度计演示：板子按场景时间分四段（平放 → 摇 → 倾斜 → 翻面），右侧 x/y/z/合量实时数字，合量越界变红 | `title` `note` |
+| `code` | 代码卡片：文件条（三色圆点 + 文件名 + 语言标签）+ 行号 + 等宽代码；`lines[].k` 给行上色（`c` 注释灰、`k` 关键字蓝），`lines[].hl` 该行从第 70px 起擦入一条黄色高亮条（避开行号）。`fs` 调字号（10 行用 33、5 行用 40），`w` 调卡片宽（默认 1320） | `file` `tag` `lines[{t,k,hl}]` `note` `fs` `w` |
 
 要加新模板：在 `templates/scenes.js` 里加一个函数，返回 `{el, update(local,dur)}`，
 并在 `style.css` 加样式。**update 必须是纯函数**——给定时间 t 画面状态唯一确定，
