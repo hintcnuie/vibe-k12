@@ -1,98 +1,110 @@
-# 《用代码跑通 AlphaPi》第二期 · B 站投稿清单
+# 《让 25 颗小灯说出 HELLO》第 1 课 · B 站投稿清单
 
-成片：`out/alphapi2/alphapi2.mp4`（1920×1080 / 30fps / 356.3s=5:56 / 22MB / H.264 High yuv420p tv range + AAC 44.1k 立体声 / faststart）
-封面：`covers/alphapi2/cover-bili-16x9.png`（B 站 16:9）、`covers/alphapi2/preview-4x3.png`（站内 4:3 裁切预览，实际投稿用 16:9 图）
-剧本：`content/alphapi2.json`（19 屏 77 句，girl_jie + boy_hero，与第一期同一组音色、同一套版式）
+成片：`out/alphapi2/alphapi2.mp4`（1920×1080 / 30fps / 385.6s = 6:26 / 26.3MB / H.264 High yuv420p tv range + AAC 44.1k 立体声 / faststart）
+封面：`covers/alphapi2/cover-bili-16x9.png`（B 站 16:9）、`covers/alphapi2/preview-4x3.png`（站内 4:3 裁切预览，投稿仍上传 16:9）
+剧本：`content/alphapi2.json`（20 屏 84 句，girl_jie + boy_hero，与第一期同一组音色、同一套版式）
+改写依据：`alpha-pi-one-s-port-report/kids-science/01-如何在AlphaPi-Zero上显示Hello.md`
 
 ## 一、标题（主推 + 备选）
 
-主推（钩子放在“代码怎么跑到板子上”，和封面同一句）：
+主推（和封面同一句，钩子落在“小灯怎么说话”）：
 
-> 代码怎么跑到板子上？小学生也能玩的 AlphaPi 第二课
+> 九行代码，让 25 颗小灯滚出 HELLO｜AlphaPi Zero 第 1 课
 
 备选：
 
-1. 改一行 main.py，板子就听你的话｜AlphaPi 第二课
-2. 不装编译器也能跑：跟小学生聊聊单片机怎么写代码
-3. 挥一次手，门铃就响：AlphaPi 上板第二课
-4. 从写一行字到板子自己跑｜AlphaPi Zero 第二课
+1. 25 颗小灯怎么拼出字母？跟着小学生看懂点阵
+2. 写清单 → 送进 main.py → 重启它跑｜AlphaPi Zero 第 1 课
+3. 一块板子怎么把代码吃进去：三步送进去，它就自己滚
+4. 小学生也能上板：让灯滚出 HELLO，只要九行
 
-命名规则（本期沿用）：标题里第一次出现就写全「AlphaPi」，字幕/配音念「阿尔法派」；「Zero」保留英文读音（念「阿尔法派 zero」）。不要写成「Alpha Pi STEM」，那是板子丝印上的字，不是产品名。
+命名规则：标题里第一次出现写全「AlphaPi」或「AlphaPi Zero」；字幕/配音念「阿尔法派」「阿尔法派 zero」（zero 保留英文读音）。不要写成「Alpha Pi STEM」，那是板子丝印上的字，不是产品名。
 
 ## 二、封面
 
-- 16:9 · 1920×1080，文字与主图形都在居中 1440 安全区（站内缩略图会按 4:3 裁切）。
-- 封面文案：`用代码 / 跑通 AlphaPi` + `VIBE · K12 上板第二课`，右侧真板实拍，角标「第二课 · 代码篇」。
-- 与第一期封面同一套模板（`tools/make_cover_alphapi2.py`），系列感一致；换封面只改这个脚本里的 HTML。
+- 16:9 · 1920×1080；文字和板子实拍都在居中 1440 安全区（站内缩略图会按 4:3 裁切，`preview-4x3.png` 就是裁切后的样子）。
+- 文案：`让 25 颗小灯 / 说出 HELLO` + `VIBE · K12 · AlphaPi 第 1 课`，右侧真板实拍（点阵亮着 H），角标「第 1 课 · 显示 HELLO」，印章「灯」。
+- 与第一期封面同模板（`tools/make_cover_alphapi2.py`），系列感一致。
 
 ## 三、简介（直接粘贴）
 
 ```
-第二期来了。上一期讲这块板子里有什么，这一期讲它怎么听话：你写几行代码，送进去，它自己跑。
+第 1 课：不讲原理，先把一块板子弄亮。
 
-这块板子（AlphaPi Zero，念「阿尔法派 zero」）装的是 MicroPython，代码不用编译：
-- 开机顺序：boot.py 查通行证 → main.py 点名 → 你的程序干活
-- alp.py 是"翻译官"：先喊停、再整段灌进去、最后把回声抄回来核对
-- 主循环一圈一圈转，屏幕和喇叭靠"心跳"（controlBoard.Update）才跟得上
-- 两个真实例子：demos/01_hello.py（点阵滚字 + 幻彩灯）、demos/03_doorbell.py（挥手响门铃）
-- 你能自己改的三处：文字（words）、语音（.dat）、节奏（wait）
+AlphaPi Zero（念「阿尔法派 zero」）脸上有 25 颗小灯，排成 5 行 5 列。一个字母，其实就是一张格子图：格子上哪个点该亮，就点亮哪颗灯。把几张小格子图连起来快速播放，看起来就是字在往前走——像一列小火车。
 
-适合：小学中高年级，或刚接触单片机的大人。全程哥哥妹妹一问一答，不用买板子也能看懂。
+这一期只做一件事：让它滚出 HELLO。九行代码，一行一件事：
+1. import time —— 借个计时器
+2. import controlBoard as cb —— 借板子的控制工具箱，起个小名
+3. from basic import DataStruct —— 借打包机
+5. hello = DataStruct("HELLO").StringValue() —— 把 HELLO 打包成板子认识的信号
+7-9. while True: 滚字 → 睡 3.5 秒 → 再滚一遍
 
-下一期：把这些串起来，做一个自己的小玩具。
+然后是三步送进去：
+· 插 USB 线（板子没有屏幕，插上就醒）
+· ls /dev/cu.usbmodemAlphaPi* 找门牌号（电脑上可能还插着鼠标、U 盘，得认人）
+· conda activate alphapi + python code/host/deploy_c3.py code/board/hello_only_c3.py
+
+那条命令背后干了四件事：连拍三下 Ctrl-C 让板子安静 → 开一条不用回话的紧急通道 → 把整个文件写成 main.py → 重启。所以它断电再上电，第一件事还是读 main.py，你的字还在。
+
+三个「为什么」也讲了：为什么要 while True（这条命令只滚一圈）、为什么分同步和异步（站着等 vs 喊完就走）、为什么是 3.5 秒（试出来的，不是课本规定，太短会打架，太长会空着）。最后给了三条排查法和一个课后小任务：把 HELLO 换成自己的名字。
+
+适合：小学中高年级；也适合刚摸 ESP32、MicroPython 的大人。全程哥哥妹妹一问一答，不用买板子也能看懂。
 
 工程与资料：https://github.com/hintcnuie/vibe-k12
-板子源文件与 demos：https://github.com/hintcnuie/alphapi-playground
+本课原文与全部插图：https://github.com/hintcnuie/alpha-pi-one-s-port-report
 ```
 
 ## 四、投稿页面选项
 
 | 项目 | 填什么 |
 |---|---|
-| 分区 | 科技 → 计算机技术（或 知识 → 科学科普；系列统一走「科技·计算机技术」） |
+| 分区 | 科技 → 计算机技术（系列统一走这条；也可投 知识 → 科学科普） |
 | 类型 | 自制 |
-| 标签 | 单片机、AlphaPi、ESP32、MicroPython、Python、小学生编程、STEAM、核桃编程（8 个以内） |
-| 合集 | 「AlphaPi 上板说明书」合集，第 2 集（第 1 集是《给小学生介绍 AlphaPi》） |
+| 标签 | 单片机、MicroPython、ESP32、AlphaPi、Python、点阵、小学生编程、STEAM（8 个以内） |
+| 合集 | 「AlphaPi 上板说明书」，第 2 集（第 1 集《给小学生介绍 AlphaPi》） |
 | 封面 | `cover-bili-16x9.png` |
-| 字幕 | 画面已烧字幕，**不要**再开自动字幕 |
+| 字幕 | 画面已烧字幕，**不要**开 B 站自动字幕 |
 | 转载/二创 | 原创，禁止转载 |
 | 定时发布 | 建议工作日 18:30–20:00 |
 
-## 五、章节（简介里加时间戳就能出章节条）
+## 五、章节（粘进简介末尾就会自动出章节条）
 
 ```
-00:00 开场：这一期讲代码
-00:15 让它跑起来，一共四步
-00:38 不用编译：MicroPython 是什么
-01:04 板子里的书包：.py / .mpy / .dat / testok
-01:23 开机顺序：boot → main → demo
-01:43 改一行 main.py
-02:00 你说一句，它算一句
-02:19 alp.py 这个翻译官
-02:42 两条规矩：32 字节 12 毫秒、写完必须核对
-03:03 你能用的五条命令
-03:19 电脑跑完就结束，板子一圈一圈转
-03:37 例一：01_hello 点阵滚字
-03:55 为什么要打心跳
-04:14 例二：03_doorbell 挥手门铃
-04:33 挥一次手，板子做了什么
-04:44 你能自己改的三处
-05:00 让它自己开机就跑
-05:20 第二期小结
-05:41 结尾与下一期
+00:01 开场：脸上那 25 颗小灯
+00:15 板上一共有谁
+00:35 一个字 = 一张格子图
+00:54 像一列小火车
+01:22 那份清单，九行
+01:34 ① 先借三样工具
+01:59 ② 把 HELLO 装进格子
+02:23 ③ 循环、喊一声、等一会儿
+02:52 醒了再喊一次
+03:06 站着等 vs 喊完就走
+03:27 三点五秒是试出来的
+03:44 三步送进板子
+04:02 打开终端，认准门牌号
+04:19 屏幕跳出三行
+04:36 那条命令做了四件事
+05:01 它凭什么一直滚
+05:21 改一个字，再送一遍
+05:41 没成功？先查三条
+05:55 口袋里装进了什么
+06:12 下一课：听你按按钮
 ```
 
 ## 六、置顶评论
 
 ```
-片子里用到的两个例子都在 alphapi-playground 的 demos/ 里，直接抄下来改 words 就能玩：
-01_hello.py（滚字 + 幻彩灯）、03_doorbell.py（挥手响门铃）。
-板子叫 AlphaPi Zero（念「阿尔法派 zero」），装的是 MicroPython，代码不用编译。
-看完想动手的，先把 words 换成自己的名字试一次，最容易有成就感。
+片子里的九行代码在 code/board/hello_only_c3.py，上板脚本是 code/host/deploy_c3.py，
+两边都在 vibe-k12 仓库里，照着敲就行。
+第一次一定要先 ls /dev/cu.usbmodemAlphaPi* 看到门牌号，再去跑 deploy，不然会连到别的设备。
+换成自己的名字试一次最容易有成就感：HELLO → AMY（大写字母，五个以内最稳）。
 ```
 
 ## 七、审核与合规提醒（沿用第一期结论）
 
-- 画面里出现的板子丝印是 `AlphaPi STEM`，属于硬件实拍，不做遮挡；口播与字幕统一叫 AlphaPi / AlphaPi Zero。
-- 不出现购物链接、不引导加群；工程链接放简介即可。
-- 音轨为本地 Index TTS 合成的童声，非真人，简介里可写「配音为本地 TTS 模型合成」以符合平台对 AI 配音的说明要求（可选）。
+- 板子丝印是 `AlphaPi STEM`，属于硬件实拍，不遮挡；口播与字幕统一叫 AlphaPi / AlphaPi Zero。
+- 界面截图里的路径、用户名已确认不含个人信息（只出现 `code/...`、`/dev/cu.usbmodemAlphaPi2`）。
+- 不出现购物链接、不引导加群；工程与原文链接只放简介。
+- 配音为本地 Index TTS 合成童声，非真人；如需按平台要求标注 AI 配音，可在简介补一句（可选）。

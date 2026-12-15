@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from engine.render import find_chromium  # noqa: E402
 
-IMG = ROOT / "assets/alphapi2/images/board-front.jpg"
+IMG = ROOT / "assets/alphapi2/images/08-alphapi-zero.png"
 OUT = ROOT / "covers/alphapi2/cover-bili-16x9.png"
 
 
@@ -63,17 +63,17 @@ h1 em{font-style:normal;color:#1D8A6B}
 .corner{position:absolute;right:60px;bottom:96px;font-size:22px;color:#6E93A8;letter-spacing:1px}
 </style></head><body><div id="stage"><div class="safe">
   <div class="blob b1"></div><div class="blob b2"></div>
-  <div class="kicker">VIBE · K12 上板第二课</div>
-  <h1>用代码<br>跑通 <em>AlphaPi</em></h1>
-  <div class="sub">代码不用编译，板子自己读；<br>改一行 main.py，开机就跑你的程序。</div>
+  <div class="kicker">VIBE · K12 · AlphaPi 第 1 课</div>
+  <h1>让 <em>25</em> 颗小灯<br>说出 HELLO</h1>
+  <div class="sub">写清单 → 送进 main.py → 重启它跑<br>九行代码，滚字不停。</div>
   <div class="tags"><span class="pill solid">小学生也能玩</span>
-    <span class="pill">两个例子</span><span class="pill">真板实拍</span></div>
-  <div class="quote">boot 查证件、main 点名；<b>alp.py 慢慢送、发完核对</b>；<br>
-    主循环一圈一圈转，心跳不能停。</div>
+    <span class="pill">九行代码</span><span class="pill">真板实拍</span></div>
+  <div class="quote">25 颗灯一次只亮一个字母，<b>像小火车把 HELLO 滚过去</b>；<br>
+    三点五秒是试出来的，不是课本规定。</div>
   <div class="card"><img src="__IMG__"></div>
-  <div class="badge">第二课 · 代码篇</div>
-  <div class="seal">上板<br>第二课</div>
-  <div class="corner">vibe-k12 · 单片机第二课</div>
+  <div class="badge">第 1 课 · 显示 HELLO</div>
+  <div class="seal">灯</div>
+  <div class="corner">vibe-k12 · AlphaPi 第 1 课</div>
 </div></div></body></html>"""
 
 

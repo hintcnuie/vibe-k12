@@ -1,4 +1,6 @@
 # 生成第二期剧本 content/alphapi2.json
+# 依据：alpha-pi-one-s-port-report/kids-science/01-如何在AlphaPi-Zero上显示Hello.md
+# 第 1 课：让 25 颗小灯滚出 HELLO（写清单 → 送进 main.py → 重启它跑）
 import json
 
 def L(w, t, say=None, **kw):
@@ -9,227 +11,257 @@ def L(w, t, say=None, **kw):
     return d
 
 d = {"meta": {"id": "alphapi2",
-  "title": "用代码跑通 AlphaPi：从写一行字到板子自己动",
-  "subtitle": "同一块小板子，第二课",
+  "title": "让 25 颗小灯说出 HELLO：AlphaPi Zero 第 1 课",
+  "subtitle": "写清单 → 送进 main.py → 重启它跑",
   "fps": 30, "width": 1920, "height": 1080, "theme": "kids",
   "lead_in": 0.8, "tail": 3.0, "subtitles": True,
   "speakers": {"girl": "妹妹", "boy": "哥哥"},
-  "bgm_gain": 0.085, "bgm_seed": 31},
+  "bgm_gain": 0.085, "bgm_seed": 41},
  "voices": {"girl": {"engine": "index", "name": "girl_jie", "speed": 1.0, "duration_factor": 1.0},
             "boy": {"engine": "index", "name": "boy_hero", "speed": 1.0, "duration_factor": 1.0}},
  "scenes": []}
 
 S = d["scenes"]
 
+# 0 封面
 S.append({"template": "cover", "pad": 1.4, "lines": [
-  L("girl", "上一期认识了这块板子，这一期讲什么？"),
-  L("boy", "讲怎么让它听话：你写代码，送进去，它自己跑。"),
-  L("girl", "我写的字，它真能看懂？")],
- "props": {"kicker": "vibe 知识 · 第二期 · 代码怎么跑起来",
-  "title": "用代码跑通 AlphaPi", "sub": "写几行字，让它自己动起来",
-  "seal": "码", "corner": "核桃 AlphaPi Zero · 第二课 · 上板说明书",
-  "art": "assets/images/board-front.jpg", "size": 62}})
+  L("girl", "这块板子脸上怎么有小灯？"),
+  L("boy", "那是点阵，五乘五，能一颗一颗点亮。"),
+  L("girl", "只滚字，不放声音？"),
+  L("boy", "先只做这一件事。")],
+ "props": {"kicker": "vibe 知识 · 第二期 · 第 1 课",
+  "title": "让 25 颗小灯说出 HELLO",
+  "sub": "AlphaPi Zero · 把清单送进去",
+  "seal": "灯", "corner": "核桃 AlphaPi Zero · 第 1 课 · 显示 HELLO",
+  "art": "assets/images/08-alphapi-zero.png", "size": 60}})
 
-S.append({"template": "flow", "pad": 1.0, "lines": [
-  L("boy", "上一期讲的是板子里有什么，这一期讲它怎么听话。"),
-  L("girl", "听话？它又不会看我脸色。"),
-  L("boy", "它会看代码。你写几行字、送进去，它就照着做。"),
-  L("girl", "那要几步？"),
-  L("boy", "四步：你写、工具送、板子存、开机自己跑。")],
- "props": {"head": "让它跑起来，一共四步", "dir": "lr", "nodes": [
-  {"icon": "light", "t": "你写代码", "s": "在电脑上写\n几行 Python"},
-  {"icon": "van", "t": "alp.py 送过去", "s": "慢慢发\n发完核对"},
-  {"t": "存进板子", "s": "放进 4 MB\n的「书包」"},
-  {"icon": "clock", "t": "开机自己跑", "s": "通电就\n从头执行"}],
-  "links": ["", "", ""], "note": "和寄快递一样：写、寄、签收、拆开用"}})
+# 1 板子上的小队伍
+S.append({"template": "figure", "pad": 1.0, "lines": [
+  L("girl", "先认认它身上有什么。"),
+  L("boy", "脸上二十五颗灯，下面 A、B、C 三个按键，角落一个小喇叭，中间那颗芯片是大脑。"),
+  L("girl", "今天谁上场？"),
+  L("boy", "只有灯。按键和喇叭先休息。")],
+ "props": {"img": "assets/images/board-map.png", "kicker": "板面上的小队伍",
+  "title": "灯、键、喇叭和大脑", "fs": 52,
+  "lines": ["点阵：5 行 5 列，二十五颗灯", "按键：A、B、C，今天先不按", "喇叭：它的嘴巴，今天不出声"],
+  "cap": "图：AlphaPi Zero 的板面布局（本项目插图）"}})
 
-S.append({"template": "compare", "pad": 1.1, "lines": [
-  L("girl", "我听说单片机要用 C 语言？"),
-  L("boy", "传统的要。写完还得在电脑上翻译成机器码，再烧进芯片。"),
-  L("girl", "翻错了呢？"),
-  L("boy", "一个分号写错，整段都不给过。这块板子装的是 MicroPython，存进去它自己读。",
-    say="一个分号写错，整段都不给过。这块板子装的是麦克罗 Python，存进去它自己读。"),
-  L("boy", "代价是慢一点、内存紧一点，我们这点活够用。")],
- "props": {
-  "left": {"title": "用 C 的单片机", "items": ["要装编译器", "先在电脑上翻译成机器码", "一个分号写错就不过"]},
-  "right": {"title": "这块板子：MicroPython", "items": ["板子自己读代码，不用编译", "存一个 .py 就能跑", "改一行，重跑一次"]}}})
+# 2 一个字 = 一张格子图
+S.append({"template": "statement", "pad": 1.1, "lines": [
+  L("girl", "二十五颗灯，怎么拼出字母？"),
+  L("boy", "拿五乘五的方格纸画个 H：左边一竖，右边一竖，中间横一道。"),
+  L("girl", "板子也这么画？"),
+  L("boy", "它心里存着一张格子图，图上哪个格子该亮，就点亮哪颗灯。")],
+ "props": {"lines": ["一个字，", "就是一张格子图"], "foot": "5 行 × 5 列：亮哪格，就点哪颗"}})
 
-S.append({"template": "table", "pad": 1.0, "lines": [
-  L("girl", "代码存哪儿？"),
-  L("boy", "4 兆闪存里划了一块当书包，断电也不丢。"),
-  L("girl", "书包里都装什么？"),
-  L("boy", "四样：你写的代码、核桃打包的工具箱、语音片段，还有一张通行证。")],
- "props": {"title": "板子里的书包：四样东西", "cols": ["文件", "例子", "是什么"], "rows": [
-  {"cells": [".py", "boot.py / main.py / demo01.py", "你写的代码，能读能改"]},
-  {"cells": [".mpy", "controlBoard.mpy", "打包好的工具箱，看不见里面"]},
-  {"cells": [".dat", "hello.dat", "一段语音，其实就是 WAV"]},
-  {"cells": ["testok", "38 字节", "通行证，删了开不了机"], "hl": True}],
-  "note": "1 个字节大约等于 1 个字母；4 MB 能装几千页作文", "widths": [0.7, 1.6, 1.4]}})
+# 3 滚动的字像小火车
+S.append({"template": "figure", "pad": 1.0, "lines": [
+  L("girl", "那 HELLO 五个字母，一次摆得下吗？"),
+  L("boy", "摆不下。二十五颗灯一次只够一个字母，所以它排队走过去。"),
+  L("girl", "像什么？"),
+  L("boy", "像一列小火车：先亮 H，E 从右边进来，一个接一个往左走。"),
+  L("girl", "所以我看到的是字在跑。"),
+  L("boy", "其实每一瞬间，它只亮着一个字母。")],
+ "props": {"img": "assets/images/hello-loop.png", "kicker": "滚动的字",
+  "title": "像一列小火车", "fs": 52,
+  "lines": ["H 先亮，E 从右边进来", "一个接一个，往左走出去", "每一瞬间，只亮着一个字母"],
+  "cap": "图：大脑把滚动这件事交给小助手，每三点五秒再喊一次"}})
 
-S.append({"template": "flow", "pad": 1.0, "lines": [
-  L("boy", "一通电，它按固定顺序读书。"),
-  L("girl", "第一本是什么？"),
-  L("boy", "boot.py，先查通行证；没有就报错，停在那儿不动。"),
-  L("girl", "有呢？"),
-  L("boy", "读 main.py。main.py 只干一件事——点名。")],
- "props": {"head": "开机的顺序：查证件 → 点名 → 干活", "dir": "lr", "nodes": [
-  {"icon": "clock", "t": "上电", "s": "插 USB-C\n或按开关"},
-  {"t": "boot.py", "s": "查 testok\n不在就停下"},
-  {"t": "main.py", "s": "只干一件事\n点名"},
-  {"t": "你的程序", "s": "被点到名\n开始干活"}],
-  "links": ["", "", ""], "note": "想换开机先跑谁，只需要改 main.py 那一行"}})
-
-S.append({"template": "code", "pad": 1.1, "lines": [
-  L("girl", "那想换开机跑什么，改哪儿？"),
-  L("boy", "就改 main.py 这两行。出厂版是喊核桃的原厂程序。"),
-  L("girl", "换成我的呢？"),
-  L("boy", "把第二行换成 import demo01，开机就跑你的。")],
- "props": {"file": "main.py（板子的开机第一句）", "tag": "Python",
-  "lines": [{"t": "import ht_main", "k": "k"}, {"t": "ht_main.start()"},
-            {"t": ""},
-            {"t": "# 换成自己的程序：", "k": "c"},
-            {"t": "import demo01", "hl": True}],
-  "note": "一行 main.py，决定开机先跑谁", "fs": 40, "w": 1080}})
-
-S.append({"template": "statement", "pad": 1.0, "lines": [
-  L("girl", "那要是只想试一句呢？"),
-  L("boy", "连上板子，会看到一个大于号提示符。"),
-  L("girl", "那是干什么的？"),
-  L("boy", "它在说：我在听，你说一句我算一句。不用改文件，也不用重启。")],
- "props": {"lines": ["你敲一句，", "它算一句"], "foot": "这叫 REPL，调代码时特别好用"}})
-
-S.append({"template": "flow", "pad": 1.0, "lines": [
-  L("girl", "alp.py 是个软件？"),
-  L("boy", "是我们自己写的一个小工具，专门替你跟板子说话。"),
-  L("girl", "为什么要它替我说？"),
-  L("boy", "那根线比看起来麻烦：一次灌太多，板子会听漏，甚至死机。"),
-  L("boy", "所以它慢慢发、发完核对，再把结果抄回来。")],
- "props": {"head": "alp.py：你和板子中间的翻译官", "dir": "lr", "nodes": [
-  {"t": "先喊停", "s": "连发 3 个 Ctrl-C\n打断出厂程序"},
-  {"t": "再说一段", "s": "Ctrl-E 进粘贴模式\n整段倒进去"},
-  {"t": "最后抄回来", "s": "把回声读回来\n确认真的执行了"}],
-  "links": ["", ""], "note": "那条内部通道只跑到 115200，灌太快就丢字节"}})
-
-S.append({"template": "table", "pad": 1.0, "lines": [
-  L("girl", "它凭什么慢慢发就靠谱？"),
-  L("boy", "它定了两条规矩：一条防丢字节，一条防写空。"),
-  L("girl", "写空？"),
-  L("boy", "有一次显示上传成功，板子上那个文件是 0 字节——文件在，里面是空的。")],
- "props": {"title": "alp.py 的两条规矩", "cols": ["规矩", "怎么做的", "为什么"], "rows": [
-  {"cells": ["每次只发 32 个字节", "发一块，停 12 毫秒", "像排队过小门，一个都不掉"]},
-  {"cells": ["写完必须读回来核对", "比字节数 + 校验和", "就是那次 0 字节的坑，逼出来的"], "hl": True}],
-  "note": "跨设备的写操作，没有校验的「成功」，就是没成功", "widths": [1.2, 1.1, 1.3]}})
-
-S.append({"template": "table", "pad": 1.0, "lines": [
-  L("girl", "那我平时用哪几条？"),
-  L("boy", "五条够用了：看、跑、存、重启、直接聊。")],
- "props": {"title": "你能用的五条命令", "cols": ["命令", "意思"], "rows": [
-  {"cells": ["alp.py ls", "看看板子的书包里有什么"]},
-  {"cells": ["alp.py run 文件", "让板子跑一次这个程序"]},
-  {"cells": ["alp.py put 文件", "把这个程序存进板子"], "hl": True},
-  {"cells": ["alp.py reset", "让板子重新开机"]},
-  {"cells": ["alp.py repl", "直接进交互，说一句算一句"]}],
-  "note": "run 是电脑带着玩；put 是存进书包，拔了线也能跑", "widths": [1.1, 2.0]}})
-
-S.append({"template": "compare", "pad": 1.0, "lines": [
-  L("girl", "代码在板子里怎么执行，跟电脑一样吗？"),
-  L("boy", "不一样。电脑程序跑完就结束，板子上的程序一圈一圈转。"),
-  L("girl", "转多久？"),
-  L("boy", "转到断电为止。这就叫主循环。")],
- "props": {
-  "left": {"title": "电脑里的程序", "items": ["跑完就结束", "等你点它", "窗口一关就停"]},
-  "right": {"title": "板子里的程序", "items": ["一圈一圈不停转", "通电就开始", "一直转到断电"]}}})
-
+# 4 九行清单总览
 S.append({"template": "code", "pad": 1.0, "lines": [
-  L("girl", "第一个例子是什么？"),
-  L("boy", "01_hello：点阵滚出 HI、HELLO，再闪一圈彩虹。"),
-  L("girl", "字是怎么滚的？"),
-  L("boy", "showString 给一个生成器，next 一次滚一格，滚一格打一次心跳。")],
- "props": {"file": "demos/01_hello.py", "tag": "Python", "lines": [
-  {"t": "# 01 打招呼：点阵滚字 + 幻彩灯"},
+  L("boy", "清单就九行，写的是 MicroPython。",
+    say="清单就九行，写的是麦克罗 Python。"),
+  L("girl", "九行就能让它滚字？"),
+  L("boy", "够。先看整体，等会儿一行一行拆。")],
+ "props": {"file": "code/board/hello_only_c3.py", "tag": "Python", "lines": [
+  {"t": "import time"},
+  {"t": "import controlBoard as cb"},
+  {"t": "from basic import DataStruct"},
   {"t": ""},
-  {"t": "def scroll(text):"},
-  {"t": "    gen = controlBoard.showString(DataStruct(text))"},
-  {"t": "    while True:"},
-  {"t": "        try: next(gen)"},
-  {"t": "        except StopIteration: return"},
-  {"t": "        controlBoard.Update()   # 打一次心跳", "hl": True},
+  {"t": "hello = DataStruct(\"HELLO\").StringValue()"},
   {"t": ""},
-  {"t": "words = ['HI', 'HELLO', '3-2', 'NICE']   # 改这里", "hl": True}],
-  "note": "滚一格字、打一次心跳，屏幕和声音才跟得上", "fs": 33}})
+  {"t": "while True:"},
+  {"t": "    cb.led_show_string_async(hello)"},
+  {"t": "    time.sleep_ms(3500)"}],
+  "note": "九行，一行一件事；记住这个骨架，后面都用它", "fs": 34}})
 
-S.append({"template": "compare", "pad": 1.0, "lines": [
-  L("girl", "为什么要打心跳？"),
-  L("boy", "屏幕和喇叭都归协处理器管，你得不停问一句：现在什么状态？"),
-  L("girl", "不问呢？"),
-  L("boy", "它就停在那儿，字滚一半不动了。问太密也不行，一秒两百次以上会失联。")],
- "props": {
-  "left": {"title": "不打心跳", "items": ["屏幕停在半格", "语音播一半就卡", "队列一堵，连话都不回"]},
-  "right": {"title": "每格打一次心跳", "items": ["字一格一格往前滚", "声音和画面同步", "一秒最多问两百次"]}}})
-
+# 5 借工具
 S.append({"template": "code", "pad": 1.0, "lines": [
-  L("girl", "第二个例子呢？"),
-  L("boy", "03_doorbell，门铃：手在板子前面一挥，它就响。"),
-  L("girl", "它怎么知道有人来了？"),
-  L("boy", "板子前面有个红外传感器，被挡住就返回 1。")],
- "props": {"file": "demos/03_doorbell.py", "tag": "Python", "lines": [
-  {"t": "while time.ticks_diff(end, time.ticks_ms()) > 0:"},
-  {"t": "    controlBoard.Update()"},
-  {"t": "    if sensor.read_infrared_sensor(DataStruct('4')) == 1:", "hl": True},
-  {"t": "        controlBoard.play('msg.dat')"},
-  {"t": "        scroll('HELLO')"},
-  {"t": "        scroll('WELCOME')"},
-  {"t": "        tick(1500)   # 冷却，别连着响", "hl": True}],
-  "note": "被挡住就返回 1：先播声音、再滚字，然后等一会儿", "fs": 33}})
+  L("girl", "第一行借什么？"),
+  L("boy", "import time，借一个计时器，等会儿要知道过了多久。"),
+  L("girl", "第二行呢？"),
+  L("boy", "import controlBoard as cb，借板子的控制工具箱，起个小名叫 cb。"),
+  L("girl", "为什么要起小名？"),
+  L("boy", "名字短，写起来省事，就像喊同学的小名。")],
+ "props": {"file": "hello_only_c3.py ① 借工具", "tag": "Python", "lines": [
+  {"t": "import time", "hl": True},
+  {"t": "import controlBoard as cb", "hl": True}],
+  "note": "import 就是借工具；as cb 是给工具箱起个小名", "fs": 44, "w": 1120}})
 
-S.append({"template": "flow", "pad": 1.0, "lines": [
-  L("boy", "一次挥手，发生四件事。"),
-  L("girl", "这么快？"),
-  L("boy", "它一秒问一百多次，你手还没抬完，它已经问了好几遍。")],
- "props": {"head": "挥一次手，板子做了什么", "dir": "lr", "nodes": [
-  {"t": "手一挥", "s": "挡住红外"},
-  {"t": "读到 1", "s": "有人来了"},
-  {"icon": "sound", "t": "响 + 滚字", "s": "播 msg.dat\n滚 HELLO"},
-  {"icon": "clock", "t": "冷却 1.5 秒", "s": "别连着响\n第二遍"}],
-  "links": ["", "", ""], "note": "判断只有一句话：等于 1 就做，不等于就继续等"}})
+# 6 打包机
+S.append({"template": "code", "pad": 1.0, "lines": [
+  L("girl", "板子不认识英文字母吗？"),
+  L("boy", "它只认一串信号。所以要把 HELLO 塞进打包机。"),
+  L("girl", "打包机叫什么？"),
+  L("boy", "DataStruct。打完包再取出来，给它起个名字叫 hello。",
+    say="Data Struct。打完包再取出来，给它起个名字叫 hello。"),
+  L("girl", "中间那个点是什么？"),
+  L("boy", "就是「然后」：先打包，然后取出来。")],
+ "props": {"file": "hello_only_c3.py ② 打包", "tag": "Python", "lines": [
+  {"t": "from basic import DataStruct", "k": "k"},
+  {"t": ""},
+  {"t": "hello = DataStruct(\"HELLO\").StringValue()", "hl": True}],
+  "note": "先打包，再取出来，最后给包裹起个名字：hello", "fs": 42, "w": 1220}})
 
-S.append({"template": "food", "pad": 1.0, "lines": [
-  L("girl", "那我能自己改吗？"),
-  L("boy", "能，就改三个地方：文字、语音、节奏。"),
-  L("girl", "改坏了呢？"),
-  L("boy", "再 put 一次盖回去就行，板子不会被写坏。")],
- "props": {"title": "你可以自己改的三处", "items": [
-  {"e": "🔤", "n": "文字", "d": "words 里的词，换成你想说的话"},
-  {"e": "🔊", "n": "语音", "d": "play('msg.dat') 换成别的 .dat"},
-  {"e": "⏱", "n": "节奏", "d": "wait(400) 改大一点，就慢一点"}],
-  "note": "改完存回板子，拔插一次 USB 就生效"}})
+# 7 循环 + 喊一声 + 等一会儿
+S.append({"template": "code", "pad": 1.0, "lines": [
+  L("girl", "while True 是什么意思？"),
+  L("boy", "只要还成立，就一直重复下面的事。所以它永远停不下来。"),
+  L("girl", "下一句呢？"),
+  L("boy", "cb 是工具箱，led_show_string 是让小灯显示一串字，括号里放刚才那个包裹。",
+    say="cb 是工具箱，led show string 是让小灯显示一串字，括号里放刚才那个包裹。"),
+  L("girl", "后面那个 async 呢？"),
+  L("boy", "念「诶辛克」，意思是喊一声就转身走，不站在那儿等。")],
+ "props": {"file": "hello_only_c3.py ③ 循环、喊一声、等一会儿", "tag": "Python", "lines": [
+  {"t": "while True:", "k": "k", "hl": True},
+  {"t": "    cb.led_show_string_async(hello)", "hl": True},
+  {"t": "    time.sleep_ms(3500)"}],
+  "note": "while True = 只要天没塌，就一直重复下面的事", "fs": 40, "w": 1220}})
 
-S.append({"template": "flow", "pad": 1.0, "lines": [
-  L("girl", "怎么让它不接电脑也能玩？"),
-  L("boy", "install_demo 干两件事：把程序存成 demo01.py，再把 main.py 改一行。"),
+# 8 节奏
+S.append({"template": "statement", "pad": 1.1, "lines": [
   L("girl", "然后呢？"),
-  L("boy", "拔插一次 USB，就自己跑起来了。")],
- "props": {"head": "让它自己开机就跑", "dir": "lr", "nodes": [
-  {"t": "存成 demo01.py", "s": "alp.py put\n把程序放进书包"},
-  {"t": "改 main.py", "s": "写成\nimport demo01"},
-  {"t": "拔插 USB", "s": "重新开机\n自己就跑"}],
-  "links": ["", ""], "note": "装完拔插一次才生效，别在原地等"}})
+  L("boy", "然后它睡三点五秒，醒了再喊一次。"),
+  L("girl", "就一直这样？"),
+  L("boy", "一圈接一圈，中间不断档。")],
+ "props": {"lines": ["喊一圈，", "等三点五秒"], "foot": "上一圈快结束，正好把下一圈喊起来"}})
 
+# 9 同步与异步
+S.append({"template": "compare", "pad": 1.0, "lines": [
+  L("girl", "如果不用 async 呢？"),
+  L("boy", "那就得站在那儿盯着它滚完，三秒半什么也干不了。"),
+  L("girl", "现在它去睡觉，不也一样没干活？"),
+  L("boy", "这一课确实没干别的。但记住：能让别人干的活，就派出去。")],
+ "props": {
+  "left": {"title": "同步：站着等", "items": ["喊完就盯着看", "三秒半啥也不干", "清单长了照顾不过来"]},
+  "right": {"title": "异步：喊完就走", "items": ["喊一声就转身", "腾出手去睡觉", "以后能同时管几件事"]}}})
+
+# 10 为什么是 3.5 秒
+S.append({"template": "table", "pad": 1.0, "lines": [
+  L("girl", "三点五秒是谁定的？"),
+  L("boy", "没人规定，是试出来的：太短会打架，太长会空着。"),
+  L("girl", "所以是刚刚好。"),
+  L("boy", "上一圈快结束时，正好把下一圈喊起来。")],
+ "props": {"title": "为什么是三点五秒", "cols": ["等多久", "会发生什么"], "rows": [
+  {"cells": ["半秒", "一圈还没滚完又喊，字会卡住、跳一下"]},
+  {"cells": ["三点五秒", "上一圈快结束，正好接上，中间不断档"], "hl": True},
+  {"cells": ["十秒", "滚完半天没人理，看着像卡住"]}],
+  "note": "这个数是试出来的，课本上没有规定", "widths": [0.8, 2.2]}})
+
+# 11 三步送进去
+S.append({"template": "flow", "pad": 1.0, "lines": [
+  L("girl", "代码在电脑里，怎么进去？"),
+  L("boy", "三步：插线、找门牌号、敲一条命令。"),
+  L("girl", "为什么要找门牌号？"),
+  L("boy", "电脑上可能插着鼠标、U 盘、别的板子，得靠门牌号认出谁是谁。")],
+ "props": {"head": "把清单送进板子，三步", "dir": "lr", "nodes": [
+  {"t": "插 USB 线", "s": "敲敲门\n让板子醒过来"},
+  {"t": "查门牌号", "s": "ls /dev/cu.*\n认准 AlphaPi2"},
+  {"t": "一条命令", "s": "deploy_c3.py\n把清单送进去"}],
+  "links": ["", ""], "note": "插线是敲门，门牌号认人，命令才把清单送到"}})
+
+# 12 终端两条命令
+S.append({"template": "code", "pad": 1.0, "lines": [
+  L("girl", "这两条命令好长。"),
+  L("boy", "前一条看门牌号，第二条才是干活：把清单送进去。"),
+  L("girl", "最前面那条 conda 呢？"),
+  L("boy", "那是进项目的小房间，大人装好的，照着敲就行。")],
+ "props": {"file": "终端（Mac 叫终端，Windows 叫命令提示符）", "tag": "bash", "lines": [
+  {"t": "ls /dev/cu.usbmodemAlphaPi*", "hl": True},
+  {"t": ""},
+  {"t": "conda activate alphapi"},
+  {"t": "python code/host/deploy_c3.py code/board/hello_only_c3.py", "hl": True}],
+  "note": "看到 /dev/cu.usbmodemAlphaPi2，就说明找对了 Zero", "fs": 32}})
+
+# 13 板子的回话
+S.append({"template": "code", "pad": 1.0, "lines": [
+  L("girl", "这些字看不懂。"),
+  L("boy", "只看中间那行：写进去了，三百零七个字。",
+    say="只看中间那行，WROTE 三百零七：写进去了，三百零七个字。"),
+  L("girl", "为什么是三百零七？"),
+  L("boy", "它把整个文件都抄进去了，一个字都没漏。")],
+ "props": {"file": "屏幕上会跳出三行", "tag": "text", "lines": [
+  {"t": "deploy hello_only_c3.py -> main.py 307 chars"},
+  {"t": "write: b'WROTE 307'", "hl": True},
+  {"t": "reset: b''"}],
+  "note": "只认一件事：WROTE 307 —— 写进去了，三百零七个字符", "fs": 36}})
+
+# 14 命令背后的四步
+S.append({"template": "flow", "pad": 1.0, "lines": [
+  L("girl", "它到底替你干了啥？"),
+  L("boy", "先连拍三下 Ctrl-C 让板子安静，再开一条紧急通道，把内容整个写进 main.py，最后重启。",
+    say="先连拍三下 Ctrl C 让板子安静，再开一条紧急通道，把内容整个写进 main 点 P Y，最后重启。"),
+  L("girl", "为什么非要写进 main.py？",
+    say="为什么非要写进 main 点 P Y？"),
+  L("boy", "板子每次上电，第一件事就是读 main.py。写进去，它就忘不掉。",
+    say="板子每次上电，第一件事就是读 main 点 P Y。写进去，它就忘不掉。")],
+ "props": {"head": "那条命令替你做了四件事", "dir": "lr", "nodes": [
+  {"t": "连拍三下停", "s": "Ctrl-C\n让它安静听你说"},
+  {"t": "开紧急通道", "s": "绕过原程序\n直接对话"},
+  {"t": "写进 main.py", "s": "整个文件\n抄进板子"},
+  {"t": "重启", "s": "读 main.py\n照着清单做"}],
+  "links": ["", "", ""], "note": "写进 main.py，它就忘不掉：每次上电第一件事就是读它"}})
+
+# 15 跑起来看到什么
+S.append({"template": "statement", "pad": 1.1, "lines": [
+  L("girl", "跑起来看到什么？"),
+  L("boy", "H 从右边进来，一个字母一个字母往左走，走完 HELLO，空一小下，又来一遍。"),
+  L("girl", "它凭什么一直滚？"),
+  L("boy", "因为我们写了 while True，让它一圈一圈转。")],
+ "props": {"lines": ["H 从右边进来，", "走完 HELLO 再来一遍"], "foot": "停不下来，因为写了 while True"}})
+
+# 16 改一个字
+S.append({"template": "table", "pad": 1.0, "lines": [
+  L("girl", "我能改成自己的名字吗？"),
+  L("boy", "能，用大写字母或者数字。改完保存，再敲一遍一模一样的命令。"),
+  L("girl", "为什么还要再送一遍？"),
+  L("boy", "板子身上那份旧的还躺着，不重新送，它不会自己变。")],
+ "props": {"title": "改一个字，再送一遍", "cols": ["把 HELLO 改成", "会怎样"], "rows": [
+  {"cells": ["HI", "滚出 HI，两秒钟就一圈"]},
+  {"cells": ["AMY / TOM", "换成自己的英文名也行"]},
+  {"cells": ["2027", "数字也能显示"]},
+  {"cells": ["汉字、小写字母", "二十五格塞不下，别用"], "hl": True}],
+  "note": "改完一定要保存，再敲一遍一模一样的命令", "widths": [1.0, 2.0]}})
+
+# 17 三条排查
+S.append({"template": "table", "pad": 1.0, "lines": [
+  L("girl", "要是第一次没成功呢？"),
+  L("boy", "先查三条：线、文件夹、拔插一次。"),
+  L("girl", "再不行？"),
+  L("boy", "就交给大人，别自己硬试。")],
+ "props": {"title": "第一次没成功，先看这三条", "cols": ["现象", "大概是什么", "怎么办"], "rows": [
+  {"cells": ["ls 没反应", "线没插紧", "拔下来重插"]},
+  {"cells": ["灯不动", "不在项目文件夹", "先 cd 再敲"]},
+  {"cells": ["板子像睡死", "它卡住了", "拔 USB 等几秒"]}],
+  "note": "这三条能解决九成问题，剩下一成找大人", "widths": [1.5, 1.7, 1.6]}})
+
+# 18 小结
 S.append({"template": "card", "pad": 1.6, "lines": [
-  L("boy", "这一期记住四句话。"),
-  L("girl", "第一句？"),
-  L("boy", "代码不用编译，存进书包它自己读。"),
-  L("girl", "第二句？"),
-  L("boy", "boot 查证件、main 点名；alp.py 慢慢送、发完核对；主循环一圈一圈，心跳不能停。")],
- "props": {"title": "AlphaPi · 第二期小结", "items": [
-  "代码不用编译，板子自己读", "boot → main → demo，开机按顺序点名",
-  "alp.py：慢慢发、发完核对", "主循环一圈一圈转，心跳不能停"],
-  "foot": "课后小任务：把 words 换成自己的名字，让板子滚给你看"}})
+  L("boy", "今天只干了一件事：让灯滚出 HELLO。"),
+  L("girl", "但我感觉学了不少。"),
+  L("boy", "四样：一个三步口诀、三个词、一个「数字是试出来的」直觉，还有不怕出错的心态。")],
+ "props": {"title": "第 1 课 · 口袋里装进了什么", "items": [
+  "三步口诀：写清单 → 送进 main.py → 重启它跑",
+  "三个词：点阵、异步、main.py",
+  "数字是试出来的：三点五秒刚刚好",
+  "没跑通先查三条，别怕出错"],
+  "foot": "课后小任务：把 HELLO 改成自己的名字，再送一遍"}})
 
+# 19 结尾
 S.append({"template": "outro", "pad": 1.5, "lines": [
-  L("girl", "我想把名字滚到屏幕上。"),
-  L("boy", "回家改 words 就行。下一期，我们把这些串起来，做一个自己的小玩具。")],
- "props": {"lines": ["代码不用编译，板子自己读", "alp.py 替你慢慢说", "下一期：把它变成你的玩具"], "tag": "码"}})
+  L("girl", "下一课呢？"),
+  L("boy", "下一课让它听见你按按钮。骨架还是这三步，只是清单变长了。")],
+ "props": {"lines": ["写清单 → 送进 main.py → 重启", "骨架不变，后面只管往上加", "下一课：听你按按钮"], "tag": "灯"}})
 
 open("content/alphapi2.json", "w").write(json.dumps(d, ensure_ascii=False, indent=2))
 print(len(S), "scenes", sum(len(s["lines"]) for s in S), "lines")
