@@ -1,0 +1,991 @@
+{
+  "meta": {
+    "id": "py56",
+    "title": "它自己会数数：四年级 Python 第 5–6 课",
+    "subtitle": "for → range → break/continue → 嵌套循环",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "theme": "kids",
+    "lead_in": 0.8,
+    "tail": 3.0,
+    "subtitles": true,
+    "speakers": {
+      "girl": "妹妹",
+      "boy": "哥哥"
+    },
+    "bgm_gain": 0.085,
+    "bgm_seed": 53
+  },
+  "voices": {
+    "girl": {
+      "engine": "index",
+      "name": "girl_ertong_mengmengbaobei",
+      "speed": 1.0,
+      "duration_factor": 1.0
+    },
+    "boy": {
+      "engine": "index",
+      "name": "boy_hero",
+      "speed": 1.0,
+      "duration_factor": 1.0
+    }
+  },
+  "scenes": [
+    {
+      "template": "cover",
+      "pad": 1.4,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "这个循环不用我自己数了吗？"
+        },
+        {
+          "who": "boy",
+          "text": "不用。它自己会数。"
+        },
+        {
+          "who": "girl",
+          "text": "那我去干别的呀？"
+        },
+        {
+          "who": "boy",
+          "text": "对。你只说数到几就行。"
+        }
+      ],
+      "props": {
+        "kicker": "vibe 知识 · Python 星球 · 第 5–6 课",
+        "title": "它自己会数数",
+        "sub": "从 C++ 转学 Python · 四年级<br>for → range → 嵌套循环",
+        "seal": "数",
+        "corner": "VIBE · K12 · PYTHON 第 5–6 课",
+        "art": "assets/images/py-art.png",
+        "size": 54
+      }
+    },
+    {
+      "template": "statement",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "上节课的 while 像什么呀？"
+        },
+        {
+          "who": "boy",
+          "text": "像认真小朋友。自己数，还怕忘加一。"
+        },
+        {
+          "who": "girl",
+          "text": "今天这个呢？"
+        },
+        {
+          "who": "boy",
+          "text": "像发牌机。一张一张发到你手里。"
+        }
+      ],
+      "props": {
+        "lines": [
+          "while 自己数",
+          "for 自动发牌"
+        ],
+        "foot": "for i in range(5):　→　0 1 2 3 4"
+      }
+    },
+    {
+      "template": "code",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "第一句怎么写呀？"
+        },
+        {
+          "who": "boy",
+          "text": "写 for。再写 i in range 五。冒号。缩进。"
+        },
+        {
+          "who": "girl",
+          "text": "它会给哪几个数？"
+        },
+        {
+          "who": "boy",
+          "text": "从零开始。零一二三四。没有五。"
+        }
+      ],
+      "props": {
+        "file": "range_basic.py",
+        "tag": "Python",
+        "lines": [
+          {
+            "t": "for i in range(5):",
+            "hl": true
+          },
+          {
+            "t": "    print(i)        # 0 1 2 3 4"
+          },
+          {
+            "t": ""
+          },
+          {
+            "t": "for i in range(1, 6):",
+            "hl": true
+          },
+          {
+            "t": "    print(i)        # 1 2 3 4 5"
+          }
+        ],
+        "note": "range(5) 从 0 数到 4　range(1, 6) 才是 1 到 5",
+        "fs": 28,
+        "w": 1100
+      }
+    },
+    {
+      "template": "statement",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "range 一到五有几个数呀？"
+        },
+        {
+          "who": "boy",
+          "text": "四个。一二三四。五不在里面。"
+        },
+        {
+          "who": "girl",
+          "text": "为什么把五漏掉了？"
+        },
+        {
+          "who": "boy",
+          "text": "它走到门口不进去。这叫包头不包尾。"
+        }
+      ],
+      "props": {
+        "lines": [
+          "包住起点",
+          "不包终点"
+        ],
+        "foot": "range(1, 5) → 1 2 3 4　　range(1, 6) → 1 2 3 4 5"
+      }
+    },
+    {
+      "template": "compare",
+      "pad": 1.0,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "C++ 的 for 怎么写来着？"
+        },
+        {
+          "who": "boy",
+          "text": "三段。从几开始。到几为止。每次加一。"
+        },
+        {
+          "who": "girl",
+          "text": "Python 也要写三段吗？"
+        },
+        {
+          "who": "boy",
+          "text": "不用。起点终点都塞进 range 里。"
+        }
+      ],
+      "props": {
+        "left": {
+          "title": "C++ · 三段式",
+          "items": [
+            "初值 i = 1",
+            "条件 i &lt;= 10",
+            "每轮 i++"
+          ]
+        },
+        "right": {
+          "title": "Python · 一个 range",
+          "items": [
+            "for i in range(1, 11)",
+            "起点写前面",
+            "终点要加一写成 11",
+            "不用写加一"
+          ]
+        }
+      }
+    },
+    {
+      "template": "code",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "想跳着数呢？"
+        },
+        {
+          "who": "boy",
+          "text": "加第三个参数。它叫步长。"
+        },
+        {
+          "who": "girl",
+          "text": "倒着数也行吗？"
+        },
+        {
+          "who": "boy",
+          "text": "行。步长写负一。起点要比终点大。"
+        }
+      ],
+      "props": {
+        "file": "range_step.py",
+        "tag": "Python",
+        "lines": [
+          {
+            "t": "for i in range(1, 10, 2):",
+            "hl": true
+          },
+          {
+            "t": "    print(i)        # 1 3 5 7 9"
+          },
+          {
+            "t": ""
+          },
+          {
+            "t": "for i in range(10, 0, -1):",
+            "hl": true
+          },
+          {
+            "t": "    print(i)        # 10 9 8 7 … 1"
+          }
+        ],
+        "note": "第三个参数是步长　写负一就倒着走",
+        "fs": 27,
+        "w": 1140
+      }
+    },
+    {
+      "template": "statement",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "那想数到十怎么办呀？"
+        },
+        {
+          "who": "boy",
+          "text": "终点写十一。多写一个就行。"
+        },
+        {
+          "who": "girl",
+          "text": "这是最容易忘的吧？"
+        },
+        {
+          "who": "boy",
+          "text": "对。C++ 的老习惯最容易在这儿翻车。"
+        }
+      ],
+      "props": {
+        "lines": [
+          "终点要加一",
+          "步长可正可负"
+        ],
+        "foot": "range(1, 11) 才是 1 到 10"
+      }
+    },
+    {
+      "template": "code",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "for 只能数数吗？"
+        },
+        {
+          "who": "boy",
+          "text": "不只能数。它还能从一排东西里一个个拿。"
+        },
+        {
+          "who": "girl",
+          "text": "拿字符串也行呀？"
+        },
+        {
+          "who": "boy",
+          "text": "行。每个字母都请出来一次。"
+        }
+      ],
+      "props": {
+        "file": "chars.py",
+        "tag": "Python",
+        "lines": [
+          {
+            "t": "for ch in \"Python\":",
+            "hl": true
+          },
+          {
+            "t": "    print(ch)       # P y t h o n"
+          },
+          {
+            "t": ""
+          },
+          {
+            "t": "for ch in \"你好呀\":",
+            "hl": true
+          },
+          {
+            "t": "    print(ch)       # 你 好 呀"
+          }
+        ],
+        "note": "for 不是只会数数　它是逐个取出来",
+        "fs": 28,
+        "w": 1080
+      }
+    },
+    {
+      "template": "table",
+      "pad": 1.3,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "那 while 还要用吗？"
+        },
+        {
+          "who": "boy",
+          "text": "要。看你要不要数圈数。"
+        },
+        {
+          "who": "girl",
+          "text": "怎么分呀？"
+        },
+        {
+          "who": "boy",
+          "text": "知道转几圈的用 for。看条件的用 while。"
+        }
+      ],
+      "props": {
+        "title": "什么时候用谁",
+        "cols": [
+          "情形",
+          "用哪个",
+          "例子"
+        ],
+        "widths": [
+          1.9,
+          1.0,
+          2.0
+        ],
+        "rows": [
+          {
+            "cells": [
+              "知道要转几圈",
+              "for",
+              "打印 1 到 100"
+            ],
+            "hl": true
+          },
+          {
+            "cells": [
+              "不知道几次，等条件",
+              "while",
+              "密码问到达标"
+            ]
+          },
+          {
+            "cells": [
+              "从一排东西里逐个拿",
+              "for",
+              "遍历字符串"
+            ]
+          }
+        ],
+        "note": "别拿大炮打蚊子　也别拿勺子挖隧道",
+        "scale": 0.9
+      }
+    },
+    {
+      "template": "code",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "今天的游戏是什么呀？"
+        },
+        {
+          "who": "boy",
+          "text": "星星塔。第一行一颗。第五行五颗。"
+        },
+        {
+          "who": "girl",
+          "text": "一颗一颗摆上去吗？"
+        },
+        {
+          "who": "boy",
+          "text": "不用。星星乘几就是几颗。"
+        }
+      ],
+      "props": {
+        "file": "star.py",
+        "tag": "Python",
+        "lines": [
+          {
+            "t": "for i in range(1, 6):",
+            "hl": true
+          },
+          {
+            "t": "    print(\"*\" * i)",
+            "hl": true
+          },
+          {
+            "t": ""
+          },
+          {
+            "t": "# 第一行 1 颗　第五行 5 颗",
+            "k": "c"
+          }
+        ],
+        "note": "字符串乘几　就复制几份",
+        "fs": 28,
+        "w": 1020
+      }
+    },
+    {
+      "template": "code",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "还能让它算数吗？"
+        },
+        {
+          "who": "boy",
+          "text": "能。从 1 加到 100。答案是 5050。"
+        },
+        {
+          "who": "girl",
+          "text": "一个个加要加一百次呀？"
+        },
+        {
+          "who": "boy",
+          "text": "循环替你加。你只管给起点和终点。"
+        }
+      ],
+      "props": {
+        "file": "sum100.py",
+        "tag": "Python",
+        "lines": [
+          {
+            "t": "total = 0",
+            "hl": true
+          },
+          {
+            "t": "for i in range(1, 101):",
+            "hl": true
+          },
+          {
+            "t": "    total += i"
+          },
+          {
+            "t": "print(total)     # 5050",
+            "hl": true
+          }
+        ],
+        "note": "罐子写在循环外面　结尾那个数要写成 101",
+        "fs": 28,
+        "w": 1000
+      }
+    },
+    {
+      "template": "card",
+      "pad": 1.5,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "第五课记几句呀？"
+        },
+        {
+          "who": "boy",
+          "text": "四句。for 配 range。冒号加缩进。"
+        },
+        {
+          "who": "girl",
+          "text": "还有两句呢？"
+        },
+        {
+          "who": "boy",
+          "text": "range 五从零开始。包头不包尾。"
+        }
+      ],
+      "props": {
+        "title": "第 5 课 · 四句话",
+        "items": [
+          "for i in range(…)：冒号加四格缩进",
+          "range(5) 从 0 数到 4",
+          "包头不包尾，想数到 10 就写 11",
+          "知道转几圈用 for，看条件用 while"
+        ],
+        "foot": "口诀：包头不包尾　终点要加一"
+      }
+    },
+    {
+      "template": "statement",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "第六课学什么呀？"
+        },
+        {
+          "who": "boy",
+          "text": "两招组合拳。还要挑战九九表。"
+        },
+        {
+          "who": "girl",
+          "text": "组合拳是哪两招？"
+        },
+        {
+          "who": "boy",
+          "text": "break 和 continue。我们上节课见过一个。"
+        }
+      ],
+      "props": {
+        "lines": [
+          "两招组合拳",
+          "再战九九表"
+        ],
+        "foot": "第六课：循环里面再放一个循环"
+      }
+    },
+    {
+      "template": "code",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "先猜一个。遇到 3 跳过会输出什么？"
+        },
+        {
+          "who": "boy",
+          "text": "一二四五六。三不见了。"
+        },
+        {
+          "who": "girl",
+          "text": "那换成 break 呢？"
+        },
+        {
+          "who": "boy",
+          "text": "只剩一二。整个循环都关掉了。"
+        }
+      ],
+      "props": {
+        "file": "skip.py",
+        "tag": "Python",
+        "lines": [
+          {
+            "t": "for i in range(1, 7):"
+          },
+          {
+            "t": "    if i == 3:"
+          },
+          {
+            "t": "        continue    # 跳过 3",
+            "hl": true
+          },
+          {
+            "t": "    print(i)        # 1 2 4 5 6"
+          },
+          {
+            "t": ""
+          },
+          {
+            "t": "for i in range(1, 7):"
+          },
+          {
+            "t": "    if i == 3:"
+          },
+          {
+            "t": "        break       # 碰到 3 就走",
+            "hl": true
+          },
+          {
+            "t": "    print(i)        # 1 2"
+          }
+        ],
+        "note": "上面跳过 3　下面碰到 3 就走",
+        "fs": 24,
+        "w": 1000
+      }
+    },
+    {
+      "template": "statement",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "所以它俩差在哪儿？"
+        },
+        {
+          "who": "boy",
+          "text": "一个跳过这一轮。一个直接回家。"
+        },
+        {
+          "who": "girl",
+          "text": "回家就不回来了？"
+        },
+        {
+          "who": "boy",
+          "text": "对。整个循环都关了。后面的都不跑。"
+        }
+      ],
+      "props": {
+        "lines": [
+          "continue 跳过",
+          "break 下班"
+        ],
+        "foot": "一个像跳过一格　一个像直接回家"
+      }
+    },
+    {
+      "template": "code",
+      "pad": 1.3,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "九九乘法表怎么写呀？"
+        },
+        {
+          "who": "boy",
+          "text": "外面一层管行。里面一层管列。"
+        },
+        {
+          "who": "girl",
+          "text": "里面写到哪里为止？"
+        },
+        {
+          "who": "boy",
+          "text": "写到 i 加一。要包括 i 自己。"
+        }
+      ],
+      "props": {
+        "file": "table9.py",
+        "tag": "Python",
+        "lines": [
+          {
+            "t": "for i in range(1, 10):",
+            "hl": true
+          },
+          {
+            "t": "    for j in range(1, i + 1):",
+            "hl": true
+          },
+          {
+            "t": "        print(f\"{j}×{i}={i * j}\", end=\"\\t\")"
+          },
+          {
+            "t": "    print()        # 一行结束才换行"
+          }
+        ],
+        "note": "外层是行　内层是列　i 加一才是包头不包尾",
+        "fs": 23,
+        "w": 1290
+      }
+    },
+    {
+      "template": "statement",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "里面那层 break 能跳出去吗？"
+        },
+        {
+          "who": "boy",
+          "text": "只能跳出它自己这一层。"
+        },
+        {
+          "who": "girl",
+          "text": "外面那层不管它？"
+        },
+        {
+          "who": "boy",
+          "text": "对。外面的客厅还在开派对。"
+        }
+      ],
+      "props": {
+        "lines": [
+          "内层 break",
+          "只跳内层"
+        ],
+        "foot": "想两层一起停，就加一个标记变量"
+      }
+    },
+    {
+      "template": "code",
+      "pad": 1.3,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "循环里要记东西怎么记？"
+        },
+        {
+          "who": "boy",
+          "text": "放罐子。一个计数。一个标记。"
+        },
+        {
+          "who": "girl",
+          "text": "标记是干嘛的？"
+        },
+        {
+          "who": "boy",
+          "text": "找到就写 True。找不到还是 False。",
+          "say": "找到就写特鲁。找不到还是佛斯。"
+        }
+      ],
+      "props": {
+        "file": "jars.py",
+        "tag": "Python",
+        "lines": [
+          {
+            "t": "count = 0"
+          },
+          {
+            "t": "for i in range(1, 101):"
+          },
+          {
+            "t": "    if i % 7 == 0:"
+          },
+          {
+            "t": "        count += 1      # 14 个",
+            "hl": true
+          },
+          {
+            "t": ""
+          },
+          {
+            "t": "found = False",
+            "hl": true
+          },
+          {
+            "t": "for i in range(1, 30):"
+          },
+          {
+            "t": "    if i * i > 100:"
+          },
+          {
+            "t": "        found = True    # 找到就打个记号",
+            "hl": true
+          },
+          {
+            "t": "        break"
+          }
+        ],
+        "note": "罐子先清零　找到才改口",
+        "fs": 21,
+        "w": 1210
+      }
+    },
+    {
+      "template": "code",
+      "pad": 1.3,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "今天的游戏是什么呀？"
+        },
+        {
+          "who": "boy",
+          "text": "找幸运数字。1 到 50 里找 7。"
+        },
+        {
+          "who": "girl",
+          "text": "怎么算幸运呀？"
+        },
+        {
+          "who": "boy",
+          "text": "七的倍数。个位是七。或者十位是七。"
+        }
+      ],
+      "props": {
+        "file": "lucky.py",
+        "tag": "Python",
+        "lines": [
+          {
+            "t": "for i in range(1, 51):",
+            "hl": true
+          },
+          {
+            "t": "    if i % 7 == 0 or i % 10 == 7 or i // 10 == 7:",
+            "hl": true
+          },
+          {
+            "t": "        print(i)    # 7 14 17 21 …"
+          }
+        ],
+        "note": "三个条件用 or 连起来",
+        "fs": 23,
+        "w": 1310
+      }
+    },
+    {
+      "template": "code",
+      "pad": 1.3,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "还有一个老题目吗？"
+        },
+        {
+          "who": "boy",
+          "text": "鸡兔同笼。三十五颗头。九十四只脚。"
+        },
+        {
+          "who": "girl",
+          "text": "这怎么用循环算呀？"
+        },
+        {
+          "who": "boy",
+          "text": "让鸡从零只试到三十五只。脚对上了就找到了。"
+        }
+      ],
+      "props": {
+        "file": "chicken.py",
+        "tag": "Python",
+        "lines": [
+          {
+            "t": "for chicken in range(0, 36):",
+            "hl": true
+          },
+          {
+            "t": "    rabbit = 35 - chicken"
+          },
+          {
+            "t": "    if chicken * 2 + rabbit * 4 == 94:",
+            "hl": true
+          },
+          {
+            "t": "        print(\"鸡\", chicken, \"兔\", rabbit)   # 23 12"
+          }
+        ],
+        "note": "数学列方程　程序一只一只试",
+        "fs": 23,
+        "w": 1310
+      }
+    },
+    {
+      "template": "table",
+      "pad": 1.3,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "三个罐子都叫啥呀？"
+        },
+        {
+          "who": "boy",
+          "text": "计数。累加。标记。"
+        },
+        {
+          "who": "girl",
+          "text": "什么时候用哪个？"
+        },
+        {
+          "who": "boy",
+          "text": "问几个用计数。问一共多少用累加。问有没有用标记。"
+        }
+      ],
+      "props": {
+        "title": "三个罐子",
+        "cols": [
+          "罐子",
+          "干嘛",
+          "怎么写"
+        ],
+        "widths": [
+          1.0,
+          1.6,
+          1.4
+        ],
+        "rows": [
+          {
+            "cells": [
+              "计数",
+              "有几个",
+              "count += 1"
+            ]
+          },
+          {
+            "cells": [
+              "累加",
+              "一共多少",
+              "total += i"
+            ]
+          },
+          {
+            "cells": [
+              "标记",
+              "有没有",
+              "found = True"
+            ],
+            "hl": true
+          }
+        ],
+        "note": "罐子先清零，再进循环",
+        "scale": 0.95
+      }
+    },
+    {
+      "template": "card",
+      "pad": 1.5,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "第六课记几句呀？"
+        },
+        {
+          "who": "boy",
+          "text": "四句。continue 跳过。break 下班。"
+        },
+        {
+          "who": "girl",
+          "text": "还有两句呢？"
+        },
+        {
+          "who": "boy",
+          "text": "内层 break 只跳内层。两层变量别重名。"
+        }
+      ],
+      "props": {
+        "title": "第 6 课 · 四句话",
+        "items": [
+          "continue 跳过这一轮，break 关掉整个循环",
+          "内层 break 只跳内层，外面照旧转",
+          "外层 i 内层 j，两层别用同一个名字",
+          "计数累加标记，三个罐子先进循环外清零"
+        ],
+        "foot": "练手：九九表、幸运数字、鸡兔同笼"
+      }
+    },
+    {
+      "template": "outro",
+      "pad": 1.5,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "下一课学什么呀？"
+        },
+        {
+          "who": "boy",
+          "text": "学列表。想装多少装多少的收纳箱。"
+        },
+        {
+          "who": "girl",
+          "text": "能装不一样的东西吗？"
+        },
+        {
+          "who": "boy",
+          "text": "能。数字文字都能放进去。"
+        }
+      ],
+      "props": {
+        "lines": [
+          "第 5–6 课：会数、会绕",
+          "for · range · 嵌套循环",
+          "下一课：想装多少装多少的列表"
+        ],
+        "tag": "数"
+      }
+    }
+  ]
+}
