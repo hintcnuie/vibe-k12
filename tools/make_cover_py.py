@@ -37,6 +37,17 @@ EPISODES = {
         "foot": "vibe-k12 · Python 第 5–6 课",
         "foot_short": "vibe-k12 · 第 5–6 课",
     },
+    "py78": {
+        "kicker": "VIBE · K12 · PYTHON 第 7–8 课",
+        "title": "想装多少装多少",
+        "sub": "从 C++ 转学 Python · 四年级<br>列表 → 下标 → 切片",
+        "quote": "变量是一个格子只放一个；<br><b>列表是收纳箱：想装多少装多少。</b>",
+        "badge": "第 7–8 课 · 列表与切片",
+        "pills": [("想装就装", True), ("负下标", False), ("切片蛋糕", False)],
+        "seal": "装",
+        "foot": "vibe-k12 · Python 第 7–8 课",
+        "foot_short": "vibe-k12 · 第 7–8 课",
+    },
 }
 
 ART = ROOT / "assets/python4/images/py-art.png"
