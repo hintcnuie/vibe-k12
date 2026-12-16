@@ -75,6 +75,12 @@ python3 tools/check_video.py 某文件.mp4   # 检查指定文件
 
 通过标准：`faststart: True`；视频 `h264 (High) ... yuv420p ... range=tv`；音频 `aac ... 44100 Hz`。任一项不达标，不得交付。
 
+`check_video.py` 只读封装元数据，**读不出码流坏掉**。交付前再多跑一条全片解码，输出必须是 0 行：
+
+```bash
+ffmpeg -v error -i 某文件.mp4 -f null - 2>&1 | wc -l    # 必须 0
+```
+
 ### 旧片批量修复
 
 ```bash
@@ -88,6 +94,7 @@ python3 tools/repair_mp4.py              # 按规范重编码 out/ 全部 mp4
 3. **非常规音频采样率**：24000 / 22050 Hz AAC 在部分播放器无声或打不开，统一重采样到 44100 Hz。
 4. **编码前后都要验**：编码命令写对不等于封装合规；交付前跑 `tools/check_video.py` 留结果。
 5. **聊天卡片缓存的是旧版成片**：参数修复后旧消息卡片不会自动更新，仍指向当时缓存的旧文件；必须重新发送当前合规的 MP4 附件，旧卡片打不开不代表新片有问题。
+6. **重渲前先杀掉上一轮 ffmpeg**：`pkill -f "engine/build.py 某期.json"` 只杀 Python，ffmpeg 子进程可能还在往同一个 `out/<id>/<id>.mp4` 里写，两路写同一文件 → 时长/体积看着正常，码流全是 `Invalid NAL unit size`。改稿重渲前先 `pkill -f "ffmpeg.*<id>"`，或直接删掉旧成片再开；出片后按上面那条解码自检确认 0 行。
 
 ## 目录
 
@@ -156,6 +163,7 @@ vibe-k12/
 | `out/alphapi/alphapi.mp4`（带字幕 B站母版在 NAS，本地这张是 `alphapi-nosub.mp4`） | 给小学生介绍 AlphaPi，顺便普及一点单片机知识（B站标题；片内标题卡「给小学生介绍 AlphaPi」·横版 16:9 · B站 · 童趣主题 · 17 屏 63 句哥哥妹妹一问一答 · 流程图/加速度计演示 · girl_jie + boy_hero · 板子叫 AlphaPi Zero，念作「阿尔法派 zero」） | 327.9s | `content/alphapi.json` |
 | `out/alphapi/douyin/alphapi-douyin.mp4` | 同上的抖音竖版（1080×1920 · 9:16 · 上半卡片放横版画面 + 下半 84px 大字幕 · 同一配音同一时间轴 · `templates/player-v.html` 逐帧渲染） | 327.9s | `content/alphapi.json` |
 | `out/alphapi2/alphapi2.mp4` | 让 25 颗小灯说出 HELLO：AlphaPi Zero 第 1 课（第二期 · 横版 16:9 · B站 · 20 屏 84 句 · 点阵 = 一张格子图 / 滚字像小火车 / 九行 hello_only_c3.py 逐句拆 / 三步送进板子（插线·找门牌号·一条命令）/ WROTE 307 回执 / deploy_c3.py 四步（Ctrl-C 三连·raw paste·写 main.py·reset）/ 同步与异步 / 3.5 秒是试出来的 / 改一个字再送 / 三条排查 · girl_ertong_mengmengbaobei + boy_hero（第 2 版换女声、台词改成口语，第 3 版男声台词也口语化）· 沿用 `code` 模板，新增 `figure` 位图插画用法） | 378.6s | `content/alphapi2.json` |
+| `out/alphapi3/alphapi3.mp4` | 按一下按钮，它就说话：AlphaPi Zero 第 2 课（第三期 · 横版 16:9 · B站 · 18 屏 74 句 · 板子三件零件：灯照旧滚字 / 按键开始听人 / 喇叭第一次开口 · 九行 hello_only_c3.py → 十七行 hello_keys_c3.py（多出八行全在管按钮）· 配对表 A/B/C → A.dat/B.dat/C.dat · led_show_string_async 派活不站着等 · 每 0.1 秒拍一张按键照片，两张一比只认 0→1 的上升沿（按住只响一次）· 门铃与三根手指 GPIO 10/1/3 · 声音卡片：TTS 念一声 → 24k/16bit WAV → 22050 格/8 位/46 字节标签，音量拉长 1.82 倍，C 收听两遍「西」中间停 0.15s · 送进还是那三步，只换文件名 · 真踩过的坑：循环里问小助手问多了板子睡着 → 改成直读 GPIO · 三件事同时发生（眼睛写字/手指听门铃/嘴巴说话）· girl_ertong_mengmengbaobei + boy_hero，沿用 `figure` 位图插画与 `table`/`flow` 模板） | 317.0s | `content/alphapi3.json` |
 
 ## 跑一条片子
 
@@ -457,6 +465,9 @@ renderer: ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630)
 - **凡是要表达"匀速/比例"的运动模板，时间轴必须线性**（`update(l, dur)` 里用 `p(l, s, d)` 而不是 `eo`），
   缓动会把匀速画成变速，数值和位移就对不上了。`motion` 模板即按此实现：`d = v × t`，位置由 `d` 反算。
 - 数值实时变化的模板（`motion` 的读数），数字用 `toFixed` 收敛，避免亚像素抖动。
+- `figure` 模板右栏（kicker / 标题 / 要点）宽度固定，**标题 ≤ 7 个汉字、要点 ≤ 10 个字符**；超了会自动折行压到下一行，
+  和插图或字幕抢空间。放不下就压缩要点，别靠调 `fs`（`fs 50 → 42 → 38 → 36` 折行位置几乎不动，那是栏宽限制，不是字号限制）。
+  `fs` 只用于两档：正常 42–50，密集要点 36–38。
 
 ## 配音
 

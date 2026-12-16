@@ -89,7 +89,7 @@ S.append({"template": "code", "pad": 1.0, "lines": [
   L("boy", "多出来的都在管按钮。滚字那几杭一个字没动。",
     say="多出来的都在管按钮。滚字那几杭一个字没动。")],
  "props": {"file": "code/board/hello_keys_c3.py（课本里的简化版）", "tag": "Python",
-  "lines": CODE, "note": "九行还是滚字，八行新的是管按钮", "fs": 27, "w": 1240}})
+  "lines": CODE, "note": "九行还是滚字，八行新的是管按钮", "fs": 23, "w": 1240}})
 
 # 5 配对表
 S.append({"template": "code", "pad": 1.0, "lines": [
@@ -133,8 +133,8 @@ S.append({"template": "figure", "pad": 1.0, "lines": [
   L("girl", "它怎么知道是哪个键按的？"),
   L("boy", "三根线各接大脑一根手指。A 走十号。B 走一号。C 走三号。")],
  "props": {"img": "assets/images/press-to-sound.png", "kicker": "从按钮到声音",
-  "title": "门铃、手指和嘴巴", "fs": 50,
-  "lines": ["没按读到 0，按下读到 1", "A 十号手指　B 一号　C 三号", "一秒问十次：有人按吗"],
+  "title": "门铃和手指", "fs": 38,
+  "lines": ["没按是 0，按下是 1", "A十号 B一号 C三号", "一秒问十次"],
   "cap": "图：按下 A 之后，信号怎么一路走到喇叭（本项目插图）"}})
 
 # 9 声音卡片
@@ -144,8 +144,8 @@ S.append({"template": "figure", "pad": 1.0, "lines": [
   L("girl", "老师念完就好了吗？"),
   L("boy", "念完给一个大盒子。板子不认这个盒子，还得倒进小瓶子。")],
  "props": {"img": "assets/images/sound-recipe.png", "kicker": "声音卡片",
-  "title": "把声音装进小瓶子", "fs": 50,
-  "lines": ["老师念一声：A", "大盒子 WAV 倒进小瓶子 .dat", "22050 格、8 位、46 字节标签"],
+  "title": "声音装进小瓶子", "fs": 42,
+  "lines": ["老师念一声：A", "大盒子倒进小瓶子", "22050 格，8 位"],
   "cap": "图：把老师念的声音装进板子认识的小瓶子（本项目插图）"}})
 
 # 10 三道工序
