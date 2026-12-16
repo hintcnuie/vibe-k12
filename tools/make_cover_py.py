@@ -48,6 +48,17 @@ EPISODES = {
         "foot": "vibe-k12 · Python 第 7–8 课",
         "foot_short": "vibe-k12 · 第 7–8 课",
     },
+    "py910": {
+        "kicker": "VIBE · K12 · PYTHON 第 9–10 课",
+        "title": "会摇骰子的售货机",
+        "sub": "从 C++ 转学 Python · 四年级<br>random → def → return",
+        "quote": "print 是喇叭，喊一声给你听；<br><b>return 是快递盒，把结果递到你手上。</b>",
+        "badge": "第 9–10 课 · 随机与函数",
+        "pills": [("摇骰子", True), ("def 配方", False), ("return 出货", False)],
+        "seal": "摇",
+        "foot": "vibe-k12 · Python 第 9–10 课",
+        "foot_short": "vibe-k12 · 第 9–10 课",
+    },
 }
 
 ART = ROOT / "assets/python4/images/py-art.png"
