@@ -1,0 +1,1049 @@
+{
+  "meta": {
+    "id": "py34",
+    "title": "想清楚再走：四年级 Python 第 3–4 课",
+    "subtitle": "True/False → if/elif/else → while → break/continue",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "theme": "kids",
+    "lead_in": 0.8,
+    "tail": 3.0,
+    "subtitles": true,
+    "speakers": {
+      "girl": "妹妹",
+      "boy": "哥哥"
+    },
+    "bgm_gain": 0.085,
+    "bgm_seed": 52
+  },
+  "voices": {
+    "girl": {
+      "engine": "index",
+      "name": "girl_ertong_mengmengbaobei",
+      "speed": 1.0,
+      "duration_factor": 1.0
+    },
+    "boy": {
+      "engine": "index",
+      "name": "boy_hero",
+      "speed": 1.0,
+      "duration_factor": 1.0
+    }
+  },
+  "scenes": [
+    {
+      "template": "cover",
+      "pad": 1.4,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "今天的程序会自己挑路吗？"
+        },
+        {
+          "who": "boy",
+          "text": "会。还会自己绕圈。"
+        },
+        {
+          "who": "girl",
+          "text": "挑路和绕圈是啥呀？"
+        },
+        {
+          "who": "boy",
+          "text": "一个叫 if。一个叫 while。"
+        }
+      ],
+      "props": {
+        "kicker": "vibe 知识 · Python 星球 · 第 3–4 课",
+        "title": "会挑路，也会绕圈",
+        "sub": "从 C++ 转学 Python · 四年级<br>if → elif → while",
+        "seal": "选",
+        "corner": "VIBE · K12 · PYTHON 第 3–4 课",
+        "art": "assets/images/py-art.png",
+        "size": 54
+      }
+    },
+    {
+      "template": "compare",
+      "pad": 1.0,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "C++ 里那个小写的 true 呢？"
+        },
+        {
+          "who": "boy",
+          "text": "到 Python 得改大写。写 True。",
+          "say": "到 Python 得改大写。写特鲁。"
+        },
+        {
+          "who": "girl",
+          "text": "写小写不行吗？"
+        },
+        {
+          "who": "boy",
+          "text": "不行。它认不出小写的你。"
+        }
+      ],
+      "props": {
+        "left": {
+          "title": "C++ · 小写就行",
+          "items": [
+            "true",
+            "false",
+            "&&",
+            "||",
+            "!"
+          ]
+        },
+        "right": {
+          "title": "Python · 首字母大写",
+          "items": [
+            "True",
+            "False",
+            "and",
+            "or",
+            "not"
+          ]
+        }
+      }
+    },
+    {
+      "template": "code",
+      "pad": 1.1,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "那怎么让它比大小？"
+        },
+        {
+          "who": "boy",
+          "text": "用大于小于。比出来只有两种答案。"
+        },
+        {
+          "who": "girl",
+          "text": "哪两种呀？"
+        },
+        {
+          "who": "boy",
+          "text": "真和假。真叫 True。假叫 False。",
+          "say": "真和假。真叫特鲁。假叫佛斯。"
+        }
+      ],
+      "props": {
+        "file": "bool_demo.py",
+        "tag": "Python",
+        "lines": [
+          {
+            "t": "a = 5"
+          },
+          {
+            "t": "b = 3"
+          },
+          {
+            "t": ""
+          },
+          {
+            "t": "print(a > b)        # True",
+            "hl": true
+          },
+          {
+            "t": "print(a == b)       # False",
+            "hl": true
+          },
+          {
+            "t": "print(a != b)       # True"
+          },
+          {
+            "t": "print(a >= 5, a <= 4)   # True False"
+          }
+        ],
+        "note": "比的都是数字　答的都是真或假",
+        "fs": 28,
+        "w": 1080
+      }
+    },
+    {
+      "template": "statement",
+      "pad": 1.0,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "一个等号两个等号有啥区别？"
+        },
+        {
+          "who": "boy",
+          "text": "一个等号是装箱。两个等号才是问一样不一样。"
+        },
+        {
+          "who": "girl",
+          "text": "写错会怎样？"
+        },
+        {
+          "who": "boy",
+          "text": "它会直接报语法错误。不跟你客气。"
+        }
+      ],
+      "props": {
+        "lines": [
+          "一个等号是装箱",
+          "两个等号问一样"
+        ],
+        "foot": "if score = 60:　→　SyntaxError"
+      }
+    },
+    {
+      "template": "code",
+      "pad": 1.1,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "分数在 60 到 100 之间怎么写？"
+        },
+        {
+          "who": "boy",
+          "text": "可以夹三明治。把 score 夹在中间。"
+        },
+        {
+          "who": "girl",
+          "text": "C++ 得写两遍吧？"
+        },
+        {
+          "who": "boy",
+          "text": "对。C++ 要用 and 连起来。Python 一行就够。"
+        }
+      ],
+      "props": {
+        "file": "sandwich.py",
+        "tag": "Python",
+        "lines": [
+          {
+            "t": "score = 85"
+          },
+          {
+            "t": ""
+          },
+          {
+            "t": "# C++: score >= 60 && score <= 100",
+            "k": "c"
+          },
+          {
+            "t": "if 60 <= score <= 100:",
+            "hl": true
+          },
+          {
+            "t": "    print(\"分数在 60 到 100 之间\")",
+            "hl": true
+          }
+        ],
+        "note": "60 ≤ score ≤ 100　一行夹住，C++ 没有这写法",
+        "fs": 27,
+        "w": 1140
+      }
+    },
+    {
+      "template": "table",
+      "pad": 1.3,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "要是两个条件一起看呢？"
+        },
+        {
+          "who": "boy",
+          "text": "用 and。两边都得真才算真。"
+        },
+        {
+          "who": "girl",
+          "text": "有一个真就行呢？"
+        },
+        {
+          "who": "boy",
+          "text": "用 or。想反过来的用 not。"
+        }
+      ],
+      "props": {
+        "title": "and、or、not 三兄弟",
+        "cols": [
+          "要什么",
+          "写什么",
+          "C++ 里"
+        ],
+        "widths": [
+          1.5,
+          1.0,
+          1.2
+        ],
+        "rows": [
+          {
+            "cells": [
+              "两边都得真",
+              "and",
+              "&&"
+            ]
+          },
+          {
+            "cells": [
+              "一个真就行",
+              "or",
+              "||"
+            ]
+          },
+          {
+            "cells": [
+              "唱反调",
+              "not",
+              "!"
+            ]
+          }
+        ],
+        "note": "优先级：not 最高　and 其次　or 最后　记不住就加括号",
+        "scale": 0.95
+      }
+    },
+    {
+      "template": "code",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "if 该怎么写呀？"
+        },
+        {
+          "who": "boy",
+          "text": "条件后面加冒号。换行。再缩进四格。"
+        },
+        {
+          "who": "girl",
+          "text": "那大括号呢？"
+        },
+        {
+          "who": "boy",
+          "text": "没有大括号。缩进就是它的围墙。"
+        }
+      ],
+      "props": {
+        "file": "if_else.py",
+        "tag": "Python",
+        "lines": [
+          {
+            "t": "score = int(input(\"请输入分数：\"))"
+          },
+          {
+            "t": ""
+          },
+          {
+            "t": "if score >= 60:",
+            "hl": true
+          },
+          {
+            "t": "    print(\"及格\")",
+            "hl": true
+          },
+          {
+            "t": "else:"
+          },
+          {
+            "t": "    print(\"不及格\")"
+          }
+        ],
+        "note": "冒号开头　四格缩进　一句 else 兜底",
+        "fs": 27,
+        "w": 1080
+      }
+    },
+    {
+      "template": "statement",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "就这三件事？"
+        },
+        {
+          "who": "boy",
+          "text": "对。冒号。换行。四格缩进。"
+        },
+        {
+          "who": "girl",
+          "text": "空格多一个少一个都不行？"
+        },
+        {
+          "who": "boy",
+          "text": "同一个家里的人。必须站齐。"
+        }
+      ],
+      "props": {
+        "lines": [
+          "条件后面加冒号",
+          "下一行缩进四格"
+        ],
+        "foot": "缩进就是 Python 的围墙"
+      }
+    },
+    {
+      "template": "code",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "缩进写乱了会怎样？"
+        },
+        {
+          "who": "boy",
+          "text": "它会当场喊装修不合格。报 IndentationError。",
+          "say": "它会当场喊装修不合格。报 Indentation Error。"
+        },
+        {
+          "who": "girl",
+          "text": "那 else 后面能写条件吗？"
+        },
+        {
+          "who": "boy",
+          "text": "不能。else 的意思就是剩下的都归我。"
+        }
+      ],
+      "props": {
+        "file": "oops.py",
+        "tag": "Python",
+        "lines": [
+          {
+            "t": "if score >= 60:"
+          },
+          {
+            "t": "   print(\"及格\")     # 三个空格"
+          },
+          {
+            "t": "# IndentationError: 缩进不齐",
+            "k": "c"
+          },
+          {
+            "t": ""
+          },
+          {
+            "t": "else score < 60:      # else 不能带条件"
+          },
+          {
+            "t": "# SyntaxError",
+            "k": "c"
+          }
+        ],
+        "note": "三个空格对不齐　else 后面不带条件",
+        "fs": 26,
+        "w": 1140
+      }
+    },
+    {
+      "template": "code",
+      "pad": 1.3,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "那好几档怎么办呀？"
+        },
+        {
+          "who": "boy",
+          "text": "用 elif 往下排。排到最后才写 else。"
+        },
+        {
+          "who": "girl",
+          "text": "每个都要写小于 90 吗？"
+        },
+        {
+          "who": "boy",
+          "text": "不用。走到这一行，就已经不到 90 了。"
+        }
+      ],
+      "props": {
+        "file": "grade.py",
+        "tag": "Python",
+        "lines": [
+          {
+            "t": "if score >= 90:",
+            "hl": true
+          },
+          {
+            "t": "    print(\"优秀\")"
+          },
+          {
+            "t": "elif score >= 80:",
+            "hl": true
+          },
+          {
+            "t": "    print(\"良好\")"
+          },
+          {
+            "t": "elif score >= 60:"
+          },
+          {
+            "t": "    print(\"及格\")"
+          },
+          {
+            "t": "else:",
+            "hl": true
+          },
+          {
+            "t": "    print(\"不及格\")"
+          }
+        ],
+        "note": "从上往下排　有一个中了，后面就不看了",
+        "fs": 25,
+        "w": 1000
+      }
+    },
+    {
+      "template": "card",
+      "pad": 1.5,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "第三课记几句呀？"
+        },
+        {
+          "who": "boy",
+          "text": "四句。True 和 False 要首字母大写。"
+        },
+        {
+          "who": "girl",
+          "text": "还有呢？"
+        },
+        {
+          "who": "boy",
+          "text": "两个等号才比较。冒号加四格缩进。"
+        }
+      ],
+      "props": {
+        "title": "第 3 课 · 四句话",
+        "items": [
+          "True、False 首字母必须大写",
+          "一个等号装箱，两个等号比较",
+          "条件后面冒号，下一行缩进四格",
+          "else if 合成 elif，else 不带条件"
+        ],
+        "foot": "60 ≤ score ≤ 100　C++ 里要写两遍，Python 一行"
+      }
+    },
+    {
+      "template": "statement",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "第四课学什么呀？"
+        },
+        {
+          "who": "boy",
+          "text": "循环过山车。系好安全带。"
+        },
+        {
+          "who": "girl",
+          "text": "一直转圈不会晕吗？"
+        },
+        {
+          "who": "boy",
+          "text": "会。转错了一直停不下来。"
+        }
+      ],
+      "props": {
+        "lines": [
+          "循环过山车",
+          "while"
+        ],
+        "foot": "第四课：让程序自己转圈"
+      }
+    },
+    {
+      "template": "code",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "while 怎么写呀？"
+        },
+        {
+          "who": "boy",
+          "text": "也要冒号。里面放要做的事。"
+        },
+        {
+          "who": "girl",
+          "text": "为什么你一直强调三样东西？"
+        },
+        {
+          "who": "boy",
+          "text": "初值。条件。更新。少一样就出事。"
+        }
+      ],
+      "props": {
+        "file": "while_basic.py",
+        "tag": "Python",
+        "lines": [
+          {
+            "t": "i = 1              # ① 初值",
+            "hl": true
+          },
+          {
+            "t": "while i <= 5:      # ② 条件",
+            "hl": true
+          },
+          {
+            "t": "    print(i)"
+          },
+          {
+            "t": "    i += 1         # ③ 更新",
+            "hl": true
+          },
+          {
+            "t": "print(\"循环结束\")"
+          }
+        ],
+        "note": "① 初值　② 条件　③ 更新　缺一不可",
+        "fs": 27,
+        "w": 1060
+      }
+    },
+    {
+      "template": "statement",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "少了更新会怎样？"
+        },
+        {
+          "who": "boy",
+          "text": "i 一直是 1。条件一直成立。"
+        },
+        {
+          "who": "girl",
+          "text": "那就一直打印 1 呀？"
+        },
+        {
+          "who": "boy",
+          "text": "对。这叫死循环。按 Ctrl 加 C 刹车。"
+        }
+      ],
+      "props": {
+        "lines": [
+          "忘了加一",
+          "就是死循环"
+        ],
+        "foot": "Ctrl C 是紧急刹车"
+      }
+    },
+    {
+      "template": "code",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "不知道要问几次怎么办？"
+        },
+        {
+          "who": "boy",
+          "text": "写 while True。一直问下去。"
+        },
+        {
+          "who": "girl",
+          "text": "那什么时候停呀？"
+        },
+        {
+          "who": "boy",
+          "text": "密码对了就 break。这叫紧急出口。"
+        }
+      ],
+      "props": {
+        "file": "pwd.py",
+        "tag": "Python",
+        "lines": [
+          {
+            "t": "while True:",
+            "hl": true
+          },
+          {
+            "t": "    pwd = input(\"请输入密码：\")"
+          },
+          {
+            "t": "    if pwd == \"1234\":",
+            "hl": true
+          },
+          {
+            "t": "        print(\"解锁成功\")"
+          },
+          {
+            "t": "        break      # 紧急出口",
+            "hl": true
+          },
+          {
+            "t": "    print(\"密码错误，再试一次\")"
+          }
+        ],
+        "note": "无限循环　加一个 break 出口",
+        "fs": 26,
+        "w": 1120
+      }
+    },
+    {
+      "template": "code",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "continue 又是什么呀？"
+        },
+        {
+          "who": "boy",
+          "text": "这题跳过。下一题接着来。"
+        },
+        {
+          "who": "girl",
+          "text": "它跟 break 不一样吧？"
+        },
+        {
+          "who": "boy",
+          "text": "不一样。它只跳过这一轮。整台机器不关。"
+        }
+      ],
+      "props": {
+        "file": "skip.py",
+        "tag": "Python",
+        "lines": [
+          {
+            "t": "i = 1"
+          },
+          {
+            "t": "while i <= 5:"
+          },
+          {
+            "t": "    i += 1         # 更新先做",
+            "hl": true
+          },
+          {
+            "t": "    if i == 3:"
+          },
+          {
+            "t": "        continue   # 这题跳过",
+            "hl": true
+          },
+          {
+            "t": "    print(i)       # 2 4 5 6"
+          }
+        ],
+        "note": "更新要写在 continue 前面，否则又死循环",
+        "fs": 26,
+        "w": 1060
+      }
+    },
+    {
+      "template": "compare",
+      "pad": 1.0,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "密码能写成数字吗？"
+        },
+        {
+          "who": "boy",
+          "text": "不能。input 回来的是文字。"
+        },
+        {
+          "who": "girl",
+          "text": "那怎么比呀？"
+        },
+        {
+          "who": "boy",
+          "text": "加引号。写成带引号的 1234。"
+        }
+      ],
+      "props": {
+        "left": {
+          "title": "这样永远不对",
+          "items": [
+            "pwd == 1234",
+            "文字跟数字比",
+            "永远不相等",
+            "一直问你密码"
+          ]
+        },
+        "right": {
+          "title": "这样才对",
+          "items": [
+            "pwd == \"1234\"",
+            "两边都是文字",
+            "一比对就中",
+            "break 走人"
+          ]
+        }
+      }
+    },
+    {
+      "template": "code",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "今天的游戏是什么呀？"
+        },
+        {
+          "who": "boy",
+          "text": "倒计时火箭。从十数到一。"
+        },
+        {
+          "who": "girl",
+          "text": "数完就发射吗？"
+        },
+        {
+          "who": "boy",
+          "text": "对。最后大喊一声火箭发射。"
+        }
+      ],
+      "props": {
+        "file": "rocket.py",
+        "tag": "Python",
+        "lines": [
+          {
+            "t": "i = 10"
+          },
+          {
+            "t": "while i >= 1:"
+          },
+          {
+            "t": "    print(i)"
+          },
+          {
+            "t": "    i -= 1",
+            "hl": true
+          },
+          {
+            "t": "print(\"火箭发射！\")",
+            "hl": true
+          }
+        ],
+        "note": "倒数用减一　数到 1 还要再减，才出得来",
+        "fs": 28,
+        "w": 1020
+      }
+    },
+    {
+      "template": "code",
+      "pad": 1.2,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "循环还能加东西玩吗？"
+        },
+        {
+          "who": "boy",
+          "text": "能。放两个罐子。一个累加。一个计数。"
+        },
+        {
+          "who": "girl",
+          "text": "罐子要先清零吗？"
+        },
+        {
+          "who": "boy",
+          "text": "要。写在循环外面。写里面每次都归零。"
+        }
+      ],
+      "props": {
+        "file": "total.py",
+        "tag": "Python",
+        "lines": [
+          {
+            "t": "total = 0          # 罐子先清零",
+            "hl": true
+          },
+          {
+            "t": "count = 0"
+          },
+          {
+            "t": "i = 1"
+          },
+          {
+            "t": "while i <= 100:"
+          },
+          {
+            "t": "    total += i     # 累加"
+          },
+          {
+            "t": "    count += 1     # 计数"
+          },
+          {
+            "t": "    i += 1"
+          },
+          {
+            "t": "print(total, count)   # 5050 100"
+          }
+        ],
+        "note": "1 加到 100 是 5050　一共 100 个数",
+        "fs": 26,
+        "w": 1160
+      }
+    },
+    {
+      "template": "table",
+      "pad": 1.3,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "break 和 continue 差在哪儿？"
+        },
+        {
+          "who": "boy",
+          "text": "一个下班。一个跳过。"
+        },
+        {
+          "who": "girl",
+          "text": "下班是什么意思呀？"
+        },
+        {
+          "who": "boy",
+          "text": "整个循环直接关掉。后面的都不跑了。"
+        }
+      ],
+      "props": {
+        "title": "两个快捷键",
+        "cols": [
+          "碰到它",
+          "这一轮",
+          "整个循环"
+        ],
+        "widths": [
+          1.4,
+          1.2,
+          1.4
+        ],
+        "rows": [
+          {
+            "cells": [
+              "break",
+              "不跑了",
+              "直接结束"
+            ],
+            "hl": true
+          },
+          {
+            "cells": [
+              "continue",
+              "跳过这一轮",
+              "接着转"
+            ]
+          }
+        ],
+        "note": "break 是下班铃　continue 是跳过键",
+        "scale": 1.0
+      }
+    },
+    {
+      "template": "code",
+      "pad": 1.3,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "还有难一点的题吗？"
+        },
+        {
+          "who": "boy",
+          "text": "折纸比珠峰。一张纸厚 0.1 毫米。"
+        },
+        {
+          "who": "girl",
+          "text": "折几次能比山高呀？"
+        },
+        {
+          "who": "boy",
+          "text": "每折一次翻倍。折 27 次就超过 8848 米。"
+        }
+      ],
+      "props": {
+        "file": "paper.py",
+        "tag": "Python",
+        "lines": [
+          {
+            "t": "thick = 0.0001     # 0.1 毫米，换成米"
+          },
+          {
+            "t": "n = 0"
+          },
+          {
+            "t": "while thick <= 8848:"
+          },
+          {
+            "t": "    thick = thick * 2",
+            "hl": true
+          },
+          {
+            "t": "    n += 1",
+            "hl": true
+          },
+          {
+            "t": "print(n)            # 27 次"
+          }
+        ],
+        "note": "0.1 毫米先换成米　翻倍 27 次就超过珠峰",
+        "fs": 26,
+        "w": 1180
+      }
+    },
+    {
+      "template": "card",
+      "pad": 1.5,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "第四课记几句呀？"
+        },
+        {
+          "who": "boy",
+          "text": "三句。初值条件更新，一样都不能少。"
+        },
+        {
+          "who": "girl",
+          "text": "遇到死循环呢？"
+        },
+        {
+          "who": "boy",
+          "text": "按 Ctrl 加 C。写完先念这三句再运行。"
+        }
+      ],
+      "props": {
+        "title": "第 4 课 · 三句话",
+        "items": [
+          "初值给了吗，条件对吗，变量变了吗",
+          "break 是下班铃，continue 是跳过键",
+          "密码是文字，比较要带引号"
+        ],
+        "foot": "无限循环 + break：不知道转几圈时最好用"
+      }
+    },
+    {
+      "template": "outro",
+      "pad": 1.5,
+      "lines": [
+        {
+          "who": "girl",
+          "text": "下一课学什么呀？"
+        },
+        {
+          "who": "boy",
+          "text": "学一个比 while 省事的循环。叫 for。"
+        },
+        {
+          "who": "girl",
+          "text": "它怎么省事？"
+        },
+        {
+          "who": "boy",
+          "text": "不用你手动加一。它自己会数数。"
+        }
+      ],
+      "props": {
+        "lines": [
+          "第 3–4 课：会挑路、会绕圈",
+          "True · if · elif · while · break",
+          "下一课：会数数的 for"
+        ],
+        "tag": "选"
+      }
+    }
+  ]
+}
