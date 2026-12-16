@@ -59,6 +59,17 @@ EPISODES = {
         "foot": "vibe-k12 · Python 第 9–10 课",
         "foot_short": "vibe-k12 · 第 9–10 课",
     },
+    "py1112": {
+        "kicker": "VIBE · K12 · PYTHON 第 11–12 课",
+        "title": "会猜拳，还会猜数",
+        "sub": "从 C++ 转学 Python · 四年级<br>综合项目 → 结业作品",
+        "quote": "先跑通最小的一版，再一版一版加功能；<br><b>石头剪刀布、数字猜谜，都是这么写出来的。</b>",
+        "badge": "第 11–12 课 · 结业作品",
+        "pills": [("石头剪刀布", True), ("数字猜谜", False), ("二分法", False)],
+        "seal": "毕",
+        "foot": "vibe-k12 · Python 第 11–12 课",
+        "foot_short": "vibe-k12 · 第 11–12 课",
+    },
 }
 
 ART = ROOT / "assets/python4/images/py-art.png"
