@@ -132,25 +132,7 @@ S.append({"template": "code", "pad": 1.0, "lines": [
   {"t": "    time.sleep_ms(3500)"}],
   "note": "while True = 只要天没塌，就一直重复下面的事", "fs": 40, "w": 1220}})
 
-# 8 节奏
-S.append({"template": "statement", "pad": 1.1, "lines": [
-  L("girl", "后来呢？"),
-  L("boy", "然后它睡三点五秒，醒了再喊一次。"),
-  L("girl", "它就一直这样转下去呀？"),
-  L("boy", "一圈接一圈，中间不断档。")],
- "props": {"lines": ["喊一圈，", "等三点五秒"], "foot": "上一圈快结束，正好把下一圈喊起来"}})
-
-# 9 同步与异步
-S.append({"template": "compare", "pad": 1.0, "lines": [
-  L("girl", "要是不用 async 呢？"),
-  L("boy", "那就得站那儿盯着它滚完，三秒半啥也干不了。"),
-  L("girl", "它去睡觉了，不也是没干活吗？"),
-  L("boy", "这一课确实没干别的。但记住一句话，能让别人干的活就派出去。")],
- "props": {
-  "left": {"title": "同步：站着等", "items": ["喊完就盯着看", "三秒半啥也不干", "清单长了照顾不过来"]},
-  "right": {"title": "异步：喊完就走", "items": ["喊一声就转身", "腾出手去睡觉", "以后能同时管几件事"]}}})
-
-# 10 为什么是 3.5 秒
+# 10 为什么是 3.5 秒（原第 11 屏）
 S.append({"template": "table", "pad": 1.0, "lines": [
   L("girl", "三点五秒是谁定的呀？"),
   L("boy", "没人规定，是试出来的。太短会打架，太长会空着。"),
@@ -216,13 +198,14 @@ S.append({"template": "flow", "pad": 1.0, "lines": [
   {"t": "重启", "s": "读 main.py\n照着清单做"}],
   "links": ["", "", ""], "note": "写进 main.py，它就忘不掉：每次上电第一件事就是读它"}})
 
-# 15 跑起来看到什么
+# 15 跑起来看到什么 + 为什么一直滚（原第 9 屏与第 16 屏合并）
 S.append({"template": "statement", "pad": 1.1, "lines": [
   L("girl", "跑起来以后看到什么呀？"),
   L("boy", "H 从右边进来，一个字母一个字母往左走。走完 HELLO 空一小下，又来一遍。"),
-  L("girl", "它为什么一直滚不停呀？"),
-  L("boy", "因为我们写了 while True，让它一圈一圈转。")],
- "props": {"lines": ["H 从右边进来，", "走完 HELLO 再来一遍"], "foot": "停不下来，因为写了 while True"}})
+  L("girl", "它怎么不歇一会儿呀？"),
+  L("boy", "因为写了 while True。它转完一圈睡三点五秒，醒了再喊一次，中间不断档。")],
+ "props": {"lines": ["H 从右边进来，", "走完 HELLO 再来一遍"],
+  "foot": "写了 while True：睡三点五秒，再喊一圈"}})
 
 # 16 改一个字
 S.append({"template": "table", "pad": 1.0, "lines": [
