@@ -1,6 +1,6 @@
 # 《按一下按钮，它就说话》第 2 课 · B 站投稿清单
 
-成片：`out/alphapi3/alphapi3.mp4`（1920×1080 / 30fps / 317.0s = 5:17 / 26.8MB / H.264 High yuv420p tv range + AAC 44.1k 立体声 / faststart，md5 `5d36689d84450996872d6cbdcc2dd5c3`）
+成片：`out/alphapi3/alphapi3.mp4`（1920×1080 / 30fps / 317.0s = 5:17 / 30.7MB / H.264 High yuv420p tv range + AAC 44.1k 立体声 / faststart，md5 `a7347cf724629fcb7f24dca6c0c7784a`）
 封面：`covers/alphapi3/cover-bili-16x9.png`（B 站 16:9，1920×1080）、`covers/alphapi3/preview-4x3.png`（站内 4:3 裁切预览，投稿仍上传 16:9）
 剧本：`content/alphapi3.json`（18 屏 74 句，girl_ertong_mengmengbaobei + boy_hero，与第二期同一组音色、同一套版式、同一套台词规矩）
 改写依据：`alpha-pi-one-s-port-report/kids-science/zero-for-beginners.md` 的「二、第 2 课」及后续原理/教训各节

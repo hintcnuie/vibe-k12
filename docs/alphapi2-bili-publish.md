@@ -1,6 +1,6 @@
 # 《让 25 颗小灯说出 HELLO》第 1 课 · B 站投稿清单（v5）
 
-成片：`out/alphapi2/alphapi2.mp4`（1920×1080 / 30fps / 378.6s = 6:19 / 26.2MB / H.264 High yuv420p tv range + AAC 44.1k 立体声 / faststart，md5 `7403972483bea3a28c3649468df42478`）
+成片：`out/alphapi2/alphapi2.mp4`（1920×1080 / 30fps / 378.6s = 6:19 / 30.5MB / H.264 High yuv420p tv range + AAC 44.1k 立体声 / faststart，md5 `28d736eec56e404d530bff3f03298424`）
 封面：`covers/alphapi2/cover-bili-16x9.png`（B 站 16:9，1920×1080）、`covers/alphapi2/preview-4x3.png`（站内 4:3 裁切预览，投稿仍上传 16:9）
 剧本：`content/alphapi2.json`（18 屏 76 句，girl_ertong_mengmengbaobei + boy_hero，与第一期同一组音色、同一套版式）
 改写依据：`alpha-pi-one-s-port-report/kids-science/01-如何在AlphaPi-Zero上显示Hello.md`
