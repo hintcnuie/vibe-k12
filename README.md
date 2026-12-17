@@ -163,7 +163,9 @@ vibe-k12/
 | `out/alphapi/alphapi.mp4`（带字幕 B站母版在 NAS，本地这张是 `alphapi-nosub.mp4`） | 给小学生介绍 AlphaPi，顺便普及一点单片机知识（B站标题；片内标题卡「给小学生介绍 AlphaPi」·横版 16:9 · B站 · 童趣主题 · 17 屏 63 句哥哥妹妹一问一答 · 流程图/加速度计演示 · girl_jie + boy_hero · 板子叫 AlphaPi Zero，念作「阿尔法派 zero」） | 327.9s | `content/alphapi.json` |
 | `out/alphapi/douyin/alphapi-douyin.mp4` | 同上的抖音竖版（1080×1920 · 9:16 · 上半卡片放横版画面 + 下半 84px 大字幕 · 同一配音同一时间轴 · `templates/player-v.html` 逐帧渲染） | 327.9s | `content/alphapi.json` |
 | `out/alphapi2/alphapi2.mp4` | 让 25 颗小灯说出 HELLO：AlphaPi Zero 第 1 课（第二期 · 横版 16:9 · B站 · 20 屏 84 句 · 点阵 = 一张格子图 / 滚字像小火车 / 九行 hello_only_c3.py 逐句拆 / 三步送进板子（插线·找门牌号·一条命令）/ WROTE 307 回执 / deploy_c3.py 四步（Ctrl-C 三连·raw paste·写 main.py·reset）/ 同步与异步 / 3.5 秒是试出来的 / 改一个字再送 / 三条排查 · girl_ertong_mengmengbaobei + boy_hero（第 2 版换女声、台词改成口语，第 3 版男声台词也口语化）· 沿用 `code` 模板，新增 `figure` 位图插画用法） | 378.6s | `content/alphapi2.json` |
+| `out/alphapi2/douyin/alphapi2-douyin.mp4` | 同上的抖音竖版（1080×1920 · 9:16 · 18 屏小标题 · 音轨取横版 alphapi2.mp4 · 栏目名 `vibe-k12 · AlphaPi 第 1 课` · 投稿清单 `docs/alphapi2-douyin-publish.md`） | 378.6s | `content/alphapi2.json` |
 | `out/alphapi3/alphapi3.mp4` | 按一下按钮，它就说话：AlphaPi Zero 第 2 课（第三期 · 横版 16:9 · B站 · 18 屏 74 句 · 板子三件零件：灯照旧滚字 / 按键开始听人 / 喇叭第一次开口 · 九行 hello_only_c3.py → 十七行 hello_keys_c3.py（多出八行全在管按钮）· 配对表 A/B/C → A.dat/B.dat/C.dat · led_show_string_async 派活不站着等 · 每 0.1 秒拍一张按键照片，两张一比只认 0→1 的上升沿（按住只响一次）· 门铃与三根手指 GPIO 10/1/3 · 声音卡片：TTS 念一声 → 24k/16bit WAV → 22050 格/8 位/46 字节标签，音量拉长 1.82 倍，C 收听两遍「西」中间停 0.15s · 送进还是那三步，只换文件名 · 真踩过的坑：循环里问小助手问多了板子睡着 → 改成直读 GPIO · 三件事同时发生（眼睛写字/手指听门铃/嘴巴说话）· girl_ertong_mengmengbaobei + boy_hero，沿用 `figure` 位图插画与 `table`/`flow` 模板） | 317.0s | `content/alphapi3.json` |
+| `out/alphapi3/douyin/alphapi3-douyin.mp4` | 同上的抖音竖版（1080×1920 · 9:16 · 18 屏小标题 · 音轨取横版 alphapi3.mp4 · 栏目名 `vibe-k12 · AlphaPi 第 2 课` · 投稿清单 `docs/alphapi3-douyin-publish.md`） | 317.0s | `content/alphapi3.json` |
 | `out/python4/python4.mp4` | 两行代码，就能打招呼：四年级 Python 第 1–2 课（横版 16:9 · B站 · 23 屏 92 句 1350 字 · 纯软件无实物 · C++ vs Python 对照（`#include <iostream>`/main/分号 vs 两行）· print 三个秘密 · 文字乘法 · input 拿回文字 → int 拆箱 · 变量不写类型 · 命名规矩 · f-string 自我介绍 · 打招呼机器人 · 第 1 课三句话卡 · 五个符号（`/` 得 3.5、`//` 得 3、`%` 取余、`**` 乘方）· 2.0 与奇偶 · 没有 i++ 只有 `+= 1` · 类型转换三兄弟（int(3.9)=3、int("3.5") 报错先 float）· 注释 · 猜数字计算器 + 时间换算器 · 小结卡 · 预告 if · girl_ertong_mengmengbaobei + boy_hero，`compare` 模板 items 不转义需手写 `&lt;`） | 374.7s | `content/python4.json` |
 | `out/py34/py34.mp4` | 会挑路，也会绕圈：四年级 Python 第 3–4 课（横版 16:9 · B站 · 23 屏 92 句 1255 字 · True/False 首字母大写 · 比较答真或假 · `=` 装箱 `==` 比较 · 连续比较三明治 · and/or/not 对照 · 冒号+四格缩进 · IndentationError 与 else 不带条件 · elif 五档 · while 三要素 · 死循环与 Ctrl+C · while True+break 密码锁 · continue 与更新顺序 · 密码是文字要带引号 · 倒计时火箭 · 累加器计数器 · break/continue 对照 · 折纸比珠峰 · girl_ertong_mengmengbaobei + boy_hero） | 360.0s | `content/py34.json` |
 | `out/py56/py56.mp4` | 它自己会数数：四年级 Python 第 5–6 课（横版 16:9 · B站 · 23 屏 92 句 1206 字 · while 自己数 / for 像发牌机 · range(5) 与包头不包尾 · C++ 三段式 vs 一个 range · 步长与倒序 · 终点要加一 · for 遍历字符串 · for/while 什么时候用谁 · 星星塔 · 1 加到 100 · 第 5 课四句话卡 · break 与 continue · 九九乘法表嵌套循环 · 内层 break 只跳内层 · 计数与标记两个罐子 · 幸运数字 · 鸡兔同笼 · 三个罐子对照 · 第 6 课四句话卡 · 预告列表 · 封面插图沿用 `assets/py56/images/py-art.png` → 剧本里写 `assets/images/py-art.png`，girl_ertong_mengmengbaobei + boy_hero） | 358.0s | `content/py56.json` |
@@ -750,7 +752,7 @@ def raster_to_svg(image_bytes: bytes, engine: str = "tracer") -> str:
 
 同一条片子投三个平台，要求完全不同。**下面这张表是生成内容前的检查依据**，不是发完再补。
 
-本期 AlphaPi 已经按平台拆好了两份可照着填的清单：横版 B 站见 `docs/alphapi-bili-publish.md`，竖版抖音见 `docs/alphapi-douyin-publish.md`。
+本期 AlphaPi 已经按平台拆好了两份可照着填的清单：横版 B 站见 `docs/alphapi-bili-publish.md`，竖版抖音见 `docs/alphapi-douyin-publish.md`。第二、三期抖音竖版（成片 `out/alphapi2/douyin/alphapi2-douyin.mp4`、`out/alphapi3/douyin/alphapi3-douyin.mp4` + 竖版封面）的清单见 `docs/alphapi2-douyin-publish.md`、`docs/alphapi3-douyin-publish.md`。
 
 | 维度 | 抖音 | 小红书 | B 站 |
 |---|---|---|---|
@@ -818,18 +820,19 @@ ffmpeg -i /tmp/c43.png -vf scale=520:-1 /tmp/c43s.png                        # �
 
 本机 ffmpeg 9.1 **没有 `ass`/`subtitles` filter**（`Unknown filter 'ass'`），`delogo` 盖掉横版小字幕又会留竖条纹，所以竖版不能后期合成，只能**另写一个竖版播放页逐帧渲染**：
 
-- `templates/player-v.html`：画布 1080×1920；`.card`（y 180/高 608）里放 `#stage` 1920×1080，用 `transform:scale(.5625)` 等比缩，不变形也不裁切；`.label` 每屏中文小标题；`.cap` 当前这句台词（top 958 / 宽 880 / 84px，按字数 62→84 自动缩字号，`who` 妹妹粉 `#C0407A`、哥哥蓝 `#17496B`）；`.foot` 底部一行固定说明。
-- `tools/build_douyin.py`：拷 `player-v.html`/`style.css`/`scenes.js`/`icons.js`/`timeline.js` 到 `out/<slug>/dy/`，`dy/assets` 软链到 `out/<slug>/assets`，`render_frames(1080,1920,fmt="jpg")` 渲帧，再用 ffmpeg **只取横版的音轨**编竖版（`scale=out_range=tv` + `-crf 19` + yuv420p，否则 jpg 进 x264 会出 `yuvj420p` 全范围）。
-- 音轨来源是横版**无字幕母版** `out/<slug>/<slug>-nosub.mp4`（`meta.subtitles=false` 出片后改名），所以竖版不用重配 TTS。
-- 跑法：`.venv/bin/python tools/build_douyin.py`（带一个数字参数 = 只渲前 N 秒做 QA）。整片 9836 帧约 6 分钟渲染 + 2 分钟编码。
+- `templates/player-v.html`：画布 1080×1920；`.card`（y 180/高 608）里放 `#stage` 1920×1080，用 `transform:scale(.5625)` 等比缩，不变形也不裁切；`.label` 每屏中文小标题；`.cap` 当前这句台词（top 958 / 宽 880 / 84px，按字数 62→84 自动缩字号，`who` 妹妹粉 `#C0407A`、哥哥蓝 `#17496B`）；`.foot` 底部一行固定说明。顶部栏目名 `.top`、`.foot` 与 `LABELS` 都从 `dyconfig.js` 的 `window.__DY_CFG__` 读（没有就回落第一期内置文案）。
+- `tools/build_douyin.py`：按 slug 运行，拷 `player-v.html`/`style.css`/`scenes.js`/`icons.js`/`timeline.js` 到 `out/<slug>/dy/`，写本期 `dyconfig.js`（`EPISODES[slug]` 里的 `top` + 每屏小标题，条数必须等于 timeline 场景数，不等直接报错），`dy/assets` 软链到 `out/<slug>/assets`，`render_frames(1080,1920,fmt="jpg")` 渲帧，再用 ffmpeg **只取横版的音轨**编竖版（`scale=out_range=tv` + `-crf 19` + yuv420p，否则 jpg 进 x264 会出 `yuvj420p` 全范围）。
+- 音轨来源优先 `out/<slug>/<slug>-nosub.mp4`（横版无字幕母版，`meta.subtitles=false` 出片后改名），**没有 nosub 母版时自动退回 `out/<slug>/<slug>.mp4`**（`alphapi2`/`alphapi3` 就是这样，竖版自带大字幕，横版小字幕缩在卡片里不影响），所以竖版不用重配 TTS。
+- 跑法：`.venv/bin/python tools/build_douyin.py [slug] [clip]`（`slug` 缺省 `alphapi`；带一个数字参数 = 只渲前 N 秒做 QA）。整片 11357 帧约 7 分钟渲染 + 2.5 分钟编码。
 
 ```
-# 1) 出横版无字幕母版（配音已缓存，几乎瞬时）
-#    content/alphapi.json 临时把 meta.subtitles 设为 false → build → mv out/alphapi/alphapi.mp4 out/alphapi/alphapi-nosub.mp4
-# 2) 出竖版
-.venv/bin/python tools/build_douyin.py
-# 3) 出抖音封面（9:16 与 3:4）
-.venv/bin/python tools/make_cover_douyin.py
+# 1) 出横版无字幕母版（可选；配音已缓存，几乎瞬时）
+#    content/<slug>.json 临时把 meta.subtitles 设为 false → build → mv out/<slug>/<slug>.mp4 out/<slug>/<slug>-nosub.mp4
+# 2) 出竖版（每期先在 build_douyin.py 的 EPISODES 里补 top 与 LABELS）
+.venv/bin/python tools/build_douyin.py alphapi2
+.venv/bin/python tools/build_douyin.py alphapi3
+# 3) 出抖音封面（9:16 与 3:4；封面文案/图片在 make_cover_douyin.py 的 EPISODES 里，可带 slug 只出某期）
+.venv/bin/python tools/make_cover_douyin.py alphapi2 alphapi3
 ```
 
 ### 改版式的工作量（重要）

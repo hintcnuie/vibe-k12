@@ -34,6 +34,7 @@
 <div class="label" id="label"></div>
 <div class="cap" id="cap"></div>
 <div class="foot">完整工程与实测数据 · 评论区置顶</div>
+<script src="dyconfig.js"></script>
 <script src="timeline.js"></script>
 <script src="icons.js"></script>
 <script src="scenes.js"></script>
@@ -45,8 +46,14 @@
   const labelEl = document.getElementById('label');
   const capEl = document.getElementById('cap');
 
+  // 每期配置由 build_douyin.py 写成 dyconfig.js（window.__DY_CFG__）：栏目名 / 页脚 / 每屏小标题
+  // 缺配置时回落第一期（alphapi）的内置文案
+  const CFG = window.__DY_CFG__ || {};
+  document.querySelector('.top').textContent = CFG.top || 'vibe-k12 · 单片机第一课';
+  document.querySelector('.foot').textContent = CFG.foot || '完整工程与实测数据 · 评论区置顶';
+
   // 竖版每屏的小标题（横版里的英文大标题在手机上太小，换成一句中文）
-  const LABELS = [
+  const LABELS = CFG.labels || [
     '开场 · 这块小板子是什么','正面：点阵屏和三个按键','单片机 = 一颗小电脑','它和电脑差在哪',
     '只做三件事：输入 · 判断 · 输出','它藏在电饭锅和电梯里','芯片参数：ESP32-C3',
     '两个小脑子：一个想，一个做','连线图：USB-C 与 UART','为什么不让一个全干','小书包：四个文件',
