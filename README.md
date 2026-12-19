@@ -173,6 +173,18 @@ vibe-k12/
 | `out/py910/py910.mp4` | 会摇骰子的售货机：四年级 Python 第 9–10 课（横版 16:9 · B站 · 23 屏 92 句 1239 字 · 程序不会碰运气 · C++ srand/rand vs Python random · import random 写最上面 · randint 两头都包 vs range 不包 · choice 抓阄 / shuffle 原地洗返回 None / sample 不重复抽 · 骰子大战 if-elif-else · 班级抽奖机 len 先数人数 · 电脑的拳头 choice 伏笔 · 第 9 课四句话卡 · 第 10 课钩子：同样活儿写三遍不如造售货机 · def 定义与调用/定义不执行调用才执行 · return 返回值可接可算 · print 是喇叭 return 是快递盒 · add_print→None vs add_return→8 · 局部变量 NameError · 默认参数与关键字参数 · triangle_area / is_even · calc 多分支 return 与除数为 0 拦截 · flow 函数三件事 def 配方/调用投币/return 出货 · 第 10 课四句话卡 · 预告石头剪刀布 · girl_ertong_mengmengbaobei + boy_hero） | 352.1s | `content/py910.json` |
 | `out/py1112/py1112.mp4` | 会猜拳，还会猜数：四年级 Python 第 11–12 课（横版 16:9 · B站 · 20 屏 80 句 985 字 · 结业作品：石头剪刀布 + 数字猜谜 · 需求先行 输入/处理/输出 · 版本1 单局 input+choice+if/elif/else · 平局先写 赢的三句用 or 连、反斜杠续行 · 版本2 while True + q 先 break + not in choices continue 重输 · 版本3 win/lose/draw 三计分板 · 调试固定电脑成石头、查 break · 升级三局两胜 `while win < 2 and lose < 2` · 第 11 课四句话卡 · 第 12 课 answer=randint(1,100) / int(input()) / count / 大了小了猜对了 / break · input 是文字 "10"<"9" 套 int · 标记变量 guessed=False→True · 版本2 count<7 限次 · 二分法 2^7=128 七次必中 · binary.py low/high 夹范围电脑猜 1–1000 · 开发方法 先跑通再一版版加 · 十二课本领清单表 6 行 · 第 12 课四句话卡 · 毕业 outro 下一站 turtle 与字典 · girl_ertong_mengmengbaobei + boy_hero） | 303.3s | `content/py1112.json` |
 
+### NAS 归档（AlphaPi 系列）
+
+成片与封面按「期」分目录存放在 `/Volumes/video/2026/单片机/` 下，不再平铺：
+
+| 目录 | 放什么 |
+| --- | --- |
+| `第1期-从ESP32到AlphaPi/` | 横版（带字幕 B站母版）· 封面 · 抖音竖版 · 抖音封面 9:16 / 3:4 |
+| `第2期-让25颗小灯说出HELLO/` | 横版 · 封面 · 头条版 · 头条封面 · 抖音竖版 · 抖音封面 9:16 / 3:4 |
+| `第3期-按一下按钮它就说话/` | 横版 · 封面 · 抖音竖版 · 抖音封面 9:16 / 3:4（第三期没做头条版） |
+
+命名沿用 `<中文标题>-<类型>.<ext>`。备份顺序固定：先 `md5` 核对本地 `out/`、`covers/` 与 NAS 同名文件 → 覆盖同名文件 → 再删旧版，别让旧版本留在 NAS 上（第二、三期换过封面板子实拍，曾出现 NAS 里还是旧片的情况）。
+
 ## 跑一条片子
 
 ```bash

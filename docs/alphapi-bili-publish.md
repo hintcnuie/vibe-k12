@@ -4,7 +4,7 @@
 第一节核对成片参数（编码/分辨率/时长/音量/封面），第二节是投稿页面每一项填什么，第三节是可直接复制的简介与章节，
 第四节是 A/B 备选标题，第五节是发布后的置顶与回复动作。发 B 站只看这一份就够，改片后先回到第一节重测。
 
-> 本期成片（带字幕 B站母版）已备份至 NAS：`/Volumes/video/2026/单片机/从 ESP32 到 AlphaPi-小学生上板说明书.mp4`
+> 本期成片（带字幕 B站母版）已备份至 NAS：`/Volumes/video/2026/单片机/第1期-从ESP32到AlphaPi/从 ESP32 到 AlphaPi-小学生上板说明书.mp4`
 > （md5 `3fce60b242f42837a43788a9710b83cf`，327.9s / 27.2MB）；本地 `out/alphapi/alphapi.mp4` 现为无字幕母版。
 > 封面 `covers/alphapi/cover-bili-16x9.png`，
 > 首页图 `covers/alphapi/cover-bili-4x3.png`。本文档是投稿时对着填的清单。
