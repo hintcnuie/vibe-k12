@@ -46,9 +46,7 @@ S = d["scenes"]
 # 0 封面
 S.append({"template": "cover", "pad": 1.4, "lines": [
   L("girl", "这块板子会说话吗？"),
-  L("boy", "会。你按它一下，它就知道该说什么。"),
-  L("girl", "它怎么知道是我按的呀？"),
-  L("boy", "因为它一直盯着那三个按键。")],
+  L("boy", "会。你按它一下，它就知道该说什么。")],
  "props": {"kicker": "vibe 知识 · 第三期 · 第 2 课",
   "title": "按一下按钮，它就说话",
   "sub": "AlphaPi Zero · 让它听见你",
@@ -58,7 +56,7 @@ S.append({"template": "cover", "pad": 1.4, "lines": [
 # 1 今天谁上场
 S.append({"template": "figure", "pad": 1.0, "lines": [
   L("girl", "今天要让哪几个零件干活呀？"),
-  L("boy", "灯照旧滚字。按键开始听人。喇叭第一次开口。"),
+  L("boy", "灯照旧滚字。按一下按钮就能发出声音。喇叭第一次开口。"),
   L("girl", "三个一起上，忙得过来吗？"),
   L("boy", "忙得过来。它们各干各的，谁也不耽误谁。")],
  "props": {"img": "assets/images/board-map.png", "kicker": "板面上的小队伍",
