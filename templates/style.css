@@ -93,7 +93,15 @@ body{ -webkit-font-smoothing:antialiased; }
   color:var(--ink);}
 .st-l2{font-family:var(--serif);font-size:150px;letter-spacing:.06em;
   color:var(--ink);margin-top:22px;font-weight:600;}
-.st-line{width:0;height:2px;background:var(--red);opacity:.55;margin:52px 0 30px;}
+.st-l1,.st-l2,.st-line,.st-foot{position:relative;z-index:1;}
+.st-line{width:460px;height:26px;margin:34px 0 18px;overflow:visible;}
+.st-line svg{display:block;width:100%;height:100%;overflow:visible;}
+.st-brush{fill:none;stroke:var(--red);stroke-width:5.5;stroke-linecap:round;
+  stroke-dasharray:1;stroke-dashoffset:1;opacity:.8;}
+.st-bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;
+  pointer-events:none;opacity:0;}
+body.theme-kids .st-bg{opacity:1;}
+.st-dot{opacity:0;}
 .st-foot{font-family:var(--sans);font-size:30px;color:var(--mute);
   letter-spacing:.12em;}
 
@@ -623,6 +631,11 @@ body.portrait .fd-note{margin-top:36px;font-size:24px;}
 /* 衬纸：图片后面垫一张略大的浅色卡，让扫描件不"浮"在背景上 */
 .fg-mat{position:absolute;inset:-22px;background:#fff;border:1px solid rgba(18,58,90,.10);
   border-radius:8px;box-shadow:0 18px 44px rgba(18,58,90,.10);}
+/* 四角取景角标：SVG 四段折线按 stroke-dashoffset 依次画出 */
+.fg-frame{position:absolute;inset:-34px;width:calc(100% + 68px);height:calc(100% + 68px);
+  z-index:3;pointer-events:none;overflow:visible;}
+.fg-c{fill:none;stroke:var(--blue);stroke-width:4.5;stroke-linecap:round;
+  stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.75;}
 .fg-txt{flex:1 1 auto;display:flex;flex-direction:column;}
 .fg-kicker{font-family:var(--sans);font-size:24px;letter-spacing:.34em;
   color:var(--mute);margin-bottom:22px;}
@@ -685,21 +698,17 @@ body.portrait .fd-note{margin-top:36px;font-size:24px;}
   letter-spacing:.04em;text-align:center;}
 .fl-s{font-family:var(--sans);font-size:23px;line-height:1.5;color:var(--ink-2);text-align:center;}
 .fl-link{position:relative;width:148px;height:60px;display:flex;align-items:center;justify-content:center;}
-.fl-arrow{display:block;width:104px;height:3px;background:var(--blue);
-  transform-origin:left center;transform:scaleX(0);position:relative;}
-.fl-arrow::after{content:"";position:absolute;right:-1px;top:-6.5px;
-  border-left:15px solid var(--blue);border-top:8px solid transparent;
-  border-bottom:8px solid transparent;}
+.fl-arrow{display:block;width:104px;height:24px;overflow:visible;}
+.fl-arrow-line,.fl-arrow-head{fill:none;stroke:var(--blue);stroke-width:3.2;
+  stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;}
+.fl-spark{fill:var(--red);opacity:0;}
 .fl-lb{position:absolute;top:-16px;left:50%;transform:translateX(-50%);white-space:nowrap;
   font-family:var(--sans);font-size:19px;color:var(--blue);letter-spacing:.06em;opacity:0;}
 .fl-note{font-family:var(--sans);font-size:25px;color:var(--mute);margin-top:44px;
   letter-spacing:.06em;opacity:0;}
 .fl-td .fl-row{flex-direction:column;}
 .fl-td .fl-link{width:60px;height:112px;flex-direction:column;}
-.fl-td .fl-arrow{width:3px;height:86px;transform-origin:center top;transform:scaleY(0);}
-.fl-td .fl-arrow::after{right:-6.5px;top:auto;bottom:-1px;
-  border-top:15px solid var(--blue);border-left:8px solid transparent;
-  border-right:8px solid transparent;border-bottom:0;}
+.fl-td .fl-arrow{width:24px;height:86px;}
 .fl-td .fl-lb{top:50%;left:56px;transform:translateY(-50%);}
 
 /* ---------- 20 加速度计演示：板子三个动作 + 实时读数 ---------- */
@@ -779,3 +788,112 @@ body.portrait .fd-note{margin-top:36px;font-size:24px;}
   background:#FFF2C7;border-radius:10px;transform-origin:left center}
 .cd-note{font-family:var(--sans);font-size:28px;color:#4E7C90;padding:0 76px 28px;
   line-height:1.5}
+
+
+/* ---------- 21 清单变长（两份文件行数逐行描边长出） ---------- */
+.gr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:8px;padding-bottom:46px;}
+.gr-head{font-family:var(--serif);font-size:54px;color:var(--ink);letter-spacing:.08em;opacity:0;}
+.gr-svg{width:1600px;height:700px;overflow:visible;transform-origin:50% 50%;}
+.gr-pl rect,.gr-pr rect{fill:rgba(255,255,255,.86);stroke:rgba(18,58,90,.12);stroke-width:2;}
+.gr-tag{font-family:var(--sans);font-size:22px;font-weight:600;letter-spacing:.16em;fill:var(--mute);}
+.gr-file{font-family:var(--mono,Menlo,monospace);font-size:27px;fill:#3E5A6B;}
+.gr-bar{stroke-width:4.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;}
+.gr-bar.old{stroke:#B4CEDF;}
+.gr-bar.new{stroke:#2E8BF0;}
+.gr-stat{font-family:var(--serif);font-size:40px;font-weight:600;fill:var(--ink);}
+.gr-note{font-family:var(--sans);font-size:23px;fill:var(--mute);letter-spacing:.06em;}
+.gr-brk{fill:none;stroke:var(--red);stroke-width:3.8;stroke-linecap:round;
+  stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;}
+.gr-grp{font-family:var(--sans);font-size:25px;font-weight:600;fill:var(--ink-2);
+  letter-spacing:.06em;opacity:0;}
+.gr-scan{fill:var(--red);opacity:0;}
+.gr-foot{font-family:var(--sans);font-size:26px;color:var(--mute);letter-spacing:.08em;opacity:0;}
+
+/* ---------- 22 「这 3.5 秒怎么等」两条时间轴 ---------- */
+.tk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:10px;padding-bottom:44px;}
+.tk-head{font-family:var(--serif);font-size:54px;color:var(--ink);letter-spacing:.08em;opacity:0;}
+.tk-svg{width:1640px;height:600px;overflow:visible;}
+.tk-tag{font-family:var(--sans);font-size:21px;font-weight:600;letter-spacing:.14em;fill:var(--mute);}
+.tk-title{font-family:var(--serif);font-size:38px;font-weight:600;fill:var(--ink);}
+.tk-code{font-family:var(--mono,Menlo,monospace);font-size:19px;fill:#3E5A6B;}
+.tk-axis{fill:none;stroke:rgba(18,58,90,.35);stroke-width:4;stroke-linecap:round;
+  stroke-dasharray:1;stroke-dashoffset:1;}
+.tk-arrowhead{fill:none;stroke:rgba(18,58,90,.45);stroke-width:4;stroke-linecap:round;
+  stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;}
+.tk-mark{font-family:var(--sans);font-size:21px;fill:var(--mute);text-anchor:middle;}
+.tk-tick{stroke:#B4CEDF;stroke-width:3;stroke-linecap:round;}
+.tk-tick.big{stroke:#8FB2CB;stroke-width:3.6;}
+.tk-tick.on{stroke:#2E8BF0;}
+.tk-sleep{fill:none;stroke:#2E8BF0;stroke-width:5;stroke-linecap:round;
+  stroke-dasharray:1;stroke-dashoffset:1;}
+.tk-zbub{font-family:var(--serif);font-size:30px;fill:#2E5C7E;text-anchor:middle;letter-spacing:.06em;}
+.tk-z{font-family:var(--serif);font-size:34px;font-weight:600;fill:#2E8BF0;font-style:italic;opacity:0;}
+.tk-ring{fill:none;stroke:var(--red);stroke-width:3.5;opacity:0;}
+.tk-bell{fill:var(--red);}
+.tk-end{font-family:var(--sans);font-size:23px;font-weight:600;fill:var(--ink-2);
+  text-anchor:end;opacity:0;}
+.tk-headline{stroke:#2E8BF0;stroke-width:3.5;stroke-linecap:round;opacity:0;}
+.tk-headdot{fill:#2E8BF0;stroke:#fff;stroke-width:3;opacity:0;}
+.tk-cnt{font-family:var(--sans);font-size:22px;fill:var(--ink-2);}
+.tk-chips{display:flex;gap:26px;margin-top:2px;}
+.tk-chip{font-family:var(--sans);font-size:24px;color:var(--ink-2);padding:10px 24px;
+  border-radius:999px;background:rgba(46,139,240,.10);border:1.5px solid rgba(46,139,240,.28);
+  opacity:0;}
+.tk-foot{font-family:var(--sans);font-size:25px;color:var(--mute);letter-spacing:.06em;opacity:0;}
+
+/* ---------- 23 三个小帮手（三卡 + SVG 线稿描边生长） ---------- */
+.hp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:8px;padding-bottom:44px;}
+.hp-head{font-family:var(--serif);font-size:54px;color:var(--ink);letter-spacing:.08em;opacity:0;}
+.hp-sub{font-family:var(--sans);font-size:25px;color:var(--ink-2);letter-spacing:.06em;opacity:0;}
+.hp-cards{display:flex;gap:40px;margin-top:18px;}
+.hp-card{width:480px;min-height:560px;border-radius:28px;background:rgba(255,255,255,.88);
+  border:2.5px solid rgba(18,58,90,.12);padding:26px 30px 26px;display:flex;
+  flex-direction:column;align-items:center;text-align:center;
+  box-shadow:0 16px 36px rgba(18,58,90,.08);opacity:0;transform-origin:50% 50%;}
+.hp-card.on{border-color:var(--hp-c);box-shadow:0 20px 44px rgba(18,58,90,.16);}
+.hp-top{display:flex;align-items:center;gap:14px;}
+.hp-n{width:44px;height:44px;border-radius:50%;background:var(--hp-c);color:#fff;
+  font-family:var(--sans);font-size:24px;font-weight:700;display:flex;align-items:center;
+  justify-content:center;flex:0 0 44px;}
+.hp-name{font-family:var(--mono,Menlo,monospace);font-size:34px;font-weight:600;color:var(--ink);}
+.hp-ico{width:180px;height:180px;margin:12px 0 6px;color:var(--hp-c);}
+.hp-svg{width:100%;height:100%;overflow:visible;stroke-dasharray:1;stroke-dashoffset:1;
+  transform-origin:50% 50%;}
+.hp-what{font-family:var(--sans);font-size:28px;line-height:1.5;color:var(--ink-2);}
+.hp-like{margin-top:auto;font-family:var(--sans);font-size:26px;font-weight:600;
+  color:var(--hp-c);border:1.5px solid currentColor;border-radius:999px;padding:10px 22px;}
+.hp-foot{font-family:var(--sans);font-size:25px;color:var(--mute);letter-spacing:.06em;
+  margin-top:10px;opacity:0;}
+
+/* ---------- 24 主循环四站（跑道形环路 + 流动虚线 + 小圆点） ---------- */
+.lm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:8px;padding-bottom:46px;}
+.lm-head{font-family:var(--serif);font-size:52px;color:var(--ink);letter-spacing:.08em;opacity:0;}
+.lm-svg{width:1600px;height:620px;overflow:visible;}
+.lm-base{fill:none;stroke:rgba(18,58,90,.09);stroke-width:24;stroke-linecap:round;}
+.lm-draw{fill:none;stroke:#8FB8D8;stroke-width:3;stroke-linecap:round;
+  stroke-dasharray:1;stroke-dashoffset:1;}
+.lm-flow{fill:none;stroke:#2E8BF0;stroke-width:5.5;stroke-linecap:round;
+  stroke-dasharray:14 22;opacity:0;}
+.lm-st{opacity:0;}
+.lm-st rect{fill:#fff;stroke:rgba(18,58,90,.14);stroke-width:2.5;}
+.lm-st.on rect{stroke:#2E8BF0;stroke-width:4.5;fill:#EAF4FF;}
+.lm-t{font-family:var(--sans);font-size:33px;font-weight:700;fill:var(--ink);text-anchor:middle;}
+.lm-s{font-family:var(--mono,Menlo,monospace);font-size:19px;fill:#4E7C90;text-anchor:middle;}
+.lm-dot{fill:#2E8BF0;stroke:#fff;stroke-width:4;opacity:0;}
+.lm-foot{font-family:var(--sans);font-size:26px;color:var(--mute);letter-spacing:.06em;opacity:0;}
+
+/* ---------- 新模板竖版适配（3:4 竖屏老片复用时不溢出） ---------- */
+body.portrait .gr-svg{width:1000px;height:auto;}
+body.portrait .gr-head,body.portrait .tk-head,body.portrait .hp-head,body.portrait .lm-head{font-size:40px;}
+body.portrait .tk-svg{width:1020px;height:auto;}
+body.portrait .hp-cards{gap:22px;margin-top:12px;}
+body.portrait .hp-card{width:310px;min-height:430px;padding:18px 18px 20px;}
+body.portrait .hp-ico{width:116px;height:116px;}
+body.portrait .hp-name{font-size:26px;}
+body.portrait .hp-what{font-size:22px;}
+body.portrait .hp-like{font-size:21px;}
+body.portrait .lm-svg{width:1000px;height:auto;}

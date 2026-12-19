@@ -14,6 +14,8 @@
   const p = (l, s, d) => clamp01((l - s) / d);
   const eo = (l, s, d) => eOut(p(l, s, d));
   const ei = (l, s, d) => eInOut(p(l, s, d));
+  // 取小数部分（循环动画用：扫光、小圆点转圈、卡片轮播高亮）
+  const frac = v => v - Math.floor(v);
 
   // 竖版：模板需要按 1080×1440 重排时用它分支
   // 注意 scenes.js 在 player 注入 portrait class 之前就已求值，必须调用时再判断
@@ -375,22 +377,39 @@
       };
     },
 
-    /* 03 陈述 */
+    /* 03 陈述：SVG 笔刷下划线描边生长（stroke-dashoffset）+ 童趣主题的浮动小圆点 */
     statement(p_) {
       const lines = p_.lines || [];
+      const DECO = [[8, 20, 2.2, 'var(--yellow,#FFC53D)'], [92, 24, 1.8, 'var(--teal,#16C79A)'],
+                    [10, 78, 2.0, 'var(--blue,#2E8BF0)'], [90, 80, 1.6, 'var(--red,#FF5B5B)'],
+                    [30, 12, 1.3, 'var(--blue,#2E8BF0)'], [72, 90, 1.5, 'var(--teal,#16C79A)']];
+      const deco = DECO.map(([x, y, r, c], i) =>
+        `<circle class="st-dot" data-i="${i}" cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
       const el = mk('div', 'stmt', `
+        <svg class="st-bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${deco}</svg>
         <div class="st-l1">${lines[0] || ''}</div>
         <div class="st-l2">${lines[1] || ''}</div>
-        <div class="st-line"></div>
+        <div class="st-line"><svg viewBox="0 0 460 26" preserveAspectRatio="none">
+          <path class="st-brush" d="M8 17 C 70 5 130 7 196 13 S 330 19 452 8" pathLength="1"/></svg></div>
         <div class="st-foot">${p_.foot || ''}</div>`);
       const l1 = el.querySelector('.st-l1'), l2 = el.querySelector('.st-l2'),
-            line = el.querySelector('.st-line'), foot = el.querySelector('.st-foot');
+            brush = el.querySelector('.st-brush'), foot = el.querySelector('.st-foot');
+      const dots = [...el.querySelectorAll('.st-dot')];
       return {
         el, update(l) {
           rise(l1, eo(l, 0, .85), 26);
           rise(l2, eo(l, .55, .95), 34);
-          line.style.width = (ei(l, 1.35, .8) * 420).toFixed(1) + 'px';
-          foot.style.opacity = eo(l, 1.8, .8).toFixed(3);
+          const q = ei(l, 1.25, .85);
+          brush.style.strokeDashoffset = (1 - q).toFixed(3);
+          foot.style.opacity = eo(l, 1.85, .8).toFixed(3);
+          dots.forEach((d, i) => {
+            const ph = l * 1.35 + i * 1.7;
+            const vis = eo(l, .3 + i * .12, .7);
+            d.setAttribute('r', (DECO[i][2] * (0.85 + .25 * Math.sin(ph)) * vis).toFixed(2));
+            d.setAttribute('cx', (DECO[i][0] + Math.sin(l * .5 + i * 1.3) * 1.8).toFixed(2));
+            d.setAttribute('cy', (DECO[i][1] + Math.cos(l * .42 + i * .9) * 2.2).toFixed(2));
+            d.style.opacity = (vis * (.40 + .20 * Math.sin(ph * .8 + 1))).toFixed(3);
+          });
         }
       };
     },
@@ -1115,7 +1134,13 @@
     figure(p_) {
       const lines = p_.lines || [];
       const el = mk('div', 'fg' + (p_.wide ? ' wide' : ''), `
-        <div class="fg-art"><img src="${p_.img || ''}" alt=""><div class="fg-mat"></div></div>
+        <div class="fg-art"><img src="${p_.img || ''}" alt=""><div class="fg-mat"></div>
+          <svg class="fg-frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path class="fg-c" d="M1.5 13 V2 H13" pathLength="1" vector-effect="non-scaling-stroke"/>
+            <path class="fg-c" d="M87 2 H98.5 V13" pathLength="1" vector-effect="non-scaling-stroke"/>
+            <path class="fg-c" d="M98.5 87 V98 H87" pathLength="1" vector-effect="non-scaling-stroke"/>
+            <path class="fg-c" d="M13 98 H1.5 V87" pathLength="1" vector-effect="non-scaling-stroke"/>
+          </svg></div>
         <div class="fg-txt">
           <div class="fg-kicker">${p_.kicker || ''}</div>
           <div class="fg-title"${p_.fs ? ` style="font-size:${p_.fs}px"` : ''}>${p_.title || ''}</div>
@@ -1125,6 +1150,7 @@
       const art = el.querySelector('.fg-art'), img = el.querySelector('.fg-art img');
       const kicker = el.querySelector('.fg-kicker'), title = el.querySelector('.fg-title');
       const ls = [...el.querySelectorAll('.fg-line')], cap = el.querySelector('.fg-cap');
+      const crn = [...el.querySelectorAll('.fg-c')];
       return {
         el, update(l) {
           const ap = eo(l, 0, .9);
@@ -1136,6 +1162,8 @@
           rise(title, eo(l, .55, .85), 24);
           ls.forEach((n, i) => rise(n, eo(l, 1.15 + i * .55, .8), 22));
           cap.style.opacity = eo(l, 1.15 + lines.length * .55, .9).toFixed(3);
+          crn.forEach((c, i) => c.style.strokeDashoffset =
+            (1 - ei(l, .45 + i * .1, .55)).toFixed(3));
         }
       };
     },
@@ -1204,11 +1232,23 @@
       const nodes = p_.nodes || [];
       const links = p_.links || [];
       const td = (p_.dir || 'lr') === 'td';
+      /* 连接线改用 SVG 路径：描边生长（stroke-dashoffset）+ 画完后流动的光点 */
+      const arrow = () => td
+        ? `<svg class="fl-arrow" viewBox="0 0 24 86" preserveAspectRatio="none">
+             <path class="fl-arrow-line" d="M12 3 V70" pathLength="1"/>
+             <path class="fl-arrow-head" d="M3 68 L12 85 L21 68" pathLength="1"/>
+             <circle class="fl-spark" cx="12" cy="0" r="4.5"/>
+           </svg>`
+        : `<svg class="fl-arrow" viewBox="0 0 104 24" preserveAspectRatio="none">
+             <path class="fl-arrow-line" d="M2 12 H84" pathLength="1"/>
+             <path class="fl-arrow-head" d="M82 3 L101 12 L82 21" pathLength="1"/>
+             <circle class="fl-spark" cx="0" cy="12" r="4.5"/>
+           </svg>`;
       const el = mk('div', 'fl' + (td ? ' fl-td' : ''), `
         <div class="fl-head">${p_.head || ''}</div>
         <div class="fl-row">
           ${nodes.map((n, i) => `
-            ${i ? `<div class="fl-link"><span class="fl-lb">${links[i - 1] || ''}</span><i class="fl-arrow"></i></div>` : ''}
+            ${i ? `<div class="fl-link"><span class="fl-lb">${links[i - 1] || ''}</span>${arrow()}</div>` : ''}
             <div class="fl-node">
               ${n.icon && window.ICONS[n.icon] ? `<i class="fl-ico">${window.ICONS[n.icon]}</i>` : ''}
               <div class="fl-t">${n.t || ''}</div>
@@ -1218,18 +1258,26 @@
         <div class="fl-note">${p_.note || ''}</div>`);
       const head = el.querySelector('.fl-head'), note = el.querySelector('.fl-note');
       const ns = [...el.querySelectorAll('.fl-node')];
-      const as = [...el.querySelectorAll('.fl-arrow')];
+      const arrows = [...el.querySelectorAll('.fl-arrow')];
       const lbs = [...el.querySelectorAll('.fl-lb')];
       const S = 0.5;      // 节点之间的出场间隔
       return {
         el, update(l) {
           head.style.opacity = eo(l, 0, .6).toFixed(3);
           ns.forEach((n, i) => pop(n, eo(l, .35 + i * S, .7), .9));
-          as.forEach((a, i) => {
-            const q = ei(l, .35 + i * S + .26, .45);
-            a.style.transform = (td
-              ? `scaleY(${q.toFixed(3)})`
-              : `scaleX(${q.toFixed(3)})`);
+          arrows.forEach((a, i) => {
+            const t0 = .35 + i * S + .26;
+            const q = ei(l, t0, .5);
+            const ln = a.querySelector('.fl-arrow-line'), hd = a.querySelector('.fl-arrow-head');
+            ln.style.strokeDashoffset = (1 - q).toFixed(3);
+            hd.style.strokeDashoffset = (1 - clamp01((l - t0 - .28) / .26)).toFixed(3);
+            const sp = a.querySelector('.fl-spark');
+            if (q >= 1) {
+              const f = ((l - t0) * .55) % 1;
+              if (td) { sp.setAttribute('cx', 12); sp.setAttribute('cy', (6 + f * 62).toFixed(1)); }
+              else { sp.setAttribute('cx', (6 + f * 72).toFixed(1)); sp.setAttribute('cy', 12); }
+              sp.style.opacity = (.35 + .55 * Math.sin(f * Math.PI)).toFixed(3);
+            } else sp.style.opacity = '0';
           });
           lbs.forEach((b, i) => { b.style.opacity = eo(l, .35 + i * S + .38, .5).toFixed(3); });
           note.style.opacity = eo(l, .35 + nodes.length * S, .8).toFixed(3);
@@ -1331,6 +1379,394 @@
           pop(box, eo(l, 0, .85), .93);
           rows.forEach((n, i) => rise(n, eo(l, .55 + i * .45, .7), 20));
           foot.style.opacity = eo(l, 2.2, .8).toFixed(3);
+        }
+      };
+    },
+
+    /* 21 清单变长：两份文件的行数逐行「长」出来（SVG 描边生长）+ 计数滚动 + 扫光 */
+    growth(p_) {
+      const LL = Object.assign({ tag: '第 1 课', file: 'hello_only_c3.py', rows: 13,
+        stat: '13 行 · 0 个小帮手', note: '只管滚字' }, p_.left || {});
+      const RR = Object.assign({ tag: '第 2 课', file: 'hello_keys_c3.py', rows: 63, base: LL.rows,
+        stat: '63 行 · 3 个小帮手', note: '多出来的 50 行' }, p_.right || {});
+      const extra = p_.extra || [];
+      const PW = 600, PH = 660, PY = 16, LX = 60, RX = 760;
+      const BX = 32, BW = 500, ROW0 = 126, PITCH = 6.6;
+      const N = RR.rows, NB = Math.min(RR.base, N), NEXT = Math.max(0, N - NB);
+      const rowY = i => PY + ROW0 + i * PITCH;
+      const seedW = i => BW * (0.40 + 0.52 * frac(Math.abs(Math.sin(i * 12.9898 + 4.1) * 43758.5453)));
+      const bar = (i, x, cls) =>
+        `<line class="gr-bar ${cls}" x1="${(x + BX).toFixed(1)}" y1="${rowY(i).toFixed(1)}" ` +
+        `x2="${(x + BX + seedW(i)).toFixed(1)}" y2="${rowY(i).toFixed(1)}" pathLength="1"/>`;
+      const lRows = Array.from({ length: LL.rows }, (_, i) => bar(i, LX, 'old')).join('');
+      const rOld = Array.from({ length: NB }, (_, i) => bar(i, RX, 'old')).join('');
+      const rNew = Array.from({ length: NEXT }, (_, j) => bar(NB + j, RX, 'new')).join('');
+      const extraH = NEXT * PITCH;
+      const brkD = `M${RX + PW + 10} ${(rowY(NB) - 4).toFixed(1)} ` +
+                   `h14 V${(rowY(Math.max(NB, N - 1)) + 3).toFixed(1)} h-14`;
+      const groups = extra.map((name, k) => {
+        const y0 = rowY(NB) + extraH * k / extra.length;
+        const y1 = rowY(NB) + extraH * (k + 1) / extra.length;
+        return { name, ym: (y0 + y1) / 2 + 9 };
+      });
+      const splitStat = s => {
+        const m = /^(\d+)([\s\S]*)$/.exec(s);
+        return m ? { n: +m[1], rest: m[2] } : { n: 0, rest: s };
+      };
+      const sL = splitStat(LL.stat), sR = splitStat(RR.stat);
+      const el = mk('div', 'gr', `
+        <div class="gr-head">${p_.head || ''}</div>
+        <svg class="gr-svg" viewBox="0 0 1600 700">
+          <g class="gr-pl">
+            <rect x="${LX}" y="${PY}" width="${PW}" height="${PH}" rx="26"/>
+            <text class="gr-tag" x="${LX + 32}" y="${PY + 46}">${LL.tag}</text>
+            <text class="gr-file" x="${LX + 32}" y="${PY + 88}">${LL.file}</text>
+            <g>${lRows}</g>
+            <text class="gr-stat" x="${LX + 32}" y="${PY + PH - 64}"></text>
+            <text class="gr-note" x="${LX + 32}" y="${PY + PH - 26}">${LL.note}</text>
+          </g>
+          <g class="gr-pr">
+            <rect x="${RX}" y="${PY}" width="${PW}" height="${PH}" rx="26"/>
+            <text class="gr-tag" x="${RX + 32}" y="${PY + 46}">${RR.tag}</text>
+            <text class="gr-file" x="${RX + 32}" y="${PY + 88}">${RR.file}</text>
+            <g class="gr-bo">${rOld}</g>
+            <g class="gr-bn">${rNew}</g>
+            <rect class="gr-scan" x="${RX + 16}" y="0" width="${PW - 32}" height="14" rx="7"/>
+            <text class="gr-stat" x="${RX + 32}" y="${PY + PH - 64}"></text>
+            <text class="gr-note" x="${RX + 32}" y="${PY + PH - 26}">${RR.note}</text>
+            <path class="gr-brk" d="${brkD}" pathLength="1"/>
+            ${groups.map(g => `<text class="gr-grp" x="${RX + PW + 38}" y="${g.ym.toFixed(1)}">${g.name}</text>`).join('')}
+          </g>
+        </svg>
+        <div class="gr-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s);
+      const head = q('.gr-head'), foot = q('.gr-foot'), svg = q('.gr-svg');
+      const pl = q('.gr-pl'), pr = q('.gr-pr');
+      const barsL = [...pl.querySelectorAll('.gr-bar')];
+      const barsRO = [...pr.querySelectorAll('.gr-bo .gr-bar')];
+      const barsRN = [...pr.querySelectorAll('.gr-bn .gr-bar')];
+      const statL = pl.querySelector('.gr-stat'), noteL = pl.querySelector('.gr-note');
+      const statR = pr.querySelector('.gr-stat'), noteR = pr.querySelector('.gr-note');
+      const brk = q('.gr-brk'), scan = q('.gr-scan');
+      const grps = [...el.querySelectorAll('.gr-grp')];
+      const T = { pl: .42, lb0: .95, lbStep: .06, pr: 1.9, rb0: 2.25, rbStep: .026,
+                  brk: 4.05, grp: 4.5, foot: 4.95 };
+      return {
+        el, update(l) {
+          const hq = eo(l, 0, .6);
+          head.style.opacity = hq.toFixed(3);
+          head.style.transform = `translateY(${((1 - hq) * 18).toFixed(1)}px)`;
+          svg.style.transform = `scale(${(1 + .022 * ei(l, .4, 18)).toFixed(4)})`;
+          const pp = eo(l, T.pl, .7);
+          pl.style.opacity = pp.toFixed(3);
+          pl.style.transform = `translateY(${((1 - pp) * 20).toFixed(1)}px)`;
+          barsL.forEach((b, i) => {
+            b.style.strokeDashoffset = (1 - eo(l, T.lb0 + i * T.lbStep, .38)).toFixed(3);
+          });
+          const nL = Math.round(sL.n * eo(l, T.lb0, LL.rows * T.lbStep + .3));
+          statL.textContent = nL + sL.rest;
+          statL.style.opacity = eo(l, T.lb0 - .1, .5).toFixed(3);
+          noteL.style.opacity = eo(l, T.lb0 + .9, .6).toFixed(3);
+
+          const pq = eo(l, T.pr, .7);
+          pr.style.opacity = pq.toFixed(3);
+          pr.style.transform = `translateY(${((1 - pq) * 20).toFixed(1)}px)`;
+          barsRO.forEach((b, i) => {
+            b.style.strokeDashoffset = (1 - eo(l, T.rb0 + i * T.rbStep, .34)).toFixed(3);
+          });
+          barsRN.forEach((b, i) => {
+            b.style.strokeDashoffset = (1 - eo(l, T.rb0 + (NB + i) * T.rbStep, .3)).toFixed(3);
+          });
+          const nR = Math.round(sR.n * eo(l, T.rb0, N * T.rbStep + .35));
+          statR.textContent = nR + sR.rest;
+          statR.style.opacity = eo(l, T.rb0 - .1, .5).toFixed(3);
+          noteR.style.opacity = eo(l, T.brk + .1, .6).toFixed(3);
+
+          brk.style.strokeDashoffset = (1 - ei(l, T.brk, .7)).toFixed(3);
+          grps.forEach((g, i) => {
+            const gp = eo(l, T.grp + i * .16, .5);
+            g.style.opacity = gp.toFixed(3);
+            g.setAttribute('x', (RX + PW + 38 + (1 - gp) * 14).toFixed(1));
+          });
+          /* 建完后：一道柔光在新增的 50 行上来回巡（时间驱动，可任意跳帧） */
+          if (l > T.foot && NEXT > 0) {
+            const cyc = frac((l - T.foot) / 3.4);
+            scan.setAttribute('y', (rowY(NB) + cyc * (extraH - 14)).toFixed(1));
+            scan.style.opacity = (.30 * Math.sin(Math.PI * cyc)).toFixed(3);
+          } else scan.style.opacity = '0';
+          foot.style.opacity = eo(l, T.foot, .7).toFixed(3);
+        }
+      };
+    },
+
+    /* 22 「这 3.5 秒怎么等」：两条时间轴对比——第 1 课一觉睡到闹钟响；第 2 课每 0.1 秒睁一次眼 */
+    tickclock(p_) {
+      const L1 = Object.assign({ tag: '第 1 课', title: '睡一大觉', code: 'time.sleep_ms(3500)',
+        bubble: '一觉睡到闹钟响', end: '醒了一次 → 喊滚一圈' }, p_.lane1 || {});
+      const L2 = Object.assign({ tag: '第 2 课', title: '每 0.1 秒睁一次眼', code: 'time.ticks_ms() / ticks_diff()',
+        end: '到 3500 毫秒 → 喊滚一圈' }, p_.lane2 || {});
+      const chips = p_.chips || [];
+      const AX0 = 372, AX1 = 1310, Y1 = 176, Y2 = 476, NT = 35;
+      const tx = i => AX0 + (AX1 - AX0) * i / NT;
+      const ticks = Array.from({ length: NT + 1 }, (_, i) => {
+        const big = i % 10 === 0 || i === NT;
+        const h = big ? 15 : 9;
+        return `<line class="tk-tick${big ? ' big' : ''}" x1="${tx(i).toFixed(1)}" y1="${Y2 - h}" ` +
+               `x2="${tx(i).toFixed(1)}" y2="${Y2 + h}"/>`;
+      }).join('');
+      const marks = [[0, '0'], [10, '1 秒'], [20, '2 秒'], [30, '3 秒'], [35, '3.5 秒']].map(([i, t]) =>
+        `<text class="tk-mark" x="${tx(i).toFixed(1)}" y="${Y2 + 52}">${t}</text>`).join('');
+      const el = mk('div', 'tk', `
+        <div class="tk-head">${p_.head || ''}</div>
+        <svg class="tk-svg" viewBox="0 0 1640 620">
+          <g class="tk-l1">
+            <text class="tk-tag" x="20" y="${Y1 - 68}">${L1.tag}</text>
+            <text class="tk-title" x="20" y="${Y1 - 26}">${L1.title}</text>
+            <text class="tk-code" x="20" y="${Y1 + 22}">${L1.code}</text>
+            <path class="tk-axis" d="M${AX0} ${Y1} H${AX1 - 16}" pathLength="1"/>
+            <path class="tk-arrowhead" d="M${AX1 - 26} ${Y1 - 11} L${AX1} ${Y1} L${AX1 - 26} ${Y1 + 11}" pathLength="1"/>
+            <path class="tk-sleep" d="M${AX0} ${Y1} C ${AX0 + 300} ${Y1 - 116}, ${AX1 - 300} ${Y1 - 116}, ${AX1} ${Y1}" pathLength="1"/>
+            <text class="tk-zbub" x="${(AX0 + AX1) / 2}" y="${Y1 - 92}">${L1.bubble}</text>
+            <text class="tk-z" x="${AX0 + 190}" y="${Y1 - 38}">z</text>
+            <text class="tk-z" x="${AX0 + 246}" y="${Y1 - 62}">z</text>
+            <text class="tk-z" x="${AX0 + 304}" y="${Y1 - 86}">z</text>
+            <circle class="tk-ring" cx="${AX1}" cy="${Y1}" r="0"/>
+            <circle class="tk-bell" cx="${AX1}" cy="${Y1}" r="0"/>
+            <text class="tk-end tk-end1" x="${AX1}" y="${Y1 + 58}">${L1.end}</text>
+          </g>
+          <g class="tk-l2">
+            <text class="tk-tag" x="20" y="${Y2 - 68}">${L2.tag}</text>
+            <text class="tk-title" x="20" y="${Y2 - 26}">${L2.title}</text>
+            <text class="tk-code" x="20" y="${Y2 + 22}">${L2.code}</text>
+            <text class="tk-cnt tk-ms" x="20" y="${Y2 + 76}"></text>
+            <text class="tk-cnt tk-look" x="20" y="${Y2 + 110}"></text>
+            <path class="tk-axis tk-axis2" d="M${AX0} ${Y2} H${AX1 - 16}" pathLength="1"/>
+            <path class="tk-arrowhead tk-arrowhead2" d="M${AX1 - 26} ${Y2 - 11} L${AX1} ${Y2} L${AX1 - 26} ${Y2 + 11}" pathLength="1"/>
+            ${ticks}
+            ${marks}
+            <circle class="tk-ring tk-ring2" cx="${AX1}" cy="${Y2}" r="0"/>
+            <line class="tk-headline" x1="${AX0}" y1="${Y2 - 36}" x2="${AX0}" y2="${Y2 + 24}"/>
+            <circle class="tk-headdot" cx="${AX0}" cy="${Y2}" r="11"/>
+            <text class="tk-end tk-end2" x="${AX1}" y="${Y2 + 104}">${L2.end}</text>
+          </g>
+        </svg>
+        <div class="tk-chips">${chips.map(c => `<span class="tk-chip">${c}</span>`).join('')}</div>
+        <div class="tk-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s);
+      const head = q('.tk-head'), foot = q('.tk-foot');
+      const l1 = q('.tk-l1'), l2 = q('.tk-l2');
+      const sleep = q('.tk-sleep'), zs = [...el.querySelectorAll('.tk-z')];
+      const bell = q('.tk-bell'), ring = q('.tk-l1 .tk-ring'), ring2 = q('.tk-ring2');
+      const end1 = q('.tk-end1'), end2 = q('.tk-end2');
+      const axis1 = q('.tk-l1 .tk-axis'), ah1 = q('.tk-l1 .tk-arrowhead');
+      const axis2 = q('.tk-axis2'), ah2 = q('.tk-arrowhead2');
+      const tickEls = [...el.querySelectorAll('.tk-tick')];
+      const tickBig = i => (i % 10 === 0 || i === NT);
+      const phLine = q('.tk-headline'), phDot = q('.tk-headdot');
+      const msEl = q('.tk-ms'), lookEl = q('.tk-look');
+      const chipsEls = [...el.querySelectorAll('.tk-chip')];
+      const T0 = 1.25, SWEEP = 4.2, PAUSE = .9, CYC = SWEEP + PAUSE;
+      return {
+        el, update(l) {
+          const hq = eo(l, 0, .55);
+          head.style.opacity = hq.toFixed(3);
+          head.style.transform = `translateY(${((1 - hq) * 16).toFixed(1)}px)`;
+          l1.style.opacity = eo(l, .25, .6).toFixed(3);
+          l2.style.opacity = eo(l, .7, .6).toFixed(3);
+          axis1.style.strokeDashoffset = (1 - ei(l, .35, .6)).toFixed(3);
+          ah1.style.strokeDashoffset = (1 - clamp01((l - .85) / .25)).toFixed(3);
+          axis2.style.strokeDashoffset = (1 - ei(l, .8, .6)).toFixed(3);
+          ah2.style.strokeDashoffset = (1 - clamp01((l - 1.3) / .25)).toFixed(3);
+
+          /* 第 1 课：一条大弧线睡到底，zzz 循环往上飘，到点闹钟响一下 */
+          sleep.style.strokeDashoffset = (1 - ei(l, .55, 1.15)).toFixed(3);
+          const sleepOn = eo(l, 1.4, .5);
+          zs.forEach((z, k) => {
+            const cyc = frac(l * .52 + k / 3);
+            z.setAttribute('y', (Y1 - 30 - cyc * 44).toFixed(1));
+            z.style.opacity = (sleepOn * (0.15 + 0.6 * Math.sin(Math.PI * cyc))).toFixed(3);
+          });
+          const bellOn = eo(l, 1.6, .3);
+          bell.setAttribute('r', (8 * bellOn).toFixed(2));
+          if (l > 1.6) {
+            const tp = frac((l - 1.6) / 1.15);
+            ring.setAttribute('r', (10 + 26 * tp).toFixed(1));
+            ring.style.opacity = (.55 * (1 - tp) * bellOn).toFixed(3);
+          } else ring.style.opacity = '0';
+          end1.style.opacity = eo(l, 1.75, .5).toFixed(3);
+
+          /* 第 2 课：播放头一遍遍扫过 0 → 3.5 秒，每 0.1 秒点亮一格 */
+          const cyc = l - T0;
+          let p = 0, m = 0;
+          if (cyc > 0) { m = cyc % CYC; p = clamp01(m / SWEEP); }
+          const paused = cyc > 0 && m > SWEEP;
+          const px = tx(p * NT);
+          const showPh = eo(l, T0 - .2, .35);
+          phLine.style.opacity = showPh.toFixed(3);
+          phDot.style.opacity = showPh.toFixed(3);
+          phLine.setAttribute('x1', px.toFixed(1)); phLine.setAttribute('x2', px.toFixed(1));
+          phDot.setAttribute('cx', px.toFixed(1));
+          const lit = Math.round(p * NT);
+          tickEls.forEach((t, i) => {
+            const on = cyc > 0 && i <= lit;
+            t.classList.toggle('on', on);
+            const since = (p * NT - i) * (SWEEP / NT);
+            const popq = on ? clamp01(1 - since / .3) : 0;
+            const h = (tickBig(i) ? 15 : 9) + popq * 6;
+            t.setAttribute('y1', (Y2 - h).toFixed(1));
+            t.setAttribute('y2', (Y2 + h).toFixed(1));
+          });
+          const nLook = Math.round(p * NT);
+          msEl.textContent = l > T0 - .1 ? `现在：${nLook * 100} 毫秒` : '';
+          lookEl.textContent = l > T0 - .1 ? `看过按钮：${nLook} 次` : '';
+          if (paused) {
+            const tp = frac((m - SWEEP) / PAUSE);
+            ring2.setAttribute('r', (12 + 30 * tp).toFixed(1));
+            ring2.style.opacity = (.55 * (1 - tp)).toFixed(3);
+            end2.style.opacity = clamp01((m - SWEEP) / .22).toFixed(3);
+          } else {
+            ring2.style.opacity = '0';
+            end2.style.opacity = '0';
+          }
+          chipsEls.forEach((c, i) => {
+            const cp = eo(l, 2.2 + i * .3, .6);
+            c.style.opacity = cp.toFixed(3);
+            c.style.transform = `translateY(${((1 - cp) * 10).toFixed(1)}px)`;
+          });
+          foot.style.opacity = eo(l, 2.9, .7).toFixed(3);
+        }
+      };
+    },
+
+    /* 23 三个小帮手：三张卡 + 手绘 SVG 线稿描边生长（pathLength=1 → stroke-dashoffset 1→0） */
+    helpers(p_) {
+      const ICONS = {
+        whistle: `
+          <path d="M12 46 h42 v-14 h18 a10 10 0 0 1 10 10 v14 a18 18 0 0 1 -18 18 h-34 a16 16 0 0 1 -16 -16 Z"/>
+          <circle cx="56" cy="58" r="7"/>
+          <path d="M76 18 q12 5 16 16"/>
+          <path d="M69 24 q8 4 10 11"/>`,
+        camera: `
+          <rect x="10" y="32" width="80" height="50" rx="12"/>
+          <path d="M32 32 l8 -12 h20 l8 12"/>
+          <circle cx="50" cy="57" r="16"/>
+          <circle cx="50" cy="57" r="5.5"/>
+          <line x1="74" y1="44" x2="82" y2="44"/>`,
+        library: `
+          <path d="M22 24 h30 v58 h-30 a6 6 0 0 1 -6 -6 v-46 a6 6 0 0 1 6 -6 Z"/>
+          <line x1="30" y1="38" x2="46" y2="38"/>
+          <line x1="30" y1="50" x2="46" y2="50"/>
+          <rect x="54" y="30" width="36" height="46" rx="7"/>
+          <path d="M65 44 l14 9 l-14 9 Z"/>`
+      };
+      const COLORS = ['var(--blue)', 'var(--teal)', 'var(--red)'];
+      const cards = p_.cards || [];
+      const el = mk('div', 'hp', `
+        <div class="hp-head">${p_.head || ''}</div>
+        <div class="hp-sub">${p_.sub || ''}</div>
+        <div class="hp-cards">
+          ${cards.map((c, i) => `
+            <div class="hp-card" style="--hp-c:${COLORS[i % COLORS.length]}">
+              <div class="hp-top"><span class="hp-n">${c.n || (i + 1)}</span><span class="hp-name">${c.name || ''}</span></div>
+              <div class="hp-ico"><svg class="hp-svg" viewBox="0 0 100 100" fill="none" stroke="currentColor"
+                stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">${ICONS[c.icon] || ''}</svg></div>
+              <div class="hp-what">${c.what || ''}</div>
+              <div class="hp-like">${c.like || ''}</div>
+            </div>`).join('')}
+        </div>
+        <div class="hp-foot">${p_.foot || ''}</div>`);
+      el.querySelectorAll('.hp-svg path, .hp-svg circle, .hp-svg rect, .hp-svg line')
+        .forEach(n => n.setAttribute('pathLength', '1'));
+      const head = el.querySelector('.hp-head'), sub = el.querySelector('.hp-sub'), foot = el.querySelector('.hp-foot');
+      const cardEls = [...el.querySelectorAll('.hp-card')];
+      const svgs = [...el.querySelectorAll('.hp-svg')];
+      const C0 = .45, CSTEP = .55, D0 = 1.55, DSTEP = 1.15, WAVE = 4.2, W0 = 4.9;
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          sub.style.opacity = eo(l, .2, .6).toFixed(3);
+          const waveIdx = l > W0 ? Math.floor(frac((l - W0) / WAVE) * cardEls.length) : -1;
+          cardEls.forEach((c, i) => {
+            pop(c, eo(l, C0 + i * CSTEP, .65), .92);
+            const on = i === waveIdx;
+            if (on) c.style.transform = 'scale(1.035)';
+            c.classList.toggle('on', on);
+            const dq = ei(l, D0 + i * DSTEP, 1.0);
+            svgs[i].style.strokeDashoffset = (1 - dq).toFixed(3);
+            const amb = l > D0 + i * DSTEP + 1.0 ? 1 + .045 * Math.sin(l * 2.1 + i * 1.4) : 1;
+            svgs[i].style.transform = `scale(${amb.toFixed(4)})`;
+          });
+          foot.style.opacity = eo(l, W0 - .4, .7).toFixed(3);
+        }
+      };
+    },
+
+    /* 24 主循环四站：跑道形环路 + 流动虚线（stroke-dashoffset）+ 小圆点沿线跑 */
+    loopmap(p_) {
+      const st = (p_.stations || []).slice(0, 4);
+      const XL = 200, XR = 1400, YT = 168, YB = 452, R = (YB - YT) / 2;
+      const ARC = Math.PI * R, TOP = XR - XL, TOT = 2 * TOP + 2 * ARC;
+      const trackD = `M${XL} ${YT} H${XR} A${R} ${R} 0 0 1 ${XR} ${YB} H${XL} A${R} ${R} 0 0 1 ${XL} ${YT} Z`;
+      const CX = [530, 1070, 1070, 530], CY = [YT, YT, YB, YB];
+      const S = [CX[0] - XL, CX[1] - XL,
+                 TOP + ARC + (XR - CX[2]), TOP + ARC + (XR - CX[3])];
+      const posAt = s => {
+        s = ((s % TOT) + TOT) % TOT;
+        if (s <= TOP) return [XL + s, YT];
+        s -= TOP;
+        if (s <= ARC) { const a = s / R; return [XR + R * Math.sin(a), YT + R - R * Math.cos(a)]; }
+        s -= ARC;
+        if (s <= TOP) return [XR - s, YB];
+        s -= TOP;
+        const a = s / R; return [XL - R * Math.sin(a), YB - R + R * Math.cos(a)];
+      };
+      const el = mk('div', 'lm', `
+        <div class="lm-head">${p_.head || ''}</div>
+        <svg class="lm-svg" viewBox="0 0 1600 620">
+          <path class="lm-base" d="${trackD}"/>
+          <path class="lm-draw" d="${trackD}" pathLength="1"/>
+          <path class="lm-flow" d="${trackD}"/>
+          ${st.map((n, i) => `
+            <g class="lm-st" data-i="${i}">
+              <rect x="${CX[i] - 180}" y="${CY[i] - 58}" width="360" height="116" rx="24"/>
+              <text class="lm-t" x="${CX[i]}" y="${CY[i] - 4}">${n.t || ''}</text>
+              <text class="lm-s" x="${CX[i]}" y="${CY[i] + 34}">${n.s || ''}</text>
+            </g>`).join('')}
+          <circle class="lm-dot" cx="0" cy="0" r="15" opacity="0"/>
+        </svg>
+        <div class="lm-foot">${p_.foot || ''}</div>`);
+      const head = el.querySelector('.lm-head'), foot = el.querySelector('.lm-foot');
+      const draw = el.querySelector('.lm-draw'), flow = el.querySelector('.lm-flow');
+      const dot = el.querySelector('.lm-dot');
+      const stEls = [...el.querySelectorAll('.lm-st')];
+      const T0 = 1.35, LAP = 3.4;
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          draw.style.strokeDashoffset = (1 - ei(l, .25, .9)).toFixed(3);
+          flow.style.opacity = eo(l, .9, .5).toFixed(3);
+          flow.style.strokeDashoffset = (-(l * 70) % 36).toFixed(1);
+          stEls.forEach((g, i) => {
+            const pr = eo(l, .55 + i * .28, .6);
+            g.style.opacity = pr.toFixed(3);
+            g.style.transform = `translateY(${((1 - pr) * 18).toFixed(1)}px)`;
+          });
+          foot.style.opacity = eo(l, 2.2, .7).toFixed(3);
+          if (l < T0) {
+            dot.style.opacity = '0';
+            stEls.forEach(g => g.classList.remove('on'));
+            return;
+          }
+          const s = ((l - T0) / LAP % 1) * TOT;
+          const xy = posAt(s);
+          dot.setAttribute('cx', xy[0].toFixed(1));
+          dot.setAttribute('cy', xy[1].toFixed(1));
+          dot.style.opacity = eo(l, T0, .3).toFixed(3);
+          stEls.forEach((g, i) => {
+            let d = Math.abs(s - S[i]);
+            d = Math.min(d, TOT - d);
+            g.classList.toggle('on', d < 180);
+          });
         }
       };
     },

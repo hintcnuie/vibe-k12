@@ -169,8 +169,8 @@ vibe-k12/
 | `out/alphapi/douyin/alphapi-douyin.mp4` | 同上的抖音竖版（1080×1920 · 9:16 · 上半卡片放横版画面 + 下半 84px 大字幕 · 同一配音同一时间轴 · `templates/player-v.html` 逐帧渲染） | 327.9s | `content/alphapi.json` |
 | `out/alphapi2/alphapi2.mp4` | 让 25 颗小灯说出 HELLO：AlphaPi Zero 第 1 课（第二期 · 横版 16:9 · B站 · 20 屏 84 句 · 点阵 = 一张格子图 / 滚字像小火车 / 九行 hello_only_c3.py 逐句拆 / 三步送进板子（插线·找门牌号·一条命令）/ WROTE 307 回执 / deploy_c3.py 四步（Ctrl-C 三连·raw paste·写 main.py·reset）/ 同步与异步 / 3.5 秒是试出来的 / 改一个字再送 / 三条排查 · girl_ertong_mengmengbaobei + boy_hero（第 2 版换女声、台词改成口语，第 3 版男声台词也口语化）· 沿用 `code` 模板，新增 `figure` 位图插画用法） | 378.6s | `content/alphapi2.json` |
 | `out/alphapi2/douyin/alphapi2-douyin.mp4` | 同上的抖音竖版（1080×1920 · 9:16 · 18 屏小标题 · 音轨取横版 alphapi2.mp4 · 栏目名 `vibe-k12 · AlphaPi 第 1 课` · 投稿清单 `docs/alphapi2-douyin-publish.md`） | 378.6s | `content/alphapi2.json` |
-| `out/alphapi3/alphapi3.mp4` | 按一下按钮，它就说话：AlphaPi Zero 第 2 课（第三期 · 横版 16:9 · B站 · 18 屏 72 句 · 板子三件零件：灯照旧滚字 / 按一下按钮就能发出声音 / 喇叭第一次开口 · 九行 hello_only_c3.py → 十七行 hello_keys_c3.py（多出八行全在管按钮）· 配对表 A/B/C → A.dat/B.dat/C.dat · led_show_string_async 派活不站着等 · 每 0.1 秒拍一张按键照片，两张一比只认 0→1 的上升沿（按住只响一次）· 门铃与三根手指 GPIO 10/1/3 · 声音卡片：TTS 念一声 → 24k/16bit WAV → 22050 格/8 位/46 字节标签，音量拉长 1.82 倍，C 收听两遍「西」中间停 0.15s · 送进还是那三步，只换文件名 · 真踩过的坑：循环里问小助手问多了板子睡着 → 改成直读 GPIO · 三件事同时发生（眼睛写字/手指听门铃/嘴巴说话）· girl_ertong_mengmengbaobei + boy_hero，沿用 `figure` 位图插画与 `table`/`flow` 模板） | 311.1s | `content/alphapi3.json` |
-| `out/alphapi3/douyin/alphapi3-douyin.mp4` | 同上的抖音竖版（1080×1920 · 9:16 · 18 屏小标题 · 音轨取横版 alphapi3.mp4 · 栏目名 `vibe-k12 · AlphaPi 第 2 课` · 投稿清单 `docs/alphapi3-douyin-publish.md`） | 311.1s | `content/alphapi3.json` |
+| `out/alphapi3/alphapi3.mp4` | 按一下按钮，它就说话：AlphaPi Zero 第 2 课（第三期 · 横版 16:9 · B站 · 22 屏 94 句 · 板子三件零件：灯照旧滚字 / 按一下按钮就能发出声音 / 喇叭第一次开口 · 九行 hello_only_c3.py → 十七行 hello_keys_c3.py（多出八行全在管按钮）· 配对表 A/B/C → A.dat/B.dat/C.dat · led_show_string_async 派活不站着等 · 每 0.1 秒拍一张按键照片，只认 0→1 的上升沿 · 门铃与三根手指 GPIO 10/1/3 · 声音卡片：TTS 念一声（音色 news_f）→ 24k/16bit WAV → 22050 格/8 位/46 字节标签，音量拉长 1.82 倍，C 收听两遍「西」中间停 0.15s · 送进还是那三步，只换文件名 · 真踩过的坑：循环里问小助手问多了板子睡着 → 改成直读 GPIO · 三件事同时发生 · v2 按文档 2.1 增补 4 屏：13 行 vs 63 行清单变长（`growth`）/ 这 3.5 秒怎么等（`tickclock`）/ 多了 3 个小帮手（`helpers`）/ 主循环四个站（`loopmap`）；并升级 `statement` 笔刷下划线、`flow` SVG 箭头+流动光点、`figure` 四角取景角标 · girl_ertong_mengmengbaobei + boy_hero） | 416.2s | `content/alphapi3.json` |
+| `out/alphapi3/douyin/alphapi3-douyin.mp4` | 同上的抖音竖版（1080×1920 · 9:16 · 22 屏小标题 · 音轨取横版 alphapi3.mp4 · 栏目名 `vibe-k12 · AlphaPi 第 2 课` · 投稿清单 `docs/alphapi3-douyin-publish.md`） | 416.2s | `content/alphapi3.json` |
 | `out/python4/python4.mp4` | 两行代码，就能打招呼：四年级 Python 第 1–2 课（横版 16:9 · B站 · 23 屏 92 句 1350 字 · 纯软件无实物 · C++ vs Python 对照（`#include <iostream>`/main/分号 vs 两行）· print 三个秘密 · 文字乘法 · input 拿回文字 → int 拆箱 · 变量不写类型 · 命名规矩 · f-string 自我介绍 · 打招呼机器人 · 第 1 课三句话卡 · 五个符号（`/` 得 3.5、`//` 得 3、`%` 取余、`**` 乘方）· 2.0 与奇偶 · 没有 i++ 只有 `+= 1` · 类型转换三兄弟（int(3.9)=3、int("3.5") 报错先 float）· 注释 · 猜数字计算器 + 时间换算器 · 小结卡 · 预告 if · girl_ertong_mengmengbaobei + boy_hero，`compare` 模板 items 不转义需手写 `&lt;`） | 374.7s | `content/python4.json` |
 | `out/py34/py34.mp4` | 会挑路，也会绕圈：四年级 Python 第 3–4 课（横版 16:9 · B站 · 23 屏 92 句 1255 字 · True/False 首字母大写 · 比较答真或假 · `=` 装箱 `==` 比较 · 连续比较三明治 · and/or/not 对照 · 冒号+四格缩进 · IndentationError 与 else 不带条件 · elif 五档 · while 三要素 · 死循环与 Ctrl+C · while True+break 密码锁 · continue 与更新顺序 · 密码是文字要带引号 · 倒计时火箭 · 累加器计数器 · break/continue 对照 · 折纸比珠峰 · girl_ertong_mengmengbaobei + boy_hero） | 360.0s | `content/py34.json` |
 | `out/py56/py56.mp4` | 它自己会数数：四年级 Python 第 5–6 课（横版 16:9 · B站 · 23 屏 92 句 1206 字 · while 自己数 / for 像发牌机 · range(5) 与包头不包尾 · C++ 三段式 vs 一个 range · 步长与倒序 · 终点要加一 · for 遍历字符串 · for/while 什么时候用谁 · 星星塔 · 1 加到 100 · 第 5 课四句话卡 · break 与 continue · 九九乘法表嵌套循环 · 内层 break 只跳内层 · 计数与标记两个罐子 · 幸运数字 · 鸡兔同笼 · 三个罐子对照 · 第 6 课四句话卡 · 预告列表 · 封面插图沿用 `assets/py56/images/py-art.png` → 剧本里写 `assets/images/py-art.png`，girl_ertong_mengmengbaobei + boy_hero） | 358.0s | `content/py56.json` |
@@ -270,7 +270,7 @@ cd vibe-k12
 | `seasons_pie` | 大圆切成四块披萨扇形，逐块旋转生长，末块描红弧 | `head` `items[{t,s}]` `active` |
 | `seasons` | 四个圆环并列（早期版，保留兼容） | `items[{t,s}]` `active` |
 | `terms_circle` | 黄道圆盘：圆环 → 十字四分 → 12 月辐条 → 24 节气辐条逐条生长，24 个节气名按黄经落位，二分二至（春分/夏至/秋分/冬至）描红；`focus` 指到某个节气时，那一块扇形从圆心长出来并呼吸，标签放大描红加光环，其余节气压暗 | `head` `focus` |
-| `statement` | 两行大字陈述 + 脚注 | `lines[]` `foot` |
+| `statement` | 两行大字陈述 + SVG 笔刷下划线（`stroke-dashoffset` 描出来）+ 脚注；`theme-kids` 额外显示几枚缓慢浮动的小圆点装饰 | `lines[]` `foot` |
 | `bigchar` | 超大单字 + 拼音 + 释义 + 对照条目 | `char` `pinyin` `gloss` `pairs[{k,v}]` |
 | `quote` | 竖排引文 + 出处；`lines[]` 每列为一句（≤7 字防自动折列），`font` 可覆盖竖排字号；`mode:"h"` 改横排童谣体（长句子、多行歌词用它，避免竖排顶到装饰线） | `lines[]` `source` `font` `mode` |
 | `compare` | 左右两栏对比 | `left{title,items[]}` `right{...}` |
@@ -286,12 +286,17 @@ cd vibe-k12
 | `glyph` | 字形演变：朝代标签 + 白卡内字形 + 注释条目；线稿收在 `GLYPHS` 表，也可用 `img` 挂真实拓片/字形图（横版左图右注，竖版上下排布） | `era` `img` 或 `glyph`(`kaishu`/`jiagu`/`jinwen`/`xiaozhuan`/`xuejiagu`/`xuejinwen`/`xuexiaozhuan`/`zhaoxiaozhuan`) `char` `pinyin` `tone` `notes[]` `snow` `anim`(`catch`/`crack`) |
 | `card` | 结尾知识卡（定格收藏）：序号条目 + 脚注 | `title` `items[]` `foot` |
 | `magnet` | 电磁铁演示：电池 + 开关 + 线圈铁芯，前半段通电吸起回形针、后半段断电掉落，状态徽章随时间切换 | `title` |
-| `figure` | 附件原图展示位：左图（白衬纸 + 投影 + 极慢推近）右文（小题 + 大标题 + 圆点条目 + 图注），给文物/画像/拓片这类"必须用真图"的素材 | `img` `kicker` `title` `lines[]` `cap` `wide` |
+| `figure` | 附件原图展示位：左图（白衬纸 + 投影 + 极慢推近 + 四角 SVG 取景角标逐段描出）右文（小题 + 大标题 + 圆点条目 + 图注），给文物/画像/拓片这类"必须用真图"的素材 | `img` `kicker` `title` `lines[]` `cap` `wide` |
 | `plum` | 九九消寒图动画：九朵梅 × 九瓣 = 81 瓣，按天数一瓣一瓣染红（右下角可挂原图对照），同时跑「第 N 天」计数与进度条 | `head` `note` `done` `ref` |
 | `outro` | 结尾三行 + 落款印章 | `lines[]` `tag` |
-| `flow` | 流程图：一串节点带箭头逐段长出（`dir:"td"` 改纵向），可挂简笔画图标与脚注 | `head` `dir` `nodes[{t,s,icon}]` `links[]` `note` |
+| `flow` | 流程图：一串节点带箭头逐段长出（`dir:"td"` 改纵向），箭头是 SVG 路径（线 + 箭头描边生长，画完沿线跑一颗小红点），可挂简笔画图标与脚注 | `head` `dir` `nodes[{t,s,icon}]` `links[]` `note` |
 | `tilt` | 加速度计演示：板子按场景时间分四段（平放 → 摇 → 倾斜 → 翻面），右侧 x/y/z/合量实时数字，合量越界变红 | `title` `note` |
 | `code` | 代码卡片：文件条（三色圆点 + 文件名 + 语言标签）+ 行号 + 等宽代码；`lines[].k` 给行上色（`c` 注释灰、`k` 关键字蓝），`lines[].hl` 该行从第 70px 起擦入一条黄色高亮条（避开行号）。`fs` 调字号（10 行用 33、5 行用 40），`w` 调卡片宽（默认 1320） | `file` `tag` `lines[{t,k,hl}]` `note` `fs` `w` |
+| `growth` | 两份文件行数对比：左右白卡，13 行 vs 63 行代码条用 SVG 直线逐行描边长出（旧 13 行浅蓝灰、新增 50 行主题蓝），行数计数滚动，右侧括号描出三组标注，建完后一道柔光扫过新增区 | `head` `left{tag,file,rows,stat,note}` `right{tag,file,rows,base,stat,note}` `extra[]` `foot` |
+| `tickclock` | 两条时间轴对比「怎么等」：上道一条大弧线睡到底 + zzz 上飘 + 闹钟响；下道 35 格刻度（每 0.1 秒）被播放头循环扫亮、实时毫秒/次数读数，到 3500 毫秒提示「喊滚一圈」 | `head` `lane1{tag,title,code,bubble,end}` `lane2{tag,title,code,end}` `chips[]` `foot` |
+| `helpers` | 三个「小帮手」并排卡：序号徽章 + 内联 SVG 线稿图标逐笔描边画出（哨子 / 相机 / 图书卡，`pathLength=1` + `stroke-dashoffset`），随后三卡按节奏轮播高亮 | `head` `sub` `cards[{n,name,icon,what,like}]` `foot` |
+| `loopmap` | 主循环「跑道」：体育场形环形轨道，流动虚线绕圈，一颗小圆点沿路径循环奔跑，靠近哪个站点哪站就高亮 | `head` `stations[{t,s}] ×4` `foot` |
+
 
 要加新模板：在 `templates/scenes.js` 里加一个函数，返回 `{el, update(local,dur)}`，
 并在 `style.css` 加样式。**update 必须是纯函数**——给定时间 t 画面状态唯一确定，
@@ -308,6 +313,7 @@ cd vibe-k12
 - `player.html` 读 `meta`：`theme` → `body.theme-kids`（亮色板），`height > width` → `body.portrait`。
 - 所有竖版差异都写在 `style.css` 末尾的 `body.portrait ...` 覆盖里：字号放大、`compare` 改竖排两卡、`formula` 改上下两行、`ratio` 放大画布，横版数值一律不动。
 - **坑**：`scenes.js` 在 player 注入 class 之前就已执行，模板里判断方向必须用 `isPortrait()`（调用时再读 class），不能在模块顶层存常量。
+- **坑**：`player-v.html` 的内联 `<style>` 在 `style.css` 之后生效，舞台外框类名若和模板根类名重名会直接盖掉模板样式。原先把外框叫 `.card`，把 `card` 小结模板的根节点盖成了 1080×608 的裁切框（竖版小结屏左侧被切）——已改名 `.vcard`；以后竖版外框别用 `.card / .label / .cap / .foot`。
 - 模板硬编码 1920×1080 坐标系的（`motion`、`meet`）在 1080 宽画幅下会溢出；`meet` 已按 1080×1440 重写，`motion` 目前仍是横版专用。
 
 童趣主题色板（`theme-kids`）：天空蓝底 `#EDF7FF` + 四角暖黄/薄荷/天蓝/珊瑚色光斑 + 圆点网格；
@@ -411,6 +417,13 @@ renderer: ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630)
 
 **注意**：`filter: blur/glow` 这类逐帧重算的滤镜比 3D 还贵，现有模板刻意没用；
 `transform/opacity/clip-path` 是合成层操作，几乎免费。
+
+**SVG 原生动画的写法（第三期 v2 定的，新模板照此办）**：一份 SVG 模板只把会动的量做成参数——
+`stroke-dasharray:1` + `pathLength="1"` 配 `stroke-dashoffset: 1→0` 做描边生长；改 `d`/`cx`/`cy`/`r`/`x`/`y` 属性做位移、沿线跑点和脉冲；
+`transform: scale/translate` + `opacity` 做浮现；`viewBox` 或整块 `svg` 的 `scale` 做推近。时间只能是 `local` 的纯函数（循环用 `frac(t/周期)`），
+才能任意跳帧重渲。示例：`growth` 行条生长 + 计数、`tickclock` 刻度点亮、`helpers` 图标描边、`loopmap` 小圆点绕圈、
+`statement` 笔刷下划线、`flow` SVG 箭头 + 流动光点、`figure` 四角取景角标。
+**坑**：SVG 元素上的 `opacity` 写在 CSS 里会盖过 `setAttribute('opacity')`，动透明度要用 `el.style.opacity`。
 
 ### 5. 性能预算与双显卡实测
 
