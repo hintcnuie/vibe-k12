@@ -6,7 +6,7 @@
 会缺胳膊少腿。规则：文字与主图形只放 .safe 容器（x 240–1680），背景可满幅。
 
 用法：
-    .venv/bin/python tools/make_cover.py            # 输出 out/dongzhi/cover-dial.png + cover-plum.png
+    ~/miniconda3/envs/vibe12/bin/python tools/make_cover.py            # 输出 out/dongzhi/cover-dial.png + cover-plum.png
 自检（一定要做）：
     ffmpeg -i out/dongzhi/cover-dial.png -vf crop=1440:1080:240:0 /tmp/c43.png
     ffmpeg -i /tmp/c43.png -vf scale=520:-1 /tmp/c43s.png     # 520 宽近似站内缩略图

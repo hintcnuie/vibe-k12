@@ -5,7 +5,7 @@
 没有 width/height，Chromium 里按 <img> 引用时内在尺寸为 0，画面上只剩一张小白纸
 （不报错，最容易漏）。栅格成固定像素的 PNG 后，尺寸稳定。
 
-用法：.venv/bin/python tools/raster_svg.py <in.svg> <out.png> <w> <h>
+用法：~/miniconda3/envs/vibe12/bin/python tools/raster_svg.py <in.svg> <out.png> <w> <h>
 """
 import sys
 from pathlib import Path

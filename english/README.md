@@ -115,10 +115,10 @@ cd english/unit5-weather
 ./make.sh                 # 网关配音 + 渲染 + 出片 → out/unit5-weather.mp4
 
 # 只验管线（不通网关也行，需已有 build/audio.json）
-LIMIT=4 .venv/bin/python build_book.py
+LIMIT=4 ~/miniconda3/envs/vibe12/bin/python build_book.py
 ```
 
-依赖：仓库根 `.venv`（Playwright + Chromium）、ffmpeg。
+依赖：conda 环境 `vibe12`（Playwright + Chromium，见根 README「安装」）、ffmpeg。
 
 ## 下一期待办
 

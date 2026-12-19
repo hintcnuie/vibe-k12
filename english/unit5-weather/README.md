@@ -25,7 +25,7 @@
 ```bash
 cd english/unit5-weather
 ./make.sh                      # 网关配音 → 渲染 → 出片
-LIMIT=4 .venv/bin/python build_book.py   # 只验管线，不出整片
+LIMIT=4 ~/miniconda3/envs/vibe12/bin/python build_book.py   # 只验管线，不出整片
 ```
 
 `make.sh` 里两步：`synth.py`（POST 到 TTS Gateway，写 `build/audio/*.wav` 与 `build/audio.json`）→

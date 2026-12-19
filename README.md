@@ -12,11 +12,16 @@
 
 依赖：Python 3.10+、ffmpeg、Playwright 的 Chromium。
 
+**环境约定（重要）**：本机装了 conda，每个项目单独建一个 conda 环境、在里面装依赖和跑脚本——**绝不往 conda `base` 里装包，也不要用系统 Python 直接装**。本项目固定用 conda 环境 `vibe12`（Python 3.12）：
+
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/playwright install chromium   # 已有浏览器可跳过
+conda create -n vibe12 python=3.12 -y        # 首次
+conda activate vibe12
+pip install -r requirements.txt
+playwright install chromium                  # 已有浏览器可跳过
 ```
+
+下文命令里的 `~/miniconda3/envs/vibe12/bin/python` 就是 `vibe12` 环境的 Python（等价于先 `conda activate vibe12` 再敲 `python`），不激活也能直接跑；工程里原先的 `.venv` 已废弃删除。
 
 `render.py` 会自动在 `~/Library/Caches/ms-playwright` 下找 Chromium，
 也可用环境变量 `VK12_CHROMIUM` 指定路径。
@@ -142,7 +147,7 @@ vibe-k12/
 │   ├── lucheng-lesson.md  # 课本梳理 + 讲稿 + 易错点
 │   ├── storyboard.md      # 立冬分镜
 │   └── alphapi-storyboard.md  # AlphaPi 分期分镜（17 屏，从 content/alphapi.json 生成）
-└── .venv               # 项目环境
+└── requirements.txt    # 依赖清单（装在 conda 环境 vibe12 里，不用 .venv）
 ```
 
 ## 已有成片
@@ -191,22 +196,22 @@ vibe-k12/
 cd vibe-k12
 
 # 整片
-.venv/bin/python engine/build.py content/lidong.json
+~/miniconda3/envs/vibe12/bin/python engine/build.py content/lidong.json
 
 # 整片，帧用 JPEG 存（默认，比 PNG 快 3.5 倍，画质实测 PSNR 52.6dB）
-.venv/bin/python engine/build.py content/lidong.json --fmt jpg
+~/miniconda3/envs/vibe12/bin/python engine/build.py content/lidong.json --fmt jpg
 
 # 不请求独显（A/B 对比用）
-.venv/bin/python engine/build.py content/lidong.json --no-dgpu
+~/miniconda3/envs/vibe12/bin/python engine/build.py content/lidong.json --no-dgpu
 
 # 先渲 20 秒试片（改版式时用这个，别整片跑）
-.venv/bin/python engine/build.py content/lidong.json --clip 20
+~/miniconda3/envs/vibe12/bin/python engine/build.py content/lidong.json --clip 20
 
 # 只重渲画面（配音已生成过）
-.venv/bin/python engine/build.py content/lidong.json --skip-tts
+~/miniconda3/envs/vibe12/bin/python engine/build.py content/lidong.json --skip-tts
 
 # 只看某几个时间点的版式
-.venv/bin/python engine/snap.py out/lidong 12 30 46 63
+~/miniconda3/envs/vibe12/bin/python engine/snap.py out/lidong 12 30 46 63
 ```
 
 产物在 `out/<id>/`：`<id>.mp4`、`mix.wav`、`frames/`、`timeline.json`、`sheet.jpg`（联系表）。
@@ -236,7 +241,7 @@ cd vibe-k12
 - 不写 `narration` 时用 `dur` 指定固定秒数。
 - 换配音引擎：`"engine": "index"`（克隆童声，见下）或 `"engine": "kokoro"`，`name` 改成对应音色。
 - **配图放哪**：剧本里写 `"art": "assets/images/board-front.jpg"` 只是网页里的相对路径，真正能把图带进 `out/` 的只有 `assets/<meta.id>/` 这一个目录（build 会整目录拷到 `out/<id>/assets/`）。所以图要放 `assets/alphapi2/images/board-front.jpg`；只放在 `assets/images/` 里，封面上那张图会**静默不显示**（不报错，最容易漏）。
-- **图位（figure）里的 SVG 必须先进 `tools/raster_svg.py` 栅格成 PNG**：`figure` 是 `<img src>`，那种只有 `viewBox`、没写 `width/height` 的导出 SVG 被 `<img>` 引用时内在尺寸是 0，画面上只剩一张白纸、控制台不报错。栅格命令 `.venv/bin/python tools/raster_svg.py 输入.svg 输出.png 960 700`。
+- **图位（figure）里的 SVG 必须先进 `tools/raster_svg.py` 栅格成 PNG**：`figure` 是 `<img src>`，那种只有 `viewBox`、没写 `width/height` 的导出 SVG 被 `<img>` 引用时内在尺寸是 0，画面上只剩一张白纸、控制台不报错。栅格命令 `~/miniconda3/envs/vibe12/bin/python tools/raster_svg.py 输入.svg 输出.png 960 700`。
 - **念法修正**：字幕显示英文/文件名，配音要换读法时给这一句加 `say`（如 `text: "读 main.py。"` + `say: "读 main 点 P Y。"`）。`--skip-tts` 会复用旧 wav，改了 `say` 必须先把那句的 `out/<id>/audio/seg_XX_lY.wav` 删掉再跑，否则读的还是老音。
 - **多音字要拿同音字喂**：IndexTTS 按字默认读音，「九行代码」会把「行」读成 xíng。别在字幕上改字，给那句写 `say` 用同音字「杭」把 háng 送进去（`text: "清单就九行"` + `say: "清单就九杭"`），字幕照旧显示「行」。同理「重/长/觉」这类字也照这个办法。
 
@@ -547,7 +552,7 @@ Mac mini M4 上也装了同一套 `TTS Gateway.app`（IndexTTS 2.5 · mlx int8 �
 
 ```bash
 curl http://127.0.0.1:8080/health          # "ok": true, engines.indextts.loaded
-TTS_BASE=http://127.0.0.1:8080 .venv/bin/python engine/build.py content/alphapi.json
+TTS_BASE=http://127.0.0.1:8080 ~/miniconda3/envs/vibe12/bin/python engine/build.py content/alphapi.json
 ```
 
 **坑**：`engine/tts_index.py` 的默认 `BASE` 指向局域网 `192.168.50.249:8080`（Windows 主机）。
@@ -639,7 +644,7 @@ open("line.wav", "wb").write(wav)
 命令行自检：
 
 ```bash
-.venv/bin/python engine/tts_index.py "大雪是二十四节气中的第二十一个节气" out.wav --voice news_f
+~/miniconda3/envs/vibe12/bin/python engine/tts_index.py "大雪是二十四节气中的第二十一个节气" out.wav --voice news_f
 ```
 
 ### 台词怎么写：停顿、语气、音色（第二期 v3/v4 定下的规矩）
@@ -814,7 +819,7 @@ def raster_to_svg(image_bytes: bytes, engine: str = "tracer") -> str:
 **做法与自检**：`tools/make_cover.py` 用 HTML + Playwright 排 1920×1080，`.safe` 容器写死安全区；出图后必须过两道检查：
 
 ```bash
-.venv/bin/python tools/make_cover.py                       # → out/<slug>/cover-*.png
+~/miniconda3/envs/vibe12/bin/python tools/make_cover.py                       # → out/<slug>/cover-*.png
 ffmpeg -i out/dongzhi/cover-dial.png -vf crop=1440:1080:240:0 /tmp/c43.png   # 模拟 4:3 裁切
 ffmpeg -i /tmp/c43.png -vf scale=520:-1 /tmp/c43s.png                        # 模拟站内缩略图
 ```
@@ -835,16 +840,16 @@ ffmpeg -i /tmp/c43.png -vf scale=520:-1 /tmp/c43s.png                        # �
 - `templates/player-v.html`：画布 1080×1920；`.card`（y 180/高 608）里放 `#stage` 1920×1080，用 `transform:scale(.5625)` 等比缩，不变形也不裁切；`.label` 每屏中文小标题；`.cap` 当前这句台词（top 958 / 宽 880 / 84px，按字数 62→84 自动缩字号，`who` 妹妹粉 `#C0407A`、哥哥蓝 `#17496B`）；`.foot` 底部一行固定说明。顶部栏目名 `.top`、`.foot` 与 `LABELS` 都从 `dyconfig.js` 的 `window.__DY_CFG__` 读（没有就回落第一期内置文案）。
 - `tools/build_douyin.py`：按 slug 运行，拷 `player-v.html`/`style.css`/`scenes.js`/`icons.js`/`timeline.js` 到 `out/<slug>/dy/`，写本期 `dyconfig.js`（`EPISODES[slug]` 里的 `top` + 每屏小标题，条数必须等于 timeline 场景数，不等直接报错），`dy/assets` 软链到 `out/<slug>/assets`，`render_frames(1080,1920,fmt="jpg")` 渲帧，再用 ffmpeg **只取横版的音轨**编竖版（`scale=out_range=tv` + `-crf 19` + yuv420p，否则 jpg 进 x264 会出 `yuvj420p` 全范围）。
 - 音轨来源优先 `out/<slug>/<slug>-nosub.mp4`（横版无字幕母版，`meta.subtitles=false` 出片后改名），**没有 nosub 母版时自动退回 `out/<slug>/<slug>.mp4`**（`alphapi2`/`alphapi3` 就是这样，竖版自带大字幕，横版小字幕缩在卡片里不影响），所以竖版不用重配 TTS。
-- 跑法：`.venv/bin/python tools/build_douyin.py [slug] [clip]`（`slug` 缺省 `alphapi`；带一个数字参数 = 只渲前 N 秒做 QA）。整片 11357 帧约 7 分钟渲染 + 2.5 分钟编码。
+- 跑法：`~/miniconda3/envs/vibe12/bin/python tools/build_douyin.py [slug] [clip]`（`slug` 缺省 `alphapi`；带一个数字参数 = 只渲前 N 秒做 QA）。整片 11357 帧约 7 分钟渲染 + 2.5 分钟编码。
 
 ```
 # 1) 出横版无字幕母版（可选；配音已缓存，几乎瞬时）
 #    content/<slug>.json 临时把 meta.subtitles 设为 false → build → mv out/<slug>/<slug>.mp4 out/<slug>/<slug>-nosub.mp4
 # 2) 出竖版（每期先在 build_douyin.py 的 EPISODES 里补 top 与 LABELS）
-.venv/bin/python tools/build_douyin.py alphapi2
-.venv/bin/python tools/build_douyin.py alphapi3
+~/miniconda3/envs/vibe12/bin/python tools/build_douyin.py alphapi2
+~/miniconda3/envs/vibe12/bin/python tools/build_douyin.py alphapi3
 # 3) 出抖音封面（9:16 与 3:4；封面文案/图片在 make_cover_douyin.py 的 EPISODES 里，可带 slug 只出某期）
-.venv/bin/python tools/make_cover_douyin.py alphapi2 alphapi3
+~/miniconda3/envs/vibe12/bin/python tools/make_cover_douyin.py alphapi2 alphapi3
 ```
 
 ### 改版式的工作量（重要）
@@ -880,8 +885,8 @@ issue 不是 changelog，是给下次 review 的人看的：为什么改、改�
 ```bash
 tools/install-hooks.sh                  # 一次性：装 post-commit 钩子（当前仓库已装）
 tools/commit-with-issue.sh "feat(scope): 做了什么"   # 不装钩子时的替代：提交→建 issue→回填 Refs #N
-.venv/bin/python tools/new_issue.py --from-commit e8240f4 --body-file /tmp/x.md   # 给历史提交补 issue
-.venv/bin/python tools/new_issue.py --from-commit HEAD --print-only              # 只看会生成什么
+~/miniconda3/envs/vibe12/bin/python tools/new_issue.py --from-commit e8240f4 --body-file /tmp/x.md   # 给历史提交补 issue
+~/miniconda3/envs/vibe12/bin/python tools/new_issue.py --from-commit HEAD --print-only              # 只看会生成什么
 ```
 
 钩子会自动建 issue 并回填 `Refs #N`，正文先铺骨架（带 TODO 标记），提交者再用 `gh issue edit <N> --body-file <文件>` 补实。

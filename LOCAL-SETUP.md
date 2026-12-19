@@ -8,10 +8,12 @@
 |---|---|---|
 | 机器 | Mac16,10（Mac mini M4，arm64），macOS 15.7.4 | Apple Silicon，GPU 走 Metal |
 | ffmpeg / ffprobe | 9.1（`/opt/homebrew/bin/ffmpeg`） | `brew install ffmpeg`，脚本里的 `ffmpeg` 直接命中 |
-| Python | 3.12.16（`/opt/homebrew/bin/python3.12`） | 建了工程内 `.venv` |
-| 依赖库 | playwright 1.62.0、numpy 2.5.5、soundfile 0.14.0、edge-tts 7.4.2 | 来自 `requirements.txt` |
+| Python | conda 环境 `vibe12`（`~/miniconda3/envs/vibe12/bin/python`，Python 3.12.16） | 项目专用 conda 环境；**不往 conda `base` 装包，不用 `.venv`**（原工程内 `.venv` 指向 sandbox Python 已断链，2026-12-20 删除） |
+| 依赖库 | playwright 1.62.0、numpy 2.5.5、soundfile 0.14.0、edge-tts 7.4.2 | 来自 `requirements.txt`（装在 `vibe12` 环境） |
 | Chromium | `~/Library/Caches/ms-playwright/chromium-1234` | `playwright install chromium`，`render.py` 会自动找到 |
 | git / gh | git 系统自带、`gh` 已登录 hintcnuie | SSH 方式推送，`git@github.com` 已通 |
+
+> 环境纪律：所有 Python 依赖只装在项目各自的 conda 环境里（`vibe12` / `alphapi` / `unlimited-svg` …），不装进 conda `base`，也不再用工程内 `.venv`。
 
 ## 二、日常出片命令
 
@@ -19,13 +21,13 @@
 cd /Users/think/Documents/dev/vibe-k12
 
 # 1) 先出 8 秒试片（快，用来校验版式和配音）
-.venv/bin/python engine/build.py content/xiangyu.json --clip 8
+~/miniconda3/envs/vibe12/bin/python engine/build.py content/xiangyu.json --clip 8
 
 # 2) 整片
-.venv/bin/python engine/build.py content/xiangyu.json
+~/miniconda3/envs/vibe12/bin/python engine/build.py content/xiangyu.json
 
 # 3) 交付前自检（faststart / yuv420p-tv / AAC 44100Hz）
-.venv/bin/python tools/check_video.py out/xiangyu/xiangyu.mp4
+~/miniconda3/envs/vibe12/bin/python tools/check_video.py out/xiangyu/xiangyu.mp4
 ```
 
 成片在 `out/<id>/<id>.mp4`，联系表 `out/<id>/sheet.jpg` 可快速肉眼验版式。
@@ -43,7 +45,7 @@ cd /Users/think/Documents/dev/vibe-k12
 curl -s http://192.168.50.249:8080/health
 
 # 单独试一句
-.venv/bin/python engine/tts_index.py "测试一句" /tmp/t.wav --voice boy_hero
+~/miniconda3/envs/vibe12/bin/python engine/tts_index.py "测试一句" /tmp/t.wav --voice boy_hero
 ```
 
 **实测（2026-12-10 打通）**：Windows 那台的 TTS Gateway 与 IndexTTS worker 都启动后，
@@ -51,7 +53,7 @@ Mac 侧无需任何本地配置：
 
 ```bash
 $ curl -s http://192.168.50.249:8080/health      # 200
-$ .venv/bin/python engine/tts_index.py "测试" /tmp/t.wav --voice boy_hero
+$ ~/miniconda3/envs/vibe12/bin/python engine/tts_index.py "测试" /tmp/t.wav --voice boy_hero
 OK /tmp/t.wav  5.22s  250820 bytes
 ```
 
@@ -70,7 +72,7 @@ OK /tmp/t.wav  5.22s  250820 bytes
 ## 五、完整出片实测记录
 
 ```bash
-.venv/bin/python engine/build.py content/dianci.json
+~/miniconda3/envs/vibe12/bin/python engine/build.py content/dianci.json
 # 配音完成 200.6s → 时间轴 224.07s / 6722 帧 → 渲染 190s → 成片 224.1s / 13.1MB
 # 自检：faststart True / h264 High yuv420p range=tv 1920x1080 / aac 44100Hz 2ch ✓
 # 音频：mean -22.4 dB，max -1.0 dB（有声、不削波）

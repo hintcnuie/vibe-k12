@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """AlphaPi 第二期 B 站封面（1920×1080，内容全在居中 1440 宽安全区）。
 
-用法：.venv/bin/python tools/make_cover_alphapi2.py
+用法：~/miniconda3/envs/vibe12/bin/python tools/make_cover_alphapi2.py
 产物：covers/alphapi2/cover-bili-16x9.png（入库留档，out/ 被 gitignore）
 自检：ffmpeg -i covers/alphapi2/cover-bili-16x9.png -vf crop=1440:1080:240:0 covers/alphapi2/preview-4x3.png
 """

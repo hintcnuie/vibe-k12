@@ -15,9 +15,9 @@ MSG=$(git log -1 --format=%B)
 case "$MSG" in *"[skip-issue]"*) exit 0 ;; esac
 LAST=$(printf '%s\n' "$MSG" | grep -v '^[[:space:]]*$' | tail -1)
 case "$LAST" in "Refs #"*) exit 0 ;; esac
-[ -x .venv/bin/python ] || { echo "[issue-hook] 缺 .venv，跳过"; exit 0; }
+[ -x $HOME/miniconda3/envs/vibe12/bin/python ] || { echo "[issue-hook] 缺 vibe12 conda 环境，跳过"; exit 0; }
 
-OUT=$(SKIP_ISSUE_HOOK=1 .venv/bin/python tools/new_issue.py --from-commit HEAD 2>&1) || { echo "[issue-hook] 建 issue 失败：$OUT"; exit 0; }
+OUT=$(SKIP_ISSUE_HOOK=1 $HOME/miniconda3/envs/vibe12/bin/python tools/new_issue.py --from-commit HEAD 2>&1) || { echo "[issue-hook] 建 issue 失败：$OUT"; exit 0; }
 NUM=$(printf '%s' "$OUT" | sed -E 's/^#([0-9]+).*/\1/')
 [ -n "$NUM" ] || { echo "[issue-hook] 未拿到 issue 编号：$OUT"; exit 0; }
 

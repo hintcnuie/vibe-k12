@@ -7,10 +7,10 @@
     tools/commit-with-issue.sh "feat(scope): 做了什么"
 
     # 2) 已经提交过了，补一个 issue
-    .venv/bin/python tools/new_issue.py --from-commit e8240f4 --body-file /tmp/x.md
+    ~/miniconda3/envs/vibe12/bin/python tools/new_issue.py --from-commit e8240f4 --body-file /tmp/x.md
 
     # 3) 只看会生成什么，不真建
-    .venv/bin/python tools/new_issue.py --from-commit HEAD --dry-run
+    ~/miniconda3/envs/vibe12/bin/python tools/new_issue.py --from-commit HEAD --dry-run
 
 正文结构（缺省按提交信息自动铺骨架，作者补 4 段人话）：
     这篇 issue 是什么 / 功能点 / 上下文（为什么这么做）/ 重点（reviewer 看这里）/ 后续

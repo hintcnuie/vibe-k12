@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """从 timeline.json 导出分镜稿（Markdown），方便对稿和存档
 
-  .venv/bin/python engine/storyboard.py out/lidong
+  ~/miniconda3/envs/vibe12/bin/python engine/storyboard.py out/lidong
 """
 import json
 import sys

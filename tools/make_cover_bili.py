@@ -6,7 +6,7 @@ B站封面规范（2025 创作中心）：
 - 底部约 120px 会被播放量/时长压住，右上角 120×120 留给热门角标
 - 压字高度 ≥140px 才在信息流里看得清
 
-用法：.venv/bin/python tools/make_cover_bili.py
+用法：~/miniconda3/envs/vibe12/bin/python tools/make_cover_bili.py
 产物：covers/alphapi/cover-bili-16x9.png、cover-bili-4x3.png
 """
 import base64

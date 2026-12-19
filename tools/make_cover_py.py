@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Python 系列封面生成器（B 站 16:9 + 头条 1080×608 安全区），一套模板换文案。
 
-用法：.venv/bin/python tools/make_cover_py.py py34 py56
+用法：~/miniconda3/envs/vibe12/bin/python tools/make_cover_py.py py34 py56
 产物：covers/<id>/cover-bili-16x9.png、covers/<id>/toutiao-16x9.png
 自检：ffmpeg -i covers/<id>/cover-bili-16x9.png -vf crop=1440:1080:240:0 covers/<id>/preview-4x3.png
 """

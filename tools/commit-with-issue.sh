@@ -27,10 +27,10 @@ else
   SKIP_ISSUE_HOOK=1 git commit -q -m "$BODY"
 fi
 
-OUT=$(SKIP_ISSUE_HOOK=1 .venv/bin/python tools/new_issue.py --from-commit HEAD)
+OUT=$(SKIP_ISSUE_HOOK=1 $HOME/miniconda3/envs/vibe12/bin/python tools/new_issue.py --from-commit HEAD)
 NUM=$(printf '%s' "$OUT" | sed -E 's/^#([0-9]+).*/\1/')
 URL=$(printf '%s' "$OUT" | grep -o 'https://[^ ]*' | head -1)
-echo "已建 issue #$NUM：$URL"
+echo "已建 issue #${NUM}：${URL}"
 
 SKIP_ISSUE_HOOK=1 git commit --amend -q -m "$BODY" -m "Refs #$NUM"
 

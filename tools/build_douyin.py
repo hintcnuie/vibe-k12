@@ -6,7 +6,7 @@
 （栏目名 + 每屏小标题），直接逐帧截图；音频优先取 out/<slug>/<slug>-nosub.mp4，
 没有 nosub 母版时退回复用横版成片 out/<slug>/<slug>.mp4 的音轨，编码成竖版成片。
 
-用法：.venv/bin/python tools/build_douyin.py [slug] [clip]
+用法：~/miniconda3/envs/vibe12/bin/python tools/build_douyin.py [slug] [clip]
       slug 缺省 alphapi；clip 为只渲前 N 秒（试片）
 产物：out/<slug>/douyin/<slug>-douyin.mp4
 """

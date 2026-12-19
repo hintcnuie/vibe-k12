@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """主流程：剧本 JSON → 配音 → 时间轴 → 逐帧渲染 → 混音 → MP4
 
-  .venv/bin/python engine/build.py content/lidong.json
-  .venv/bin/python engine/build.py content/lidong.json --clip 25      # 先渲前 25 秒试片
-  .venv/bin/python engine/build.py content/lidong.json --skip-tts     # 只重渲画面
+  ~/miniconda3/envs/vibe12/bin/python engine/build.py content/lidong.json
+  ~/miniconda3/envs/vibe12/bin/python engine/build.py content/lidong.json --clip 25      # 先渲前 25 秒试片
+  ~/miniconda3/envs/vibe12/bin/python engine/build.py content/lidong.json --skip-tts     # 只重渲画面
 """
 import argparse
 import json

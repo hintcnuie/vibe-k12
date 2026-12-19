@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """按时间点截图，用于快速自检版式（不跑整片）
 
-  .venv/bin/python engine/snap.py out/lidong 12 30 46
+  ~/miniconda3/envs/vibe12/bin/python engine/snap.py out/lidong 12 30 46
 """
 import os
 import sys

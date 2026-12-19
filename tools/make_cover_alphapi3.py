@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """AlphaPi 第三期封面：B 站版（内容在 1440 宽安全区）+ 头条版（内容压在中心 1080×608）。
 
-用法：.venv/bin/python tools/make_cover_alphapi3.py
+用法：~/miniconda3/envs/vibe12/bin/python tools/make_cover_alphapi3.py
 产物：covers/alphapi3/cover-bili-16x9.png、covers/alphapi3/toutiao-16x9.png
 自检：ffmpeg -i covers/alphapi3/cover-bili-16x9.png -vf crop=1440:1080:240:0 covers/alphapi3/preview-4x3.png
 """

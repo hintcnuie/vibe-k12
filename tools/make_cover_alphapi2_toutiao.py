@@ -4,7 +4,7 @@
 和 B 站版同一套视觉，但把全部关键信息压进平台的中心安全区 1080×608
 （西瓜/头条封面会在信息流里居中裁切，四周会被 UI 压住）。
 
-用法：.venv/bin/python tools/make_cover_alphapi2_toutiao.py
+用法：~/miniconda3/envs/vibe12/bin/python tools/make_cover_alphapi2_toutiao.py
 产物：covers/alphapi2/toutiao-16x9.png
 """
 import base64

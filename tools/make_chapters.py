@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """从 out/<id>/timeline.json 生成 B 站简介里的章节时间戳。
 
-用法：.venv/bin/python tools/make_chapters.py alphapi2 "标题0|标题1|..."
+用法：~/miniconda3/envs/vibe12/bin/python tools/make_chapters.py alphapi2 "标题0|标题1|..."
 标题按场景顺序用 | 分隔；只给开场场景时（比如 statement 承上），标题写 "-" 表示跳过。
 """
 import json

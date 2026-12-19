@@ -4,7 +4,7 @@
 抖音封面安全区：右下角点赞/评论/头像会压住约 200px，底部文案条也会盖字，
 正文一律留在 y<1600 的中间带。
 
-用法：.venv/bin/python tools/make_cover_douyin.py [slug ...]
+用法：~/miniconda3/envs/vibe12/bin/python tools/make_cover_douyin.py [slug ...]
       slug 缺省生成全部（alphapi / alphapi2 / alphapi3）
 产物：covers/<slug>/cover-douyin-9x16.png、cover-douyin-3x4.png
 """
