@@ -117,3 +117,21 @@ AlphaPi Zero（念「阿尔法派 zero」）身上有三个按键 A、B、C，�
 - 不出现购物链接、不引导加群；工程与原文链接只放简介。
 - 纠音：`行`在「九行 / 十七行 / 下一行」里念 háng，配音用同音字「杭」送进 TTS，字幕仍显示「行」；数字 22050 / 46 字节 / 1.82 倍分别念成「两万两千零五十」「四十六字节」「一点八二倍」；`hello_keys_c3.py`、`main.py`、`led_show_string_async`、`DataStruct`、`Ctrl-C`、`GPIO 10` 都有专用读法；v2 新增屏里 `3.5 秒` 念「三点五秒」、`0.1 秒` 念「零点一秒」、`start_scroll` / `read_raw` 念成无下划线的 `start scroll` / `read raw`（字幕仍带下划线）。
 - 配音为本地 Index TTS 合成童声，非真人；如需按平台要求标注 AI 配音，可在简介补一句（可选）。
+
+## 八、发布结果（2026-12-20 已投）
+
+| 项目 | 实际填写 / 结果 |
+|---|---|
+| 稿件 | https://www.bilibili.com/video/BV1RMUJzEEuq （BV1RMUJzEEuq） |
+| 投稿时间 | 2026-12-20 02:30:48 CST，未设定时，立即投稿 |
+| 状态 | 审核中，转码 360P/480P/720P/1080P 已完成 |
+| 标题 | 按一下按钮，它就说话｜AlphaPi Zero 第 2 课 |
+| 分区 | 科技数码（投稿页已无「科技 → 计算机技术」二级项，按页面实际选） |
+| 创作声明 | 含AI生成内容 |
+| 标签 | MicroPython、ESP32、AlphaPi、Python、按键、TTS、小学生编程、STEAM、嵌入式（9 个；「单片机」回车后被平台清空，改用「嵌入式」补齐） |
+| 合集 | AlphaPi 上板说明书（入集后合集为第 2 集：第 1 课 + 本期） |
+| 封面 | `covers/alphapi3/cover-bili-16x9.png`（1920×1080，1,378,325B，md5 `1b356292b14427b6bd01fc9e3c5bcce0`） |
+| 字幕 | 未上传外挂字幕、未开平台自动字幕（画面已烧字幕） |
+| 简介 | 上文「三、简介」+「五、章节」原文粘贴，共 1754 字（上限 2000） |
+
+留痕 issue：https://github.com/hintcnuie/vibe-k12/issues/28
