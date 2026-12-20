@@ -42,6 +42,22 @@ EPISODES = {
         tagline="十七行清单 · 按键 → 上升沿 → 发声 · 5 分钟",
         pills=("会听按键", "真板实拍"),
     ),
+    "alphapi4": dict(
+        img="assets/alphapi4/images/08-alphapi-zero.png",
+        kicker="VIBE · K12 单片机第四期",
+        t1="三步做出", t2="迎宾小机器人",
+        badge="AlphaPi Zero",
+        tagline="认端口 → 红外 → 彩灯 → 合起来 · 8 分钟",
+        pills=("红外眼睛", "真板实拍"),
+    ),
+    "alphapi5": dict(
+        img="assets/alphapi5/images/08-alphapi-zero.png",
+        kicker="VIBE · K12 单片机第五期",
+        t1="给 Zero 刷上", t2="小智 AI",
+        badge="AlphaPi Zero",
+        tagline="备份 → 刷机 → 配网激活 · 9 分钟",
+        pills=("先备份", "按住 C 键说话"),
+    ),
 }
 
 

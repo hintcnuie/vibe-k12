@@ -16,6 +16,8 @@
   const ei = (l, s, d) => eInOut(p(l, s, d));
   // 取小数部分（循环动画用：扫光、小圆点转圈、卡片轮播高亮）
   const frac = v => v - Math.floor(v);
+  // 同一页里多个实例需要唯一 id（clipPath 用）
+  let __uid = 0;
 
   // 竖版：模板需要按 1080×1440 重排时用它分支
   // 注意 scenes.js 在 player 注入 portrait class 之前就已求值，必须调用时再判断
@@ -388,7 +390,7 @@
       const el = mk('div', 'stmt', `
         <svg class="st-bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${deco}</svg>
         <div class="st-l1">${lines[0] || ''}</div>
-        <div class="st-l2">${lines[1] || ''}</div>
+        <div class="st-l2"${p_.s2 ? ` style="font-size:${p_.s2}px"` : ''}>${lines[1] || ''}</div>
         <div class="st-line"><svg viewBox="0 0 460 26" preserveAspectRatio="none">
           <path class="st-brush" d="M8 17 C 70 5 130 7 196 13 S 330 19 452 8" pathLength="1"/></svg></div>
         <div class="st-foot">${p_.foot || ''}</div>`);
@@ -1657,7 +1659,24 @@
           <line x1="30" y1="38" x2="46" y2="38"/>
           <line x1="30" y1="50" x2="46" y2="50"/>
           <rect x="54" y="30" width="36" height="46" rx="7"/>
-          <path d="M65 44 l14 9 l-14 9 Z"/>`
+          <path d="M65 44 l14 9 l-14 9 Z"/>`,
+        book: `
+          <path d="M50 30 C 40 23 27 23 15 27 V78 C 27 74 40 74 50 82 Z"/>
+          <path d="M50 30 C 60 23 73 23 85 27 V78 C 73 74 60 74 50 82 Z"/>
+          <line x1="25" y1="42" x2="40" y2="45"/>
+          <line x1="25" y1="56" x2="40" y2="59"/>
+          <line x1="60" y1="45" x2="75" y2="42"/>
+          <line x1="60" y1="59" x2="72" y2="57"/>`,
+        chip: `
+          <rect x="28" y="28" width="44" height="44" rx="7"/>
+          <rect x="40" y="40" width="20" height="20" rx="3"/>
+          <line x1="38" y1="14" x2="38" y2="28"/><line x1="50" y1="14" x2="50" y2="28"/><line x1="62" y1="14" x2="62" y2="28"/>
+          <line x1="38" y1="72" x2="38" y2="86"/><line x1="50" y1="72" x2="50" y2="86"/><line x1="62" y1="72" x2="62" y2="86"/>
+          <line x1="14" y1="38" x2="28" y2="38"/><line x1="14" y1="50" x2="28" y2="50"/><line x1="14" y1="62" x2="28" y2="62"/>
+          <line x1="72" y1="38" x2="86" y2="38"/><line x1="72" y1="50" x2="86" y2="50"/><line x1="72" y1="62" x2="86" y2="62"/>`,
+        shield: `
+          <path d="M50 14 L82 26 V50 C 82 68 68 80 50 88 C 32 80 18 68 18 50 V26 Z"/>
+          <path d="M36 50 l10 11 l20 -22"/>`
       };
       const COLORS = ['var(--blue)', 'var(--teal)', 'var(--red)'];
       const cards = p_.cards || [];
@@ -1767,6 +1786,619 @@
             d = Math.min(d, TOT - d);
             g.classList.toggle('on', d < 180);
           });
+        }
+      };
+    },
+
+    /* 25 插口对照（第 4 期 · 第 3 课）：P1→GPIO5→红外模块，P2→GPIO4→RGB 彩灯板
+       SVG 原生动画：连线描边生长（pathLength=1）+ 流光点沿线跑（getPointAtLength）
+       + 红外半球波纹脉冲（r 属性 + opacity）+ 彩灯跑马（fill-opacity 相位错开）
+       props: head / board / rows[{port,gpio,mod,code}] / foot */
+    pinmap(p_) {
+      const rows = (p_.rows || []).slice(0, 2);
+      const RCY = [260, 400], CARDY = [150, 390], CCY = [250, 490];
+      const CL = ['#E8604C', '#2E8BF0'];
+      const WP = [
+        `M322 ${RCY[0]} C 400 ${RCY[0] - 34}, 470 ${RCY[0] + 34}, 545 ${RCY[0]}`,
+        `M322 ${RCY[1]} C 400 ${RCY[1] + 30}, 470 ${RCY[1] - 30}, 545 ${RCY[1]}`,
+        `M725 ${RCY[0]} C 790 ${RCY[0]}, 830 ${CCY[0]}, 900 ${CCY[0]}`,
+        `M725 ${RCY[1]} C 790 ${RCY[1]}, 830 ${CCY[1]}, 900 ${CCY[1]}`
+      ];
+      const ringDots = (cx, cy, n, r, rad) => Array.from({ length: n }, (_, i) => {
+        const a = -Math.PI / 2 + i * 2 * Math.PI / n;
+        return `<circle class="pm-rled" cx="${(cx + r * Math.cos(a)).toFixed(1)}" ` +
+               `cy="${(cy + r * Math.sin(a)).toFixed(1)}" r="${rad}" ` +
+               `fill="hsl(${Math.round(i * 360 / n)},82%,55%)"/>`;
+      }).join('');
+      const socket = i => {
+        const r = rows[i] || {};
+        return `<g class="pm-sock">
+            <rect x="95" y="${RCY[i] - 52}" width="220" height="104" rx="20" stroke="${CL[i]}"/>
+            <text class="pm-port" x="205" y="${RCY[i] + 18}" text-anchor="middle">${r.port || ''}</text>
+          </g>`;
+      };
+      const card = i => {
+        const r = rows[i] || {}, cy = CCY[i], x = 900;
+        const ico = i === 0
+          ? `<circle class="pm-dome" cx="${x + 92}" cy="${cy - 8}" r="46"/>
+             <circle cx="${x + 76}" cy="${cy - 26}" r="10" fill="#3B4A5E"/>
+             <rect x="${x + 46}" y="${cy + 32}" width="92" height="20" rx="6" fill="#2E6B63"/>
+             <circle class="pm-rip" cx="${x + 92}" cy="${cy - 8}" r="0"/>
+             <circle class="pm-rip" cx="${x + 92}" cy="${cy - 8}" r="0"/>`
+          : ringDots(x + 92, cy - 8, 10, 40, 10);
+        return `<g class="pm-card">
+            <rect class="pm-bg" x="${x}" y="${CARDY[i]}" width="640" height="200" rx="26" stroke="${CL[i]}"/>
+            ${ico}
+            <text class="pm-ct" x="${x + 176}" y="${cy - 14}">${r.mod || ''}</text>
+            <text class="pm-cs" x="${x + 176}" y="${cy + 28}">插 ${r.port || ''} 口 · 程序里写</text>
+            <rect class="pm-chip" x="${x + 176}" y="${cy + 46}" width="320" height="48" rx="12"/>
+            <text class="pm-code" x="${x + 192}" y="${cy + 79}">${r.code || ''}</text>
+          </g>`;
+      };
+      const el = mk('div', 'pm', `
+        <div class="pm-head">${p_.head || ''}</div>
+        <svg class="pm-svg" viewBox="0 0 1600 640">
+          <g class="pm-board">
+            <rect x="40" y="110" width="330" height="430" rx="30"/>
+            <text class="pm-board-t" x="205" y="172" text-anchor="middle">${p_.board || 'Alpha Pi Zero'}</text>
+          </g>
+          ${socket(0)}${socket(1)}
+          ${[0, 1].map(i => `
+            <g class="pm-gp">
+              <rect x="545" y="${RCY[i] - 52}" width="180" height="104" rx="52" stroke="${CL[i]}"/>
+              <text class="pm-gk" x="635" y="${RCY[i] - 12}" text-anchor="middle">GPIO</text>
+              <text class="pm-gv" x="635" y="${RCY[i] + 30}" text-anchor="middle">${(rows[i] || {}).gpio || ''}</text>
+            </g>`).join('')}
+          ${WP.map((d, i) => `<path class="pm-wire" data-i="${i}" d="${d}" pathLength="1" stroke="${CL[(i === 0 || i === 2) ? 0 : 1]}"/>`).join('')}
+          ${WP.map((_, i) => `<circle class="pm-dot" data-i="${i}" r="9" opacity="0" fill="${CL[(i === 0 || i === 2) ? 0 : 1]}"/>`).join('')}
+          ${card(0)}${card(1)}
+        </svg>
+        <div class="pm-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.pm-head'), foot = q('.pm-foot');
+      const board = q('.pm-board'), socks = qa('.pm-sock'), gps = qa('.pm-gp'), cards = qa('.pm-card');
+      const wires = qa('.pm-wire'), dots = qa('.pm-dot');
+      const wl = wires.map(w => w.getTotalLength());
+      const rips = qa('.pm-rip'), rleds = qa('.pm-rled');
+      const WT = [.95, 1.15, 1.95, 2.15];
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          rise(board, eo(l, .2, .6), 18);
+          socks.forEach((s, i) => rise(s, eo(l, .5 + i * .16, .55), 14));
+          gps.forEach((s, i) => rise(s, eo(l, 1.4 + i * .14, .55), 14));
+          wires.forEach((w, i) => {
+            const pr = ei(l, WT[i], .55);
+            w.style.strokeDashoffset = (1 - pr).toFixed(3);
+            const dn = WT[i] + .6;
+            if (l > dn + .05) {
+              const cyc = frac((l - dn) / 1.7);
+              const pt = w.getPointAtLength(cyc * wl[i]);
+              dots[i].setAttribute('cx', pt.x.toFixed(1));
+              dots[i].setAttribute('cy', pt.y.toFixed(1));
+              dots[i].style.opacity = (.25 + .7 * Math.sin(Math.PI * cyc)).toFixed(3);
+            } else dots[i].style.opacity = '0';
+          });
+          cards.forEach((c, i) => rise(c, eo(l, 2.4 + i * .22, .65), 16));
+          const rip = eo(l, 2.75, .5);
+          rips.forEach((r, k) => {
+            if (rip <= 0) { r.style.opacity = '0'; return; }
+            const ph = frac((l - 2.75) / 1.5 + k / 2);
+            r.setAttribute('r', (50 + ph * 42).toFixed(1));
+            r.style.opacity = (rip * .5 * Math.sin(Math.PI * ph)).toFixed(3);
+          });
+          rleds.forEach((d, i) => {
+            const op = eo(l, 2.75, .5);
+            d.style.fillOpacity = (op * (.45 + .5 * Math.sin(Math.PI * frac(l * .9 + i / 10)))).toFixed(3);
+          });
+          foot.style.opacity = eo(l, 3.3, .7).toFixed(3);
+        }
+      };
+    },
+
+    /* 26 红外读数（第 4 期 · 第 3 课）：半球发波纹 + 0→1→0 方波时间轴 + 播放头扫过
+       SVG 原生动画：方波分段描边（每段 pathLength=1 按播放头进度描）+ 播放头 x/y 属性移动
+       + 值标签随读数翻转 + 波纹 r/opacity 循环（周期 0.9s ≥ 0.3s 不频闪）
+       props: head / chips[] / foot / total(秒) / hi[开始, 结束] */
+    irsense(p_) {
+      const TT = p_.total || 10, HI = p_.hi || [1.5, 6.5];
+      const X0 = 600, X1 = 1540, YT = 150, YB = 340;
+      const X = t => X0 + (X1 - X0) * t / TT;
+      const hi0 = HI[0], hi1 = HI[1];
+      const ticks = Array.from({ length: TT / 2 + 1 }, (_, i) => {
+        const t = i * 2;
+        return `<line class="ir-tk" x1="${X(t).toFixed(1)}" y1="470" x2="${X(t).toFixed(1)}" y2="482"/>` +
+               `<text class="ir-xl" x="${X(t).toFixed(1)}" y="512">${t === 0 ? '0' : t + ' 秒'}</text>`;
+      }).join('');
+      const arcs = [150, 190, 230].map(r => {
+        const a = 48 * Math.PI / 180;
+        const sx = 290 + r * Math.cos(-a), sy = 370 + r * Math.sin(-a);
+        const ex = 290 + r * Math.cos(a), ey = 370 + r * Math.sin(a);
+        return `<path class="ir-wave" d="M${sx.toFixed(1)} ${sy.toFixed(1)} ` +
+               `A${r} ${r} 0 0 1 ${ex.toFixed(1)} ${ey.toFixed(1)}" pathLength="1"/>`;
+      }).join('');
+      const segs = [
+        `M${X(0)} ${YB} H${X(hi0)}`,
+        `M${X(hi0)} ${YB} V${YT}`,
+        `M${X(hi0)} ${YT} H${X(hi1)}`,
+        `M${X(hi1)} ${YT} V${YB}`,
+        `M${X(hi1)} ${YB} H${X(TT)}`
+      ];
+      const el = mk('div', 'ir', `
+        <div class="ir-head">${p_.head || ''}</div>
+        <svg class="ir-svg" viewBox="0 0 1600 620">
+          <line class="ir-guide" x1="${X0}" y1="${YT}" x2="${X1}" y2="${YT}"/>
+          <line class="ir-guide" x1="${X0}" y1="${YB}" x2="${X1}" y2="${YB}"/>
+          <text class="ir-yl" x="${X0 - 18}" y="${YT + 10}" text-anchor="end">1 · 有人动</text>
+          <text class="ir-yl" x="${X0 - 18}" y="${YB + 10}" text-anchor="end">0 · 没动静</text>
+          <line class="ir-axis" x1="${X0}" y1="470" x2="${X1 + 6}" y2="470"/>
+          ${ticks}
+          <rect class="ir-band" x="${X(hi0)}" y="${YT - 34}" width="${(X(hi1) - X(hi0)).toFixed(1)}" height="${YB - YT + 68}" rx="20"/>
+          <text class="ir-band-t" x="${((X(hi0) + X(hi1)) / 2).toFixed(1)}" y="${YT - 48}" text-anchor="middle">看到人：保持约 ${hi1 - hi0} 秒</text>
+          <text class="ir-mark" x="${(X(hi0) + 12).toFixed(1)}" y="404">挥挥手 → 变 1</text>
+          <text class="ir-mark" x="${(X(hi1) - 12).toFixed(1)}" y="404" text-anchor="end">过几秒，自己回 0</text>
+          ${segs.map(d => `<path class="ir-seg" d="${d}" pathLength="1"/>`).join('')}
+          <line class="ir-ph" x1="${X0}" y1="106" x2="${X0}" y2="470" opacity="0"/>
+          <circle class="ir-phd" cx="${X0}" cy="${YB}" r="10" opacity="0"/>
+          <rect class="ir-vbox" x="0" y="0" width="106" height="46" rx="12" opacity="0"/>
+          <text class="ir-vtxt" x="0" y="0" text-anchor="middle">v = 0</text>
+          <g class="ir-dome-g">
+            <rect class="ir-pcb" x="140" y="400" width="300" height="80" rx="16"/>
+            <circle cx="168" cy="440" r="9" fill="#C9B99A"/><circle cx="412" cy="440" r="9" fill="#C9B99A"/>
+            <path class="ir-dome" d="M180 400 A110 110 0 0 1 400 400 Z"/>
+            <ellipse cx="258" cy="330" rx="26" ry="14" fill="#3B4A5E" transform="rotate(-24 258 330)"/>
+            <text class="ir-cap" x="290" y="440" text-anchor="middle">红外模块</text>
+          </g>
+          ${arcs}
+          <text class="ir-big" x="200" y="212" text-anchor="middle">0</text>
+          <text class="ir-bigl" x="200" y="248" text-anchor="middle">当前读数 v</text>
+        </svg>
+        <div class="ir-chips">${(p_.chips || []).map(c => `<span class="ir-chip">${c}</span>`).join('')}</div>
+        <div class="ir-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.ir-head'), foot = q('.ir-foot'), domeG = q('.ir-dome-g');
+      const segEls = qa('.ir-seg'), waves = qa('.ir-wave');
+      const band = q('.ir-band'), bandT = q('.ir-band-t');
+      const marks = qa('.ir-mark');
+      const ph = q('.ir-ph'), phd = q('.ir-phd'), vbox = q('.ir-vbox'), vtxt = q('.ir-vtxt');
+      const big = q('.ir-big'), chips = qa('.ir-chip');
+      const guides = qa('.ir-guide'), axis = q('.ir-axis'), ticksEl = qa('.ir-tk'), xls = qa('.ir-xl');
+      const T0 = 1.3, SW = 5.2, PA = 1.2, CYC = SW + PA;
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          rise(domeG, eo(l, .25, .6), 16);
+          guides.forEach(g => g.style.opacity = eo(l, .4, .6).toFixed(3));
+          axis.style.strokeDashoffset = (1 - ei(l, .35, .7)).toFixed(3);
+          ticksEl.forEach(n => n.style.opacity = eo(l, .6, .5).toFixed(3));
+          xls.forEach(n => n.style.opacity = eo(l, .6, .5).toFixed(3));
+          const ts = l - T0;
+          let tt = -1;
+          if (ts > 0) { const m = ts % CYC; tt = m <= SW ? m / SW * TT : TT; }
+          const pr = [
+            tt < 0 ? 0 : clamp01(tt / hi0),
+            tt < 0 ? 0 : clamp01((tt - hi0) / .12),
+            tt < 0 ? 0 : clamp01((tt - hi0) / (hi1 - hi0)),
+            tt < 0 ? 0 : clamp01((tt - hi1) / .12),
+            tt < 0 ? 0 : clamp01((tt - hi1) / (TT - hi1))
+          ];
+          segEls.forEach((s, i) => { s.style.strokeDashoffset = (1 - pr[i]).toFixed(3); });
+          const inHi = tt >= hi0 && tt < hi1;
+          const bandA = tt < 0 ? 0 : clamp01((tt - hi0) / .2) * clamp01((hi1 - tt) / .2);
+          band.style.opacity = bandA.toFixed(3);
+          bandT.style.opacity = bandA.toFixed(3);
+          marks.forEach(m => m.style.opacity = eo(l, .8, .5).toFixed(3));
+          /* 半球波纹：只在读数为 1 的时段发 */
+          waves.forEach((w, k) => {
+            if (!(ts > 0 && inHi)) { w.style.opacity = '0'; return; }
+            const phs = frac(ts / .9 - k / 3);
+            w.style.strokeDashoffset = (1 - phs).toFixed(3);
+            w.style.opacity = (.72 * Math.sin(Math.PI * phs)).toFixed(3);
+          });
+          big.textContent = inHi ? '1' : '0';
+          big.style.fill = inHi ? '#E8604C' : '#123A5A';
+          const showPh = tt >= 0 ? '1' : '0';
+          ph.style.opacity = showPh;
+          phd.style.opacity = showPh;
+          if (tt >= 0) {
+            const px = X(tt), py = inHi ? YT : YB;
+            ph.setAttribute('x1', px.toFixed(1)); ph.setAttribute('x2', px.toFixed(1));
+            phd.setAttribute('cx', px.toFixed(1)); phd.setAttribute('cy', py.toFixed(1));
+            phd.setAttribute('fill', inHi ? '#E8604C' : '#2E8BF0');
+            const bx = Math.min(X1 - 110, px + 14);
+            vbox.setAttribute('x', bx.toFixed(1));
+            vbox.setAttribute('y', (py - 14).toFixed(1));
+            vbox.style.opacity = '1';
+            vtxt.setAttribute('x', (bx + 53).toFixed(1));
+            vtxt.setAttribute('y', (py + 19).toFixed(1));
+            vtxt.textContent = inHi ? 'v = 1' : 'v = 0';
+            vtxt.style.opacity = '1';
+            vbox.setAttribute('class', 'ir-vbox' + (inHi ? ' on' : ''));
+          } else {
+            vbox.style.opacity = '0'; vtxt.style.opacity = '0';
+          }
+          chips.forEach((c, i) => {
+            const cp = eo(l, 1.0 + i * .35, .6);
+            c.style.opacity = cp.toFixed(3);
+            c.style.transform = `translateY(${((1 - cp) * 10).toFixed(1)}px)`;
+          });
+          foot.style.opacity = eo(l, 2.4, .7).toFixed(3);
+        }
+      };
+    },
+
+    /* 27 14 颗彩灯（第 4 期 · 第 3 课）：ShowRainbow() 亮 0.5 秒 → clear() 灭 0.5 秒
+       SVG 原生动画：14 颗灯逐颗点亮（fill-opacity + r 属性）+ 方波节奏条被播放头"画亮"（clipPath 宽度）
+       + 周期 1.0s（亮 0.5 + 灭 0.5，≥0.3s 不频闪）
+       props: head / onText / offText / foot */
+    rgbring(p_) {
+      const N = 14, CX = 390, CY = 310, R = 200, LR = 27;
+      const leds = Array.from({ length: N }, (_, i) => {
+        const a = -Math.PI / 2 + i * 2 * Math.PI / N;
+        return { x: CX + R * Math.cos(a), y: CY + R * Math.sin(a),
+                 lx: CX + (R + 52) * Math.cos(a), ly: CY + (R + 52) * Math.sin(a) + 7,
+                 hue: Math.round(i * 360 / N) };
+      });
+      const WX0 = 760, WX1 = 1560, WHI = 200, WLO = 250, CW = (WX1 - WX0) / 8;
+      let wd = `M${WX0} ${WLO}`;
+      for (let k = 0; k < 8; k++) wd += ` V${k % 2 === 0 ? WHI : WLO} H${(WX0 + (k + 1) * CW).toFixed(1)}`;
+      const mid = [0, 1, 2, 3, 4].map(s =>
+        `<line class="rr-tk" x1="${WX0 + s * 200}" y1="296" x2="${WX0 + s * 200}" y2="306"/>` +
+        `<text class="rr-xl" x="${WX0 + s * 200}" y="330">${s} 秒</text>`).join('');
+      const uid = ++__uid;
+      const el = mk('div', 'rr', `
+        <div class="rr-head">${p_.head || ''}</div>
+        <svg class="rr-svg" viewBox="0 0 1600 620">
+          <defs><clipPath id="rr-cp-${uid}"><rect class="rr-cr" x="${WX0}" y="${WHI - 36}" width="0" height="140"/></clipPath></defs>
+          <circle class="rr-orbit" cx="${CX}" cy="${CY}" r="${R + 40}" pathLength="1"/>
+          ${leds.map((d, i) => `
+            <circle class="rr-led" cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="${LR}" fill="hsl(${d.hue},82%,55%)"/>
+            <text class="rr-num" x="${d.lx.toFixed(1)}" y="${d.ly.toFixed(1)}" text-anchor="middle">${i + 1}</text>`).join('')}
+          <text class="rr-state" x="${CX}" y="${CY + 4}" text-anchor="middle"></text>
+          <text class="rr-sub" x="${CX}" y="${CY + 42}" text-anchor="middle">14 颗彩灯</text>
+          <text class="rr-c rr-c1" x="${WX0}" y="96">ShowRainbow()　→　等 0.5 秒　（亮）</text>
+          <text class="rr-c rr-c2" x="${WX0}" y="136">clear()　→　等 0.5 秒　（灭）</text>
+          <path class="rr-wave" d="${wd}"/>
+          <path class="rr-wave-on" d="${wd}" clip-path="url(#rr-cp-${uid})"/>
+          ${mid}
+          <text class="rr-mk" x="${(WX0 + CW / 2).toFixed(1)}" y="${WHI - 14}" text-anchor="middle">亮 0.5 秒</text>
+          <text class="rr-mk" x="${(WX0 + CW * 1.5).toFixed(1)}" y="${WLO + 32}" text-anchor="middle">灭 0.5 秒</text>
+          <circle class="rr-dot" cx="${WX0}" cy="${WLO}" r="9" opacity="0"/>
+          <text class="rr-m1" x="${WX0}" y="392">程序里：for i in range(14)　→　i = 0 … 13</text>
+          <text class="rr-m2" x="${WX0}" y="436">板子上：丝印编号　　　　　→　1 … 14</text>
+          <text class="rr-m3" x="${WX0}" y="486">板上的 1 号，就是程序里的 0 号</text>
+        </svg>
+        <div class="rr-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.rr-head'), foot = q('.rr-foot'), orbit = q('.rr-orbit');
+      const ledEls = qa('.rr-led'), nums = qa('.rr-num'), stateEl = q('.rr-state');
+      const cr = q('.rr-cr'), dot = q('.rr-dot'), c1 = q('.rr-c1'), c2 = q('.rr-c2');
+      const m1 = q('.rr-m1'), m2 = q('.rr-m2'), m3 = q('.rr-m3'), mks = qa('.rr-mk');
+      const ONT = p_.onText || 'ShowRainbow()', OFFT = p_.offText || 'clear()';
+      const T0 = 1.7, PER = 1.0, HI = .5, SWP = .03;
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          orbit.style.strokeDashoffset = (1 - ei(l, .25, .9)).toFixed(3);
+          const ts = l - T0;
+          const onPhase = ts >= 0 && frac(ts / PER) < HI;
+          const inPh = ts >= 0 ? frac(ts / PER) : 0;       // 当前这半秒内的时间（秒）
+          ledEls.forEach((d, i) => {
+            const app = eo(l, .5 + i * .03, .5);
+            const on = ts >= 0 && onPhase && inPh >= i * SWP;
+            d.style.opacity = app.toFixed(3);
+            d.style.fillOpacity = on ? '1' : '.10';
+            d.setAttribute('r', (on ? LR + 2 : LR).toFixed(1));
+          });
+          nums.forEach((n, i) => n.style.opacity = (eo(l, .5 + i * .03, .5) * .95).toFixed(3));
+          stateEl.textContent = ts < 0 ? '' : (onPhase ? ONT : OFFT);
+          stateEl.classList.toggle('off', !onPhase);
+          c1.style.opacity = eo(l, .8, .5).toFixed(3);
+          c2.style.opacity = eo(l, .95, .5).toFixed(3);
+          c1.classList.toggle('cur', ts >= 0 && onPhase);
+          c2.classList.toggle('cur', ts >= 0 && !onPhase);
+          mks.forEach((m, i) => m.style.opacity = eo(l, 1.1 + i * .1, .5).toFixed(3));
+          m1.style.opacity = eo(l, 1.2, .6).toFixed(3);
+          m2.style.opacity = eo(l, 1.35, .6).toFixed(3);
+          m3.style.opacity = eo(l, 1.5, .6).toFixed(3);
+          if (ts >= 0) {
+            const prog = frac(ts / 4);
+            const px = WX0 + prog * (WX1 - WX0);
+            cr.setAttribute('width', Math.max(0, px - WX0).toFixed(1));
+            dot.setAttribute('cx', px.toFixed(1));
+            dot.setAttribute('cy', (Math.floor(prog * 8) % 2 === 0 ? WHI : WLO).toFixed(1));
+            dot.style.opacity = eo(l, T0, .3).toFixed(3);
+          } else { cr.setAttribute('width', '0'); dot.style.opacity = '0'; }
+          foot.style.opacity = eo(l, 2.5, .7).toFixed(3);
+        }
+      };
+    },
+
+    /* 28 一次欢迎的接力赛（第 4 期 · 第 3 课）：屏幕 / 喇叭 / 彩灯 三路在 0→2.6 秒同时跑
+       SVG 原生动画：走马灯 x 属性平移（clipPath 窗口裁切）+ 声波竖线 y1/y2 随播放头起伏
+       + 彩灯按 180ms 翻转（r/fill-opacity）+ 方波被播放头 clipPath 宽度画亮
+       props: head / lanes[{t,s,note}] / foot / dur / flip */
+    relay(p_) {
+      const T = p_.dur || 2.6, FLIP = p_.flip || 0.18;
+      const X0 = 360, X1 = 1540, TX = t => X0 + (X1 - X0) * t / T;
+      const lanes = (p_.lanes || []).slice(0, 3);
+      const LY = [150, 330, 510];
+      const uid = ++__uid;
+      const nBar = 42, barX = i => X0 + 14 + (X1 - X0 - 28) * i / (nBar - 1);
+      const bars = Array.from({ length: nBar }, (_, i) =>
+        `<line class="rl-bar" x1="${barX(i).toFixed(1)}" y1="${LY[1]}" x2="${barX(i).toFixed(1)}" y2="${LY[1]}"/>`).join('');
+      const NL = 14, ledX = i => X0 + 46 + (X1 - X0 - 92) * i / (NL - 1);
+      const leds = Array.from({ length: NL }, (_, i) =>
+        `<circle class="rl-led" cx="${ledX(i).toFixed(1)}" cy="${LY[2] - 26}" r="11" fill="hsl(${Math.round(i * 360 / NL)},82%,55%)"/>`).join('');
+      const WHI = LY[2] + 10, WLO = LY[2] + 46;
+      let wv = `M${X0} ${WLO}`;
+      for (let k = 1; k * FLIP <= T + 1e-6; k++) {
+        wv += ` H${TX(k * FLIP).toFixed(1)} V${(k % 2 ? WHI : WLO)}`;
+      }
+      wv += ` H${X1}`;
+      const GT = [0, .5, 1, 1.5, 2, T];
+      const grids = GT.map(t => `<line class="rl-grid" x1="${TX(t).toFixed(1)}" y1="82" x2="${TX(t).toFixed(1)}" y2="592"/>`).join('');
+      const ticks = GT.map(t => `<text class="rl-tick" x="${TX(t).toFixed(1)}" y="624">${t === 0 ? '0' : t + ' 秒'}</text>`).join('');
+      const el = mk('div', 'rl', `
+        <div class="rl-head">${p_.head || ''}</div>
+        <svg class="rl-svg" viewBox="0 0 1600 640">
+          <defs>
+            <clipPath id="rl-cp-${uid}"><rect class="rl-clipr" x="${X0}" y="${WHI - 14}" width="0" height="${WLO - WHI + 28}"/></clipPath>
+            <clipPath id="rl-win-${uid}"><rect x="${X0}" y="${LY[0] - 46}" width="${X1 - X0}" height="92" rx="14"/></clipPath>
+          </defs>
+          ${grids}${ticks}
+          <g class="rl-lane">
+            ${lanes.map((ln, i) => `
+              <text class="rl-t" x="20" y="${LY[i] - 12}">${ln.t || ''}</text>
+              <text class="rl-s" x="20" y="${LY[i] + 24}">${ln.s || ''}</text>
+              <text class="rl-n" x="20" y="${LY[i] + 56}">${ln.note || ''}</text>`).join('')}
+            <rect class="rl-win" x="${X0}" y="${LY[0] - 46}" width="${X1 - X0}" height="92" rx="14"/>
+            <g clip-path="url(#rl-win-${uid})"><text class="rl-mq" x="${X1 - 4}" y="${LY[0] + 21}">W e l c o m e</text></g>
+            ${bars}
+            ${leds}
+            <path class="rl-wave" d="${wv}"/>
+            <path class="rl-wave-lit" d="${wv}" clip-path="url(#rl-cp-${uid})"/>
+          </g>
+          <line class="rl-ph" x1="${X0}" y1="76" x2="${X0}" y2="596" opacity="0"/>
+          <circle class="rl-phd" cx="${X0}" cy="68" r="9" opacity="0"/>
+          <text class="rl-done" x="${X1}" y="60" text-anchor="end">声音送完 · 灯灭 · 恢复站岗</text>
+        </svg>
+        <div class="rl-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.rl-head'), foot = q('.rl-foot'), laneEl = qa('.rl-lane');
+      const gridEls = qa('.rl-grid'), tickEls = qa('.rl-tick');
+      const mq = q('.rl-mq'), barsEl = qa('.rl-bar'), ledEls = qa('.rl-led');
+      const ph = q('.rl-ph'), phd = q('.rl-phd'), done = q('.rl-done'), clipR = q('.rl-clipr');
+      const T0 = 1.5, PAUSE = 1.5, CYC = T + PAUSE;
+      let twCache = 0;
+      const mqW = () => { if (!twCache) { try { twCache = mq.getComputedTextLength() || 470; } catch (e) { twCache = 470; } } return twCache; };
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          laneEl.forEach(n => n.style.opacity = eo(l, .3, .6).toFixed(3));
+          gridEls.forEach(n => n.style.opacity = eo(l, .5, .5).toFixed(3));
+          tickEls.forEach(n => n.style.opacity = eo(l, .55, .5).toFixed(3));
+          foot.style.opacity = eo(l, 3.4, .7).toFixed(3);
+          const c0 = l - T0;
+          if (c0 < 0) {
+            ph.style.opacity = '0'; phd.style.opacity = '0'; done.style.opacity = '0';
+            clipR.setAttribute('width', '0');
+            barsEl.forEach(b => { b.setAttribute('y1', (LY[1] - 3).toFixed(1)); b.setAttribute('y2', (LY[1] + 3).toFixed(1)); });
+            ledEls.forEach(d => { d.style.fillOpacity = '.14'; d.setAttribute('r', '11'); });
+            mq.setAttribute('x', (X1 - 4).toFixed(1)); mq.style.opacity = '0';
+            return;
+          }
+          const m = c0 % CYC, tt = Math.min(m, T), playing = m <= T;
+          const show = eo(c0, 0, .35);
+          ph.style.opacity = show.toFixed(3); phd.style.opacity = show.toFixed(3);
+          const px = TX(tt);
+          ph.setAttribute('x1', px.toFixed(1)); ph.setAttribute('x2', px.toFixed(1));
+          phd.setAttribute('cx', px.toFixed(1));
+          /* ① 屏幕：走马灯从右往左滚 2.6 秒，滚完正好停在窗口正中间（停顿期保持） */
+          mq.style.opacity = show.toFixed(3);
+          const mqX0 = X1 - 4, mqC = X0 + ((X1 - X0) - mqW()) / 2;
+          mq.setAttribute('x', (mqX0 - (tt / T) * (mqX0 - mqC)).toFixed(1));
+          /* ② 喇叭：声波竖线只在播放头走到之后才起伏 */
+          barsEl.forEach((b, i) => {
+            const ti = (i / (nBar - 1)) * T;
+            const live = playing && tt >= ti;
+            const amp = live ? 30 * (.28 + .72 * Math.abs(Math.sin(tt * 12.5 + i * .55))) : 0;
+            b.setAttribute('y1', (LY[1] - 3 - amp).toFixed(1));
+            b.setAttribute('y2', (LY[1] + 3 + amp).toFixed(1));
+            b.classList.toggle('on', live);
+          });
+          /* ③ 彩灯：每 180 毫秒翻一次（亮 / 灭） */
+          const onLed = playing && (Math.floor(tt / FLIP) % 2 === 0);
+          ledEls.forEach(d => {
+            d.style.fillOpacity = onLed ? '1' : '.14';
+            d.setAttribute('r', onLed ? '13' : '11');
+          });
+          clipR.setAttribute('width', Math.max(0, px - X0).toFixed(1));
+          done.style.opacity = (!playing ? eo(m - T, 0, .4) : 0).toFixed(3);
+        }
+      };
+    },
+
+    /* 29 网页刷机（第 5 期 · 第 4 课）：4 块固件依次写入 + 进度条 + 烧录完成
+       SVG 原生动画：进度条 rect 的 width 属性 + 4 块固件 fill-opacity 依次亮
+       + 对勾 pathLength 描边 + 完成圈 r/opacity 循环脉冲
+       props: head / html{name[2],meta,bullets[2]} / blocks[4] / log[3] / done / foot */
+    flash(p_) {
+      const H = Object.assign({
+        name: ['AlphaPi_Xiaozhi_', 'Flasher_V2.4.16.html'],
+        meta: '≈ 8 MB · 刷机工具 + 固件都在里面',
+        bullets: ['Chrome / Edge 双击打开（file://）', '第一次打开要联网加载小工具']
+      }, p_.html || {});
+      const blocks = (p_.blocks || ['固件块 1', '固件块 2', '固件块 3', '固件块 4']).slice(0, 4);
+      const log = (p_.log || []).slice(0, 3);
+      const BX = 560, BW = 1000, BY = 100, BH = 76, GAP = 24;
+      const bw = (BW - 3 * GAP) / 4;
+      const metaParts = String(H.meta).split(' · ');
+      const el = mk('div', 'fs', `
+        <div class="fs-head">${p_.head || ''}</div>
+        <svg class="fs-svg" viewBox="0 0 1600 620">
+          <g class="fs-card">
+            <rect class="fs-bg" x="30" y="90" width="470" height="440" rx="26"/>
+            <rect class="fs-tab" x="60" y="118" width="86" height="36" rx="10"/>
+            <text class="fs-tabt" x="103" y="143" text-anchor="middle">HTML</text>
+            <text class="fs-file" x="60" y="200">${H.name[0] || ''}</text>
+            <text class="fs-file" x="60" y="234">${H.name[1] || ''}</text>
+            <text class="fs-big" x="60" y="302">${metaParts[0] || ''}</text>
+            <text class="fs-meta" x="60" y="342">${metaParts.slice(1).join(' · ')}</text>
+            <text class="fs-bul" x="60" y="406">· ${H.bullets[0] || ''}</text>
+            <text class="fs-bul" x="60" y="442">· ${H.bullets[1] || ''}</text>
+            <rect class="fs-pill" x="60" y="472" width="310" height="42" rx="21"/>
+            <text class="fs-pillt" x="215" y="500" text-anchor="middle">波特率固定 115200</text>
+          </g>
+          ${blocks.map((b, i) => {
+            const bx = (BX + i * (bw + GAP)).toFixed(1);
+            return `<g class="fs-blk">
+              <rect class="fs-blkb" x="${bx}" y="${BY}" width="${bw.toFixed(1)}" height="${BH}" rx="16"/>
+              <rect class="fs-blkf" x="${bx}" y="${BY}" width="${bw.toFixed(1)}" height="${BH}" rx="16"/>
+              <text class="fs-blkt" x="${(BX + i * (bw + GAP) + bw / 2).toFixed(1)}" y="${BY + 48}" text-anchor="middle">${b}</text>
+            </g>`;
+          }).join('')}
+          <rect class="fs-bar" x="${BX}" y="220" width="${BW}" height="46" rx="23"/>
+          <rect class="fs-barfill" x="${BX}" y="220" width="0" height="46" rx="23"/>
+          <text class="fs-stat" x="${BX}" y="206"></text>
+          <text class="fs-pct" x="${BX + BW}" y="206" text-anchor="end">0%</text>
+          ${log.map((t, i) => `<text class="fs-log" x="${BX}" y="${376 + i * 46}">${t}</text>`).join('')}
+          <g class="fs-ok">
+            <circle class="fs-okring" cx="1420" cy="440" r="62"/>
+            <circle class="fs-okc" cx="1420" cy="440" r="62"/>
+            <path class="fs-oktick" d="M1390 440 l20 22 l40 -46" pathLength="1"/>
+            <text class="fs-okt" x="1420" y="544" text-anchor="middle">${p_.done || '烧录完成'}</text>
+          </g>
+        </svg>
+        <div class="fs-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.fs-head'), foot = q('.fs-foot'), card = q('.fs-card');
+      const blks = qa('.fs-blk'), fills = qa('.fs-blkf');
+      const barfill = q('.fs-barfill'), stat = q('.fs-stat'), pct = q('.fs-pct');
+      const logs = qa('.fs-log'), ok = q('.fs-ok'), okring = q('.fs-okring'), oktick = q('.fs-oktick'), okt = q('.fs-okt');
+      const T0 = .9, CH = 1.2, GAP2 = .28, STEP = CH + GAP2, TOTAL = 4 * STEP;
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          rise(card, eo(l, .25, .6), 16);
+          const t = l - T0;
+          let p = 0, cur = -1;
+          if (t > 0) {
+            const k = Math.min(3, Math.floor(t / STEP));
+            const c = Math.min(CH, t - k * STEP);
+            p = Math.min(1, (k + clamp01(c / CH)) / 4);
+            cur = p >= 1 ? -1 : k;
+          }
+          barfill.setAttribute('width', (BW * p).toFixed(1));
+          pct.textContent = Math.round(p * 100) + '%';
+          stat.textContent = t <= 0 ? '等待开始…' : (p >= 1 ? '烧录完成' : `正在写第 ${cur + 1} 块 / 4`);
+          blks.forEach((g, i) => {
+            const bp = clamp01(p * 4 - i);
+            g.style.opacity = eo(l, .5 + i * .1, .5).toFixed(3);
+            fills[i].style.opacity = (bp * .92).toFixed(3);
+            g.classList.toggle('done', bp >= 1);
+            g.classList.toggle('cur', i === cur);
+          });
+          logs.forEach((n, i) => {
+            n.style.opacity = i === 2 ? eo(t, TOTAL + .05, .5).toFixed(3) : eo(l, .6 + i * .45, .5).toFixed(3);
+          });
+          const dT = t - TOTAL;
+          const okOn = dT > 0 ? eo(dT, 0, .45) : 0;
+          ok.style.opacity = okOn.toFixed(3);
+          oktick.style.strokeDashoffset = (1 - clamp01(dT / .5)).toFixed(3);
+          okt.style.opacity = eo(dT, .35, .5).toFixed(3);
+          if (dT > 0) {
+            const ph = frac(dT / 1.8);
+            okring.setAttribute('r', (62 + ph * 28).toFixed(1));
+            okring.style.opacity = (.55 * (1 - ph)).toFixed(3);
+          } else okring.style.opacity = '0';
+          foot.style.opacity = eo(l, 3.0, .7).toFixed(3);
+        }
+      };
+    },
+
+    /* 30 配网四跳（第 5 期 · 第 4 课）：板子热点 → 手机 → 浏览器 192.168.4.1 → 家里 Wi-Fi
+       SVG 原生动画：三道弧线描边生长 + 数据包圆点沿线跑（getPointAtLength）
+       + 到站节点高亮（class 切换）+ 热点雷达圈 r/opacity 循环
+       props: head / nodes[{icon,t,s}] / chips[] / foot */
+    wifi(p_) {
+      const nodes = (p_.nodes || []).slice(0, 4);
+      const NX = [190, 600, 1010, 1420], NY = 258;
+      const COL = ['#E8604C', '#2E8BF0', '#0E9C79', '#7C5CD6'];
+      const ICON = {
+        board: `<rect x="-36" y="-46" width="72" height="92" rx="12"/><circle cx="-18" cy="28" r="5"/><circle cx="0" cy="28" r="5"/><circle cx="18" cy="28" r="5"/><circle cx="-14" cy="-22" r="4"/><circle cx="0" cy="-22" r="4"/><circle cx="14" cy="-22" r="4"/><circle cx="-14" cy="-6" r="4"/><circle cx="0" cy="-6" r="4"/><circle cx="14" cy="-6" r="4"/>`,
+        phone: `<rect x="-28" y="-48" width="56" height="96" rx="12"/><line x1="-9" y1="36" x2="9" y2="36"/><line x1="-14" y1="-34" x2="14" y2="-34"/>`,
+        browser: `<rect x="-46" y="-38" width="92" height="76" rx="10"/><line x1="-46" y1="-16" x2="46" y2="-16"/><circle cx="-34" cy="-27" r="3"/><circle cx="-24" cy="-27" r="3"/><circle cx="-14" cy="-27" r="3"/><path d="M-26 6 H26 M-26 20 H10"/>`,
+        wifi: `<path d="M-40 -6 A56 56 0 0 1 40 -6"/><path d="M-26 10 A36 36 0 0 1 26 10"/><circle cx="0" cy="28" r="8"/>`
+      };
+      const arcs = [0, 1, 2].map(i => {
+        const x0 = NX[i] + 92, x1 = NX[i + 1] - 92, mx = (NX[i] + NX[i + 1]) / 2;
+        return `M${x0} ${NY} Q ${mx} ${NY - 150} ${x1} ${NY}`;
+      });
+      const el = mk('div', 'wf', `
+        <div class="wf-head">${p_.head || ''}</div>
+        <svg class="wf-svg" viewBox="0 0 1600 620">
+          ${arcs.map((d, i) => `<path class="wf-arc" d="${d}" pathLength="1" stroke="${COL[i]}"/>`).join('')}
+          ${nodes.map((n, i) => {
+            const ss = String(n.s || '').split('\n');
+            return `<g class="wf-node" style="color:${COL[i]};--c:${COL[i]}">
+              ${i === 0 ? `<circle class="wf-rip" cx="${NX[i]}" cy="${NY}" r="90"/><circle class="wf-rip" cx="${NX[i]}" cy="${NY}" r="90"/>` : ''}
+              <circle class="wf-ring" cx="${NX[i]}" cy="${NY}" r="88"/>
+              <g transform="translate(${NX[i]} ${NY})"><g class="wf-ico" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">${ICON[n.icon] || ICON.board}</g></g>
+              <text class="wf-t" x="${NX[i]}" y="${NY + 156}" text-anchor="middle">${n.t || ''}</text>
+              <text class="wf-s" x="${NX[i]}" y="${NY + 196}" text-anchor="middle">${ss[0] || ''}</text>
+              <text class="wf-s" x="${NX[i]}" y="${NY + 228}" text-anchor="middle">${ss[1] || ''}</text>
+            </g>`;
+          }).join('')}
+          <circle class="wf-dot" cx="0" cy="0" r="12" opacity="0"/>
+        </svg>
+        <div class="wf-chips">${(p_.chips || []).map(c => `<span class="wf-chip">${c}</span>`).join('')}</div>
+        <div class="wf-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.wf-head'), foot = q('.wf-foot');
+      const nodesEl = qa('.wf-node'), arcsEl = qa('.wf-arc'), dot = q('.wf-dot');
+      const rips = qa('.wf-rip'), chipsEl = qa('.wf-chip');
+      const al = arcsEl.map(a => a.getTotalLength());
+      const T0 = 1.3, HOP = 1.0, PAUSE = 1.8, CYC = 3 * HOP + PAUSE;
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          nodesEl.forEach((g, i) => rise(g, eo(l, .3 + i * .2, .6), 18));
+          rips.forEach((r, k) => {
+            const on = eo(l, .8, .5);
+            const ph = frac(l / 2.2 + k / 2);
+            r.setAttribute('r', (92 + ph * 52).toFixed(1));
+            r.style.opacity = (on * .38 * (1 - ph)).toFixed(3);
+          });
+          const ts = l - T0;
+          let hop = -1, u = 0, pause = false;
+          if (ts > 0) {
+            const m = ts % CYC;
+            if (m < 3 * HOP) { hop = Math.floor(m / HOP); u = (m - hop * HOP) / HOP; }
+            else { hop = 3; u = 1; pause = true; }
+          }
+          arcsEl.forEach((a, i) => {
+            const pr = ts <= 0 ? 0 : ((pause || hop > i) ? 1 : (hop === i ? u : 0));
+            a.style.strokeDashoffset = (1 - pr).toFixed(3);
+          });
+          nodesEl.forEach((g, i) => {
+            const lit = ts > 0 && (pause || i <= hop || (i === hop + 1 && u > .86));
+            g.classList.toggle('on', lit);
+          });
+          if (ts <= 0 || pause) dot.style.opacity = '0';
+          else {
+            const pt = arcsEl[hop].getPointAtLength(u * al[hop]);
+            dot.setAttribute('cx', pt.x.toFixed(1));
+            dot.setAttribute('cy', pt.y.toFixed(1));
+            dot.style.fill = COL[hop];
+            dot.style.opacity = '1';
+          }
+          chipsEl.forEach((c, i) => {
+            const cp = eo(l, 2.0 + i * .4, .6);
+            c.style.opacity = cp.toFixed(3);
+            c.style.transform = `translateY(${((1 - cp) * 10).toFixed(1)}px)`;
+          });
+          foot.style.opacity = eo(l, 3.4, .7).toFixed(3);
         }
       };
     },

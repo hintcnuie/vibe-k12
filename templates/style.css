@@ -897,3 +897,162 @@ body.portrait .hp-name{font-size:26px;}
 body.portrait .hp-what{font-size:22px;}
 body.portrait .hp-like{font-size:21px;}
 body.portrait .lm-svg{width:1000px;height:auto;}
+
+/* ---------- 25 插口对照（第 4 期 · 第 3 课）：P1/P2 → GPIO → 模块 ---------- */
+.pm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:6px;padding-bottom:44px;}
+.pm-head{font-family:var(--serif);font-size:52px;color:var(--ink);letter-spacing:.08em;opacity:0;}
+.pm-svg{width:1600px;height:640px;overflow:visible;}
+.pm-board,.pm-sock,.pm-gp,.pm-card{opacity:0;}
+.pm-board rect{fill:#1E2A3A;stroke:#2E4A66;stroke-width:3;}
+.pm-board-t{font-family:var(--sans);font-size:24px;letter-spacing:.16em;fill:#9FC0D6;}
+.pm-sock rect{fill:#FFFDF7;stroke-width:3.5;}
+.pm-port{font-family:var(--sans);font-size:50px;font-weight:800;fill:var(--ink);letter-spacing:.04em;}
+.pm-gp rect{fill:#fff;stroke-width:3.5;}
+.pm-gk{font-family:var(--sans);font-size:20px;letter-spacing:.18em;fill:var(--mute);}
+.pm-gv{font-family:var(--serif);font-size:32px;font-weight:700;fill:var(--ink);}
+.pm-wire{fill:none;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.85;}
+.pm-dot{opacity:0;}
+.pm-bg{fill:rgba(255,255,255,.92);stroke-width:2.5;}
+.pm-ct{font-family:var(--serif);font-size:42px;font-weight:700;fill:var(--ink);}
+.pm-cs{font-family:var(--sans);font-size:23px;fill:var(--mute);letter-spacing:.04em;}
+.pm-chip{fill:#F1EDE2;stroke:rgba(18,58,90,.10);stroke-width:1.5;}
+.pm-code{font-family:var(--mono,Menlo,monospace);font-size:24px;fill:#22404F;}
+.pm-dome{fill:#1B2430;}
+.pm-rip{fill:none;stroke:#E8604C;stroke-width:3.5;opacity:0;}
+.pm-foot{font-family:var(--sans);font-size:25px;color:var(--mute);letter-spacing:.06em;opacity:0;}
+
+/* ---------- 26 红外读数（第 4 期 · 第 3 课）：半球波纹 + 方波时间轴 ---------- */
+.ir{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:8px;padding-bottom:44px;}
+.ir-head{font-family:var(--serif);font-size:52px;color:var(--ink);letter-spacing:.08em;opacity:0;}
+.ir-svg{width:1600px;height:620px;overflow:visible;}
+.ir-guide{stroke:rgba(18,58,90,.18);stroke-width:2.5;stroke-dasharray:7 10;opacity:0;}
+.ir-yl{font-family:var(--sans);font-size:23px;fill:var(--ink-2);font-weight:600;}
+.ir-axis{fill:none;stroke:rgba(18,58,90,.40);stroke-width:3.5;stroke-linecap:round;
+  stroke-dasharray:1;stroke-dashoffset:1;}
+.ir-tk{stroke:rgba(18,58,90,.45);stroke-width:3;opacity:0;}
+.ir-xl{font-family:var(--sans);font-size:21px;fill:var(--mute);text-anchor:middle;opacity:0;}
+.ir-band{fill:rgba(232,96,76,.10);stroke:rgba(232,96,76,.45);stroke-width:2.5;stroke-dasharray:8 8;opacity:0;}
+.ir-band-t{font-family:var(--sans);font-size:25px;font-weight:700;fill:#C24A36;letter-spacing:.06em;opacity:0;}
+.ir-mark{font-family:var(--sans);font-size:23px;fill:var(--ink-2);opacity:0;}
+.ir-seg{fill:none;stroke:#2E8BF0;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;}
+.ir-ph{stroke:#2E8BF0;stroke-width:3;stroke-dasharray:6 8;opacity:0;}
+.ir-phd{fill:#2E8BF0;stroke:#fff;stroke-width:3.5;opacity:0;}
+.ir-vbox{fill:#123A5A;stroke:#fff;stroke-width:3;opacity:0;}
+.ir-vbox.on{fill:#E8604C;}
+.ir-vtxt{font-family:var(--mono,Menlo,monospace);font-size:25px;font-weight:700;fill:#fff;opacity:0;}
+.ir-dome-g{opacity:0;}
+.ir-pcb{fill:#2E6B63;stroke:#1E4A45;stroke-width:2.5;}
+.ir-dome{fill:#1B2430;stroke:#0E141B;stroke-width:3;}
+.ir-cap{font-family:var(--sans);font-size:22px;fill:#EAF6F2;letter-spacing:.12em;}
+.ir-wave{fill:none;stroke:#E8604C;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;}
+.ir-big{font-family:var(--serif);font-size:104px;font-weight:700;fill:#123A5A;font-variant-numeric:tabular-nums;}
+.ir-bigl{font-family:var(--sans);font-size:23px;fill:var(--mute);letter-spacing:.12em;}
+.ir-chips{display:flex;gap:22px;margin-top:2px;}
+.ir-chip{font-family:var(--sans);font-size:23px;color:var(--ink-2);padding:10px 22px;
+  border-radius:999px;background:rgba(232,96,76,.09);border:1.5px solid rgba(232,96,76,.30);opacity:0;}
+.ir-foot{font-family:var(--sans);font-size:25px;color:var(--mute);letter-spacing:.06em;opacity:0;}
+
+/* ---------- 27 14 颗彩灯（第 4 期 · 第 3 课）：彩虹灯环 + 亮灭方波 ---------- */
+.rr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:8px;padding-bottom:44px;}
+.rr-head{font-family:var(--serif);font-size:52px;color:var(--ink);letter-spacing:.08em;opacity:0;}
+.rr-svg{width:1600px;height:620px;overflow:visible;}
+.rr-orbit{fill:none;stroke:rgba(18,58,90,.22);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;}
+.rr-led{opacity:0;fill-opacity:.10;stroke:#fff;stroke-width:2.5;}
+.rr-num{font-family:var(--sans);font-size:21px;fill:var(--mute);font-weight:600;opacity:0;}
+.rr-state{font-family:var(--mono,Menlo,monospace);font-size:31px;font-weight:700;fill:#2E8BF0;}
+.rr-state.off{fill:#8FA3B8;}
+.rr-sub{font-family:var(--sans);font-size:22px;fill:var(--mute);letter-spacing:.12em;}
+.rr-c{font-family:var(--mono,Menlo,monospace);font-size:25px;fill:#8FA3B8;opacity:0;}
+.rr-c1{fill:#2E8BF0;}
+.rr-c.cur{font-weight:700;}
+.rr-wave{fill:none;stroke:#CBD9E4;stroke-width:4;stroke-linejoin:round;}
+.rr-wave-on{fill:none;stroke:#2E8BF0;stroke-width:5.5;stroke-linejoin:round;}
+.rr-tk{stroke:rgba(18,58,90,.35);stroke-width:2.5;}
+.rr-xl{font-family:var(--sans);font-size:19px;fill:var(--mute);text-anchor:middle;}
+.rr-mk{font-family:var(--sans);font-size:22px;fill:var(--ink-2);font-weight:600;opacity:0;}
+.rr-dot{fill:#2E8BF0;stroke:#fff;stroke-width:3;opacity:0;}
+.rr-m1,.rr-m2{font-family:var(--mono,Menlo,monospace);font-size:24px;fill:#22404F;opacity:0;}
+.rr-m3{font-family:var(--sans);font-size:25px;fill:var(--ink-2);font-weight:600;opacity:0;}
+.rr-foot{font-family:var(--sans);font-size:25px;color:var(--mute);letter-spacing:.06em;opacity:0;}
+
+/* ---------- 28 一次欢迎的接力赛（第 4 期 · 第 3 课）：三路同时 0→2.6 秒 ---------- */
+.rl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:8px;padding-bottom:40px;}
+.rl-head{font-family:var(--serif);font-size:52px;color:var(--ink);letter-spacing:.08em;opacity:0;}
+.rl-svg{width:1600px;height:640px;overflow:visible;}
+.rl-grid{stroke:rgba(18,58,90,.10);stroke-width:2;stroke-dasharray:5 9;opacity:0;}
+.rl-tick{font-family:var(--sans);font-size:20px;fill:var(--mute);text-anchor:middle;opacity:0;}
+.rl-lane{opacity:0;}
+.rl-t{font-family:var(--sans);font-size:33px;font-weight:700;fill:var(--ink);}
+.rl-s{font-family:var(--mono,Menlo,monospace);font-size:19px;fill:#4E7C90;}
+.rl-n{font-family:var(--sans);font-size:22px;fill:var(--ink-2);}
+.rl-win{fill:#16202B;}
+.rl-mq{font-family:var(--mono,Menlo,monospace);font-size:54px;font-weight:700;fill:#7CE0FF;letter-spacing:.06em;opacity:0;}
+.rl-bar{stroke:#CBD9E4;stroke-width:6;stroke-linecap:round;}
+.rl-bar.on{stroke:#2E8BF0;}
+.rl-led{fill-opacity:.14;}
+.rl-wave{fill:none;stroke:#CBD9E4;stroke-width:4;stroke-linejoin:round;}
+.rl-wave-lit{fill:none;stroke:#E8604C;stroke-width:5.5;stroke-linejoin:round;}
+.rl-ph{stroke:#123A5A;stroke-width:3;stroke-dasharray:6 8;opacity:0;}
+.rl-phd{fill:#123A5A;stroke:#fff;stroke-width:3.5;opacity:0;}
+.rl-done{font-family:var(--sans);font-size:26px;font-weight:700;fill:#0E9C79;letter-spacing:.06em;opacity:0;}
+.rl-foot{font-family:var(--sans);font-size:25px;color:var(--mute);letter-spacing:.06em;opacity:0;}
+
+/* ---------- 29 网页刷机（第 5 期 · 第 4 课）：4 块固件 + 进度条 + 烧录完成 ---------- */
+.fs{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:8px;padding-bottom:44px;}
+.fs-head{font-family:var(--serif);font-size:52px;color:var(--ink);letter-spacing:.08em;opacity:0;}
+.fs-svg{width:1600px;height:620px;overflow:visible;}
+.fs-card{opacity:0;}
+.fs-bg{fill:rgba(255,255,255,.92);stroke:rgba(18,58,90,.14);stroke-width:2.5;}
+.fs-tab{fill:#E8604C;}
+.fs-tabt{font-family:var(--sans);font-size:20px;font-weight:700;fill:#fff;letter-spacing:.10em;}
+.fs-file{font-family:var(--mono,Menlo,monospace);font-size:25px;fill:#22404F;}
+.fs-big{font-family:var(--serif);font-size:44px;font-weight:700;fill:var(--ink);}
+.fs-meta{font-family:var(--sans);font-size:23px;fill:var(--ink-2);}
+.fs-bul{font-family:var(--sans);font-size:22px;fill:#4E7C90;}
+.fs-pill{fill:#EAF4FF;stroke:rgba(46,139,240,.45);stroke-width:2;}
+.fs-pillt{font-family:var(--sans);font-size:22px;font-weight:700;fill:#1D6FA5;}
+.fs-blk{opacity:0;}
+.fs-blkb{fill:#F1EDE2;stroke:rgba(18,58,90,.12);stroke-width:2;}
+.fs-blkf{fill:#2E8BF0;opacity:0;}
+.fs-blkt{font-family:var(--sans);font-size:28px;font-weight:700;fill:#5C6B78;}
+.fs-blk.done .fs-blkt{fill:#fff;}
+.fs-blk.cur .fs-blkb{stroke:#2E8BF0;stroke-width:4;}
+.fs-bar{fill:#E7EEF4;}
+.fs-barfill{fill:#2E8BF0;}
+.fs-stat{font-family:var(--sans);font-size:25px;font-weight:600;fill:var(--ink-2);}
+.fs-pct{font-family:var(--serif);font-size:30px;font-weight:700;fill:#123A5A;font-variant-numeric:tabular-nums;}
+.fs-log{font-family:var(--mono,Menlo,monospace);font-size:24px;fill:#22404F;opacity:0;}
+.fs-ok{opacity:0;}
+.fs-okc{fill:#E7F7EF;stroke:#0E9C79;stroke-width:5;}
+.fs-okring{fill:none;stroke:#0E9C79;stroke-width:3.5;opacity:0;}
+.fs-oktick{fill:none;stroke:#0E9C79;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;}
+.fs-okt{font-family:var(--serif);font-size:32px;font-weight:700;fill:#0E9C79;letter-spacing:.08em;opacity:0;}
+.fs-foot{font-family:var(--sans);font-size:25px;color:var(--mute);letter-spacing:.06em;opacity:0;}
+
+/* ---------- 30 配网四跳（第 5 期 · 第 4 课）：热点 → 手机 → 浏览器 → 家里 Wi-Fi ---------- */
+.wf{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:6px;padding-bottom:44px;}
+.wf-head{font-family:var(--serif);font-size:52px;color:var(--ink);letter-spacing:.08em;opacity:0;}
+.wf-svg{width:1600px;height:620px;overflow:visible;}
+.wf-arc{fill:none;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.9;}
+.wf-node{opacity:0;}
+.wf-rip{fill:none;stroke:#E8604C;stroke-width:3;opacity:0;}
+.wf-ring{fill:#fff;stroke:rgba(18,58,90,.18);stroke-width:3;}
+.wf-node.on .wf-ring{stroke:var(--c);stroke-width:6;}
+.wf-ico{color:#A9BCCB;}
+.wf-node.on .wf-ico{color:var(--c);}
+.wf-t{font-family:var(--sans);font-size:31px;font-weight:700;fill:var(--mute);}
+.wf-node.on .wf-t{fill:var(--ink);}
+.wf-s{font-family:var(--sans);font-size:23px;fill:#4E7C90;}
+.wf-dot{fill:#2E8BF0;stroke:#fff;stroke-width:4;opacity:0;}
+.wf-chips{display:flex;gap:22px;margin-top:2px;}
+.wf-chip{font-family:var(--sans);font-size:23px;color:var(--ink-2);padding:10px 22px;
+  border-radius:999px;background:rgba(46,139,240,.09);border:1.5px solid rgba(46,139,240,.28);opacity:0;}
+.wf-foot{font-family:var(--sans);font-size:25px;color:var(--mute);letter-spacing:.06em;opacity:0;}
