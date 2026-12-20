@@ -171,6 +171,10 @@ vibe-k12/
 | `out/alphapi2/douyin/alphapi2-douyin.mp4` | 同上的抖音竖版（1080×1920 · 9:16 · 18 屏小标题 · 音轨取横版 alphapi2.mp4 · 栏目名 `vibe-k12 · AlphaPi 第 1 课` · 投稿清单 `docs/alphapi2-douyin-publish.md`） | 378.6s | `content/alphapi2.json` |
 | `out/alphapi3/alphapi3.mp4` | 按一下按钮，它就说话：AlphaPi Zero 第 2 课（第三期 · 横版 16:9 · B站 · 22 屏 94 句 · 板子三件零件：灯照旧滚字 / 按一下按钮就能发出声音 / 喇叭第一次开口 · 九行 hello_only_c3.py → 十七行 hello_keys_c3.py（多出八行全在管按钮）· 配对表 A/B/C → A.dat/B.dat/C.dat · led_show_string_async 派活不站着等 · 每 0.1 秒拍一张按键照片，只认 0→1 的上升沿 · 门铃与三根手指 GPIO 10/1/3 · 声音卡片：TTS 念一声（音色 news_f）→ 24k/16bit WAV → 22050 格/8 位/46 字节标签，音量拉长 1.82 倍，C 收听两遍「西」中间停 0.15s · 送进还是那三步，只换文件名 · 真踩过的坑：循环里问小助手问多了板子睡着 → 改成直读 GPIO · 三件事同时发生 · v2 按文档 2.1 增补 4 屏：13 行 vs 63 行清单变长（`growth`）/ 这 3.5 秒怎么等（`tickclock`）/ 多了 3 个小帮手（`helpers`）/ 主循环四个站（`loopmap`）；并升级 `statement` 笔刷下划线、`flow` SVG 箭头+流动光点、`figure` 四角取景角标 · girl_ertong_mengmengbaobei + boy_hero） | 416.2s | `content/alphapi3.json` |
 | `out/alphapi3/douyin/alphapi3-douyin.mp4` | 同上的抖音竖版（1080×1920 · 9:16 · 22 屏小标题 · 音轨取横版 alphapi3.mp4 · 栏目名 `vibe-k12 · AlphaPi 第 2 课` · 投稿清单 `docs/alphapi3-douyin-publish.md`） | 416.2s | `content/alphapi3.json` |
+| `out/alphapi4/alphapi4.mp4` | 三步做出迎宾小机器人：AlphaPi Zero 第 3 课（第四期 · 横版 16:9 · B站 · 25 屏 107 句 1951 字 · 两个新零件：红外人体感应模块插 P1 = 5 号脚 / RGB 彩灯板插 P2 = 4 号脚 · 三小步：红外眼睛每 0.2 秒读一次（预热十几秒·挥挥手）→ ShowRainbow 亮半秒 clear 灭半秒（板上 1–14 号 = 程序 0–13）→ 做声音卡片 welcome.dat，do_welcome 派活 + play_record_loop 打心跳 · 真坑：心跳循环里睡 150ms 声音会断断续续，改成心跳全速打、彩灯每 180ms 换一次，整段 2.6 秒 · 只认 0→1 上升沿 · 四道新 SVG 动画模板 `pinmap` / `irsense` / `rgbring` / `relay` · girl_ertong_mengmengbaobei + boy_hero） | 500.9s | `content/alphapi4.json` |
+| `out/alphapi4/douyin/alphapi4-douyin.mp4` | 同上的抖音竖版（1080×1920 · 9:16 · 25 屏小标题 · 音轨取横版 alphapi4.mp4 · 栏目名 `vibe-k12 · AlphaPi 第 3 课` · 投稿清单 `docs/alphapi4-douyin-publish.md`） | 500.9s | `content/alphapi4.json` |
+| `out/alphapi5/alphapi5.mp4` | 给 Zero 刷上小智 AI：AlphaPi Zero 第 4 课（第五期 · 横版 16:9 · B站 · 26 屏 118 句 1945 字 · 刷机前三件准备 → 先认门牌号（AlphaPi2 vs ONES2）→ esptool 备份 read-flash → Failed to connect 查串口 → 网页刷机 `AlphaPi_Xiaozhi_Flasher_V2.4.16.html` 分文件烧录 → 串口看到 V2.4.16 → 配网四跳（热点 → 手机 → 192.168.4.1 → 家里 2.4GHz Wi-Fi）→ xiaozhi.me 绑定 6 位号码，旧号码不作数 → 按住 C 键说话 → write-flash 写回备份 → 给大人的五条小规矩 → 步骤太多请 AI 帮手 + Skill 是给 AI 的说明书（8 件事）· 新增两个 SVG 动画模板 `flash` / `wifi` · girl_ertong_mengmengbaobei + boy_hero） | 513.4s | `content/alphapi5.json` |
+| `out/alphapi5/douyin/alphapi5-douyin.mp4` | 同上的抖音竖版（1080×1920 · 9:16 · 26 屏小标题 · 音轨取横版 alphapi5.mp4 · 栏目名 `vibe-k12 · AlphaPi 第 4 课` · 投稿清单 `docs/alphapi5-douyin-publish.md`） | 513.4s | `content/alphapi5.json` |
 | `out/python4/python4.mp4` | 两行代码，就能打招呼：四年级 Python 第 1–2 课（横版 16:9 · B站 · 23 屏 92 句 1350 字 · 纯软件无实物 · C++ vs Python 对照（`#include <iostream>`/main/分号 vs 两行）· print 三个秘密 · 文字乘法 · input 拿回文字 → int 拆箱 · 变量不写类型 · 命名规矩 · f-string 自我介绍 · 打招呼机器人 · 第 1 课三句话卡 · 五个符号（`/` 得 3.5、`//` 得 3、`%` 取余、`**` 乘方）· 2.0 与奇偶 · 没有 i++ 只有 `+= 1` · 类型转换三兄弟（int(3.9)=3、int("3.5") 报错先 float）· 注释 · 猜数字计算器 + 时间换算器 · 小结卡 · 预告 if · girl_ertong_mengmengbaobei + boy_hero，`compare` 模板 items 不转义需手写 `&lt;`） | 374.7s | `content/python4.json` |
 | `out/py34/py34.mp4` | 会挑路，也会绕圈：四年级 Python 第 3–4 课（横版 16:9 · B站 · 23 屏 92 句 1255 字 · True/False 首字母大写 · 比较答真或假 · `=` 装箱 `==` 比较 · 连续比较三明治 · and/or/not 对照 · 冒号+四格缩进 · IndentationError 与 else 不带条件 · elif 五档 · while 三要素 · 死循环与 Ctrl+C · while True+break 密码锁 · continue 与更新顺序 · 密码是文字要带引号 · 倒计时火箭 · 累加器计数器 · break/continue 对照 · 折纸比珠峰 · girl_ertong_mengmengbaobei + boy_hero） | 360.0s | `content/py34.json` |
 | `out/py56/py56.mp4` | 它自己会数数：四年级 Python 第 5–6 课（横版 16:9 · B站 · 23 屏 92 句 1206 字 · while 自己数 / for 像发牌机 · range(5) 与包头不包尾 · C++ 三段式 vs 一个 range · 步长与倒序 · 终点要加一 · for 遍历字符串 · for/while 什么时候用谁 · 星星塔 · 1 加到 100 · 第 5 课四句话卡 · break 与 continue · 九九乘法表嵌套循环 · 内层 break 只跳内层 · 计数与标记两个罐子 · 幸运数字 · 鸡兔同笼 · 三个罐子对照 · 第 6 课四句话卡 · 预告列表 · 封面插图沿用 `assets/py56/images/py-art.png` → 剧本里写 `assets/images/py-art.png`，girl_ertong_mengmengbaobei + boy_hero） | 358.0s | `content/py56.json` |
@@ -187,6 +191,8 @@ vibe-k12/
 | `第1期-从ESP32到AlphaPi/` | 横版（带字幕 B站母版）· 封面 · 抖音竖版 · 抖音封面 9:16 / 3:4 |
 | `第2期-让25颗小灯说出HELLO/` | 横版 · 封面 · 头条版 · 头条封面 · 抖音竖版 · 抖音封面 9:16 / 3:4 |
 | `第3期-按一下按钮它就说话/` | 横版 · 封面 · 抖音竖版 · 抖音封面 9:16 / 3:4（第三期没做头条版） |
+| `第4期-三步做出迎宾小机器人/` | 横版 · 封面 · 头条版 · 头条封面 · 抖音竖版 · 抖音封面 9:16 / 3:4 |
+| `第5期-给Zero刷上小智AI/` | 横版 · 封面 · 头条版 · 头条封面 · 抖音竖版 · 抖音封面 9:16 / 3:4 |
 
 命名沿用 `<中文标题>-<类型>.<ext>`。备份顺序固定：先 `md5` 核对本地 `out/`、`covers/` 与 NAS 同名文件 → 覆盖同名文件 → 再删旧版，别让旧版本留在 NAS 上（第二、三期换过封面板子实拍，曾出现 NAS 里还是旧片的情况）。
 
@@ -270,7 +276,7 @@ cd vibe-k12
 | `seasons_pie` | 大圆切成四块披萨扇形，逐块旋转生长，末块描红弧 | `head` `items[{t,s}]` `active` |
 | `seasons` | 四个圆环并列（早期版，保留兼容） | `items[{t,s}]` `active` |
 | `terms_circle` | 黄道圆盘：圆环 → 十字四分 → 12 月辐条 → 24 节气辐条逐条生长，24 个节气名按黄经落位，二分二至（春分/夏至/秋分/冬至）描红；`focus` 指到某个节气时，那一块扇形从圆心长出来并呼吸，标签放大描红加光环，其余节气压暗 | `head` `focus` |
-| `statement` | 两行大字陈述 + SVG 笔刷下划线（`stroke-dashoffset` 描出来）+ 脚注；`theme-kids` 额外显示几枚缓慢浮动的小圆点装饰 | `lines[]` `foot` |
+| `statement` | 两行大字陈述 + SVG 笔刷下划线（`stroke-dashoffset` 描出来）+ 脚注；`theme-kids` 额外显示几枚缓慢浮动的小圆点装饰。`s2` 可单独调第二行字号（默认 150px；长英文串如 `file:// · localhost · HTTPS` 用 108 防左右溢出） | `lines[]` `foot` `s2` |
 | `bigchar` | 超大单字 + 拼音 + 释义 + 对照条目 | `char` `pinyin` `gloss` `pairs[{k,v}]` |
 | `quote` | 竖排引文 + 出处；`lines[]` 每列为一句（≤7 字防自动折列），`font` 可覆盖竖排字号；`mode:"h"` 改横排童谣体（长句子、多行歌词用它，避免竖排顶到装饰线） | `lines[]` `source` `font` `mode` |
 | `compare` | 左右两栏对比 | `left{title,items[]}` `right{...}` |
@@ -296,6 +302,12 @@ cd vibe-k12
 | `tickclock` | 两条时间轴对比「怎么等」：上道一条大弧线睡到底 + zzz 上飘 + 闹钟响；下道 35 格刻度（每 0.1 秒）被播放头循环扫亮、实时毫秒/次数读数，到 3500 毫秒提示「喊滚一圈」 | `head` `lane1{tag,title,code,bubble,end}` `lane2{tag,title,code,end}` `chips[]` `foot` |
 | `helpers` | 三个「小帮手」并排卡：序号徽章 + 内联 SVG 线稿图标逐笔描边画出（哨子 / 相机 / 图书卡，`pathLength=1` + `stroke-dashoffset`），随后三卡按节奏轮播高亮 | `head` `sub` `cards[{n,name,icon,what,like}]` `foot` |
 | `loopmap` | 主循环「跑道」：体育场形环形轨道，流动虚线绕圈，一颗小圆点沿路径循环奔跑，靠近哪个站点哪站就高亮 | `head` `stations[{t,s}] ×4` `foot` |
+| `pinmap` | 插口对照（第四期）：左边板子 P1/P2 两个插口 → 中间脚号小胶囊 → 右边模块卡；SVG 连线 `pathLength=1` 描边生长 + 流光圆点沿线跑，模块卡依次弹入，红外半球发波纹、彩灯板跑马 | `head` `board` `rows[{port,gpio,mod,code}]` `foot` |
+| `irsense` | 红外读数时间轴（第四期）：`0 → 1 → 0` 方波按播放头进度描出，播放头线/点推进，半球波纹只在读数为 1 时发射，右侧 `v = 0/1` 气泡翻牌 | `head` `total` `hi` `chips[]` `foot` |
+| `rgbring` | 14 颗彩灯环（第四期）：14 颗 LED 环绕 1 秒周期逐颗点亮，中心文字在 `ShowRainbow()` / `clear()` 间切换，右侧节奏条被 `clipPath` 推进 | `head` `onText` `offText` `foot` |
+| `relay` | 一次欢迎的「接力赛」（第四期）：屏幕/喇叭/彩灯三路 0→2.6 秒同时跑；走马灯 `x` 平移滚出 Welcome（滚到窗口正中停）、声波竖线随播放头起伏、彩灯每 180ms 翻转、方波 `clipPath` 画亮 | `head` `dur` `flip` `lanes[{t,s,note}]` `foot` |
+| `flash` | 网页刷机（第五期）：左侧 HTML 文件卡，右侧 4 块固件（引导程序/分区表/资源文件/主程序）依次写入，进度条 `width` 推进，烧录日志逐行出现，对勾描边 + 完成圈脉冲 | `head` `html{name,meta,bullets}` `blocks[]` `log[]` `done` `foot` |
+| `wifi` | 配网四跳（第五期）：热点 → 手机 → 浏览器 192.168.4.1 → 家里 Wi-Fi；三道弧线描边生长 + 数据包圆点沿线跑（`getPointAtLength`），到站节点高亮，热点雷达圈 `r/opacity` 循环 | `head` `nodes[{icon,t,s}]` `chips[]` `foot` |
 
 
 要加新模板：在 `templates/scenes.js` 里加一个函数，返回 `{el, update(local,dur)}`，
@@ -448,6 +460,12 @@ renderer: ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630)
 | `statement` | 笔刷下划线 `path` 描出来；`theme-kids` 下几枚小圆点按 `sin/cos` 慢飘、半径呼吸 | 下划线、装饰圆点 |
 | `flow` | 箭头改成内联 SVG 路径描边生长；箭头上沿线跑一颗小红点 | 箭头、小红点 |
 | `figure` | 四角取景角标 SVG 折线逐段描出；图片极慢推近 | 角标、推近 |
+| `pinmap` | 连线 `pathLength=1` + `stroke-dashoffset` 描边生长，流光圆点沿 `getPointAtLength` 跑；模块卡弹入；半球波纹 `r/opacity` 脉冲；彩灯 `fill-opacity` 相位错开跑马 | 连线、流光点、波纹、彩灯 |
+| `irsense` | 方波分段按播放头进度描出；播放头改 `x/y`；`v` 气泡翻牌；半球波纹周期 0.9s（≥0.3s 不频闪） | 方波、播放头、气泡、波纹 |
+| `rgbring` | 14 颗 LED 按 1.0s 周期逐颗改 `r` + `fill-opacity`；中心文字切换；节奏条 `clipPath` 宽度推进 | 彩灯、中心文字、节奏条 |
+| `relay` | 走马灯 `x` 平移（`clipPath` 窗口裁切）；42 根声波竖线 `y1/y2` 随播放头起伏；彩灯 180ms 翻转；方波 `clipPath` 画亮 | 走马灯、声波、彩灯、方波 |
+| `flash` | 进度条 `rect` 的 `width` 属性；4 块固件 `fill-opacity` 依次亮；对勾 `pathLength` 描边；完成圈 `r/opacity` 脉冲 | 进度条、固件块、对勾、完成圈 |
+| `wifi` | 弧线 `pathLength=1` 描边生长；数据包圆点沿 `getPointAtLength` 跑；到站节点 class 高亮；雷达圈 `r/opacity` 循环 | 弧线、数据包、节点高亮、雷达圈 |
 
 **新模板自检**：`snap.py` 在动画起点 / 中段 / 末尾各抽一帧，三帧画面必须真的不一样（不是只有透明度变化）；再确认 `local` 跳回同一时刻画面能复原。
 
@@ -808,7 +826,7 @@ def raster_to_svg(image_bytes: bytes, engine: str = "tracer") -> str:
 
 同一条片子投三个平台，要求完全不同。**下面这张表是生成内容前的检查依据**，不是发完再补。
 
-本期 AlphaPi 已经按平台拆好了两份可照着填的清单：横版 B 站见 `docs/alphapi-bili-publish.md`，竖版抖音见 `docs/alphapi-douyin-publish.md`。第二、三期抖音竖版（成片 `out/alphapi2/douyin/alphapi2-douyin.mp4`、`out/alphapi3/douyin/alphapi3-douyin.mp4` + 竖版封面）的清单见 `docs/alphapi2-douyin-publish.md`、`docs/alphapi3-douyin-publish.md`。
+本期 AlphaPi 已经按平台拆好了两份可照着填的清单：横版 B 站见 `docs/alphapi-bili-publish.md`，竖版抖音见 `docs/alphapi-douyin-publish.md`。第二至五期抖音竖版（成片 `out/alphapi2/douyin/alphapi2-douyin.mp4`、`out/alphapi3/douyin/alphapi3-douyin.mp4`、`out/alphapi4/douyin/alphapi4-douyin.mp4`、`out/alphapi5/douyin/alphapi5-douyin.mp4` + 竖版封面）的清单见 `docs/alphapi2-douyin-publish.md`、`docs/alphapi3-douyin-publish.md`、`docs/alphapi4-douyin-publish.md`、`docs/alphapi5-douyin-publish.md`；第四、五期的横版 B 站清单见 `docs/alphapi4-bili-publish.md`、`docs/alphapi5-bili-publish.md`。
 
 | 维度 | 抖音 | 小红书 | B 站 |
 |---|---|---|---|
@@ -887,8 +905,10 @@ ffmpeg -i /tmp/c43.png -vf scale=520:-1 /tmp/c43s.png                        # �
 # 2) 出竖版（每期先在 build_douyin.py 的 EPISODES 里补 top 与 LABELS）
 ~/miniconda3/envs/vibe12/bin/python tools/build_douyin.py alphapi2
 ~/miniconda3/envs/vibe12/bin/python tools/build_douyin.py alphapi3
+~/miniconda3/envs/vibe12/bin/python tools/build_douyin.py alphapi4
+~/miniconda3/envs/vibe12/bin/python tools/build_douyin.py alphapi5
 # 3) 出抖音封面（9:16 与 3:4；封面文案/图片在 make_cover_douyin.py 的 EPISODES 里，可带 slug 只出某期）
-~/miniconda3/envs/vibe12/bin/python tools/make_cover_douyin.py alphapi2 alphapi3
+~/miniconda3/envs/vibe12/bin/python tools/make_cover_douyin.py alphapi2 alphapi3 alphapi4 alphapi5
 ```
 
 ### 改版式的工作量（重要）
