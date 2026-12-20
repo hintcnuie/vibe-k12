@@ -333,7 +333,8 @@ K12 片子最常见的败笔是"文字很多、图形很少"：念起来都对�
 4. **一屏两个焦点上限**。一个运动主体群 + 一块读数；再多就拆屏，宁可多一屏也不要挤。
 5. **风格统一**。线稿图标，不用 emoji 当主体、不用照片；同一屏的图标粗细与颜色数量一致（<=2 个强调色）。
 6. **手机尺寸自检**。把画面缩到 360px 宽看：如果只看图形说不出这一屏在讲什么，这一屏就不合格。
-7. **每期 1–2 个图形动画**。入场弹出、淡入淡出不算动画；每期至少要有 1–2 个"由时间驱动、画面状态真的会变"的图形动作（雪花循环飘落、雪花落手化成水滴、动物沿跑道位移、相遇进度条增长等）。整期只有静态卡片堆叠的片子不合格。
+7. **每期必须做 SVG 原生动画（硬性，2026-12-21 定）**。入场弹出、淡入淡出不算动画；**每一期至少要有 1 个（建议 2–4 个）"由时间驱动、画面状态真的会变"的 SVG 原生图形动作**——描边生长、属性插值、沿线奔跑、循环点亮、渐变推近都算。第三期 v2 把 `growth` / `tickclock` / `helpers` / `loopmap` 四个 SVG 动画屏加上去之后，观众反馈"画面不单调了、播放效果明显变好"（issue #27 / #29）。**整期只有静态卡片堆叠、或者只有淡入上浮的片子，不再算合格交付**。具体写法见下面「SVG 原生动画（每期必做）」和「视觉设计规范 → 4. 可纳入的 7 种动效」。
+   落地办法：写剧本时先给每期挑 2–4 个"必须动起来"的知识点，各自配一个原生 SVG 动画模板（或把现有模板的静态图升级成 SVG 动画），再写其他屏。
 
 配套写法：
 - 表格类场景直接在 `content/*.json` 里写 `rows[].icon = "rabbit" / "squirrel" / "monkey" / "walker" / "plane" / "sound" / "light" / "van" / "car" / "clock" / "snowman" / "tanghulu" / "fire" / "porridge" / "skate" / "fisherman"`，首列会自动挂图。
@@ -418,12 +419,37 @@ renderer: ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630)
 **注意**：`filter: blur/glow` 这类逐帧重算的滤镜比 3D 还贵，现有模板刻意没用；
 `transform/opacity/clip-path` 是合成层操作，几乎免费。
 
-**SVG 原生动画的写法（第三期 v2 定的，新模板照此办）**：一份 SVG 模板只把会动的量做成参数——
-`stroke-dasharray:1` + `pathLength="1"` 配 `stroke-dashoffset: 1→0` 做描边生长；改 `d`/`cx`/`cy`/`r`/`x`/`y` 属性做位移、沿线跑点和脉冲；
-`transform: scale/translate` + `opacity` 做浮现；`viewBox` 或整块 `svg` 的 `scale` 做推近。时间只能是 `local` 的纯函数（循环用 `frac(t/周期)`），
-才能任意跳帧重渲。示例：`growth` 行条生长 + 计数、`tickclock` 刻度点亮、`helpers` 图标描边、`loopmap` 小圆点绕圈、
-`statement` 笔刷下划线、`flow` SVG 箭头 + 流动光点、`figure` 四角取景角标。
-**坑**：SVG 元素上的 `opacity` 写在 CSS 里会盖过 `setAttribute('opacity')`，动透明度要用 `el.style.opacity`。
+#### SVG 原生动画（每期必做，第三期 v2 定，新模板照此办）
+
+**为什么写进规范**：第三期 v2 在 `statement` / `flow` / `figure` 上升级、并新增 `growth` / `tickclock` / `helpers` / `loopmap` 四屏纯 SVG 动画后，观众反馈画面不再单调、播放效果明显变好（issue #27、#29）。从第四期起，**每一期至少 1 个（建议 2–4 个）SVG 原生动画屏**，不再接受整期静态卡片堆叠。
+
+**四条原则（与 SVG 动画通用做法一致）**
+
+1. **一份参数化 SVG 模板**：一屏一个模板函数 `(props) => {el, update(local, dur)}`，只把"会动的量"（进度、位置、半径、颜色、透明度）做成 `update` 里的参数，图形本体是固定 `viewBox` 的 SVG。
+2. **描边生长用 `pathLength="1"`**：SVG 属性 `pathLength="1"` + CSS `stroke-dasharray: 1`，`update` 里写 `path.style.strokeDashoffset = 1 - q`（`q` 是 0→1 的缓动量）。`path` / `line` / `circle` / `rect` / `polyline` 都适用，这是"线条自己画出来"的通用写法。
+3. **位移 / 脉冲改 SVG 属性**：`d`（路径变形）、`cx`/`cy`/`r`（点、圆、脉冲环）、`x`/`y`/`x1`/`x2`/`y1`/`y2`（直线、文字滑动）都在 `update` 里用 `setAttribute` 直接改，浏览器每帧重绘，不需要 CSS 动画。
+4. **循环用 `frac(t/周期)`，透明度 / 推近用 CSS `style.opacity` + `transform`**：`frac(t / 周期)` 取小数部分，保证任意 `local` 得到同一画面；`transform: scale/translate` 做推近、浮现，`el.style.opacity` 做淡入淡出（**不要**把 `opacity` 写进 CSS 再用 `setAttribute`——CSS 会盖掉属性，这个是第三期 v2 踩过的坑）。
+
+**硬规矩**
+
+- `update(local, dur)` 必须是**纯函数**：不读 `Date.now()`、不用 `requestAnimationFrame`、不用 CSS `@keyframes` / `transition`——否则 Playwright 任意跳帧、断点续渲全部失效。
+- 频率红线：循环动画周期 ≥ 0.3s（每秒 ≤ 3 次），别做频闪（光敏风险 + 平台审核）。
+- 只动 `stroke-dashoffset` / SVG 属性 / `transform` / `opacity`，**不用 `filter: blur/glow`**（逐帧重算，比 3D 还贵）。
+- 动效要服务知识点：每个动画对应一句"看得见的因果"（清单怎么变长、时间怎么等、图标怎么画出来、主循环怎么转），不为动而动。
+
+**已落地的参考实现**（都在 `templates/scenes.js`，新模板照着抄）
+
+| 模板 / 屏 | SVG 动画手法 | 动的量 |
+|---|---|---|
+| `growth` | `pathLength=1` + `stroke-dashoffset` 逐行描边长出；数字计数器；描出括号；建完后循环扫光（`frac`） | 行条、计数器、扫描光带 |
+| `tickclock` | 时间轴描边生长；刻度逐格点亮（改 `y1/y2` 高度做弹一下）；播放头改 `x`/`cx`；到点脉冲环改 `r`+`opacity`；`zzz` 循环上飘 | 刻度、播放头、脉冲、z 字 |
+| `helpers` | 内联线稿图标（哨子/相机/图书卡）`pathLength=1` 描边画出，再轻微呼吸缩放；卡片轮播高亮 | 图标描边、图标缩放、卡片高亮 |
+| `loopmap` | 体育场形环路描边生长 + 虚线流动（`stroke-dashoffset` 负偏移）+ 小圆点沿路径跑（分段参数方程算 `cx/cy`）；靠近哪站哪站高亮 | 轨道、流动虚线、圆点、站点 |
+| `statement` | 笔刷下划线 `path` 描出来；`theme-kids` 下几枚小圆点按 `sin/cos` 慢飘、半径呼吸 | 下划线、装饰圆点 |
+| `flow` | 箭头改成内联 SVG 路径描边生长；箭头上沿线跑一颗小红点 | 箭头、小红点 |
+| `figure` | 四角取景角标 SVG 折线逐段描出；图片极慢推近 | 角标、推近 |
+
+**新模板自检**：`snap.py` 在动画起点 / 中段 / 末尾各抽一帧，三帧画面必须真的不一样（不是只有透明度变化）；再确认 `local` 跳回同一时刻画面能复原。
 
 ### 5. 性能预算与双显卡实测
 
