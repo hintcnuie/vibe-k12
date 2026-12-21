@@ -348,7 +348,7 @@
       return {
         el, update(l) {
           ring.style.opacity = ei(l, 0, .9).toFixed(3);
-          diamG.style.opacity = ei(l, .55, 1.0).toFixed(3);
+          diamG.style.opacity = ei(l, .12, .5).toFixed(3);
           spokes12.forEach((n, i) => n.style.opacity = eo(l, 1.5 + i * .1, .6).toFixed(3));
           spokes24.forEach((n, i) => n.style.opacity = eo(l, 2.3 + i * .08, .6).toFixed(3));
           const ft = fi >= 0 ? eo(l, F0, .6) : 0;        // 聚焦进度 0→1

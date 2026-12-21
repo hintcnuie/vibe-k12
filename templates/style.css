@@ -249,7 +249,7 @@ body.theme-kids .st-bg{opacity:1;}
 .tc-svg{width:600px;height:600px;display:block;overflow:visible;}
 .tc-ring{fill:none;stroke:var(--ink-2);stroke-width:1.6;}
 .tc-spoke{stroke:rgba(18,58,90,.28);stroke-width:1.35;stroke-linecap:round;stroke-dasharray:none;}
-.tc-m12 .tc-spoke{stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:none;}
+.tc-diam .tc-spoke,.tc-m12 .tc-spoke{stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:none;}
 .tc-hub{fill:var(--paper);stroke:var(--line);stroke-width:1.2;}
 .tc-hub-t{font-family:var(--serif);font-size:20px;fill:var(--ink);
   text-anchor:middle;dominant-baseline:central;}

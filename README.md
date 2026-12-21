@@ -922,7 +922,7 @@ AlphaPi 对话片用 `player-v.html` 把 16:9 舞台缩进上卡片；节气/单
 - `content/dongzhi-dy.json`：复制原剧本，只改 `meta`：`id: dongzhi-dy`、`width: 1080`、`height: 1920`、`layout: "douyin"`、`base_id: "dongzhi"`（复用 `assets/dongzhi/`，不重复拷素材）。`player.html` 会把 `meta.layout` 打到 `<body>` 上。
 - 配音不重做：把原横版的 `out/dongzhi/audio/seg_*.wav` 拷到 `out/dongzhi-dy/audio/`，跑 `~/miniconda3/envs/vibe12/bin/python engine/build.py content/dongzhi-dy.json --skip-tts`，时间轴与横版逐帧一致（219.95s）。
 - 竖版排法全写在 `templates/style.css` 末尾 `body.douyin ...`：`#stage` 只占上方 1560px，下方留字幕安全区（顶部 y≈1584、左右各 56px、38px 白底圆角胶囊、最多 2 行）；`terms_circle` 圆盘 760px、`compare` 两张卡竖排、`food` 2×2 卡、`fg` 上图下文、`plum` 九朵梅网格在上 + 计数器与说明在下、`q-body.h` 加宽到 920px 防折行。
-- 圆盘细线防断：`terms_circle` 的 24 等分辐条 `.tc-spoke` 要 ≥ 1.35px / 28% alpha（12 等分 1.6px），并显式 `stroke-dasharray:none`；节气圆盘放大到 760px 后，1.1px/13% alpha 的浅色斜线会在 H.264 压缩下断续成“虚线”（2026-12-21 冬至竖版 v2 修复）。
+- 圆盘线条规范：`terms_circle` 的四等分线 `.tc-diam` 与十二等分线 `.tc-m12` 必须同为 `var(--ink-2)` / 1.6px，四等分线开场 0.12–0.5s 同步显出（不要延后淡入），否则 31–32s 四等分线会显得又淡又细、与 33s 的切披萨线不一致；24 等分细线 `.tc-spoke` 保持 ≥ 1.35px / 28% alpha 并显式 `stroke-dasharray:none`，防止 760px 放大后在 H.264 下断续成“虚线”（2026-12-21 冬至竖版 v3 修复）。
 - 封面脚本 `tools/make_cover_dongzhi_dy.py`（1080×1920 与 1080×1440，圆盘与九九消寒图主视觉，底部 380px 不放关键信息）；出片后跑 `~/miniconda3/envs/vibe12/bin/python tools/make_cover_dongzhi_dy.py`。
 
 ### 改版式的工作量（重要）
