@@ -115,6 +115,7 @@ vibe-k12/
 │   ├── jieqi.json     # 二十四节气的由来（横版 16:9 · B站，192.4s，黄道圆盘 24 格动画，Index 童音 boy_hero）
 │   ├── dianci.json    # 电磁铁与电磁起重机（横版 16:9 · B站，~224s，通电吸起/断电掉落演示 + 拼装步骤，Index 童音 boy_hero）
 │   ├── dongzhi.json   # 冬至的故事（横版 16:9 · B站，219.9s，圆盘聚焦冬至 + 九九消寒图 81 瓣染色，Index 童音 boy_hero）
+│   ├── dongzhi-dy.json # 冬至的故事抖音竖版（1080×1920 · 9:16，219.9s，复用原音原时间轴 + body.douyin 原生重排，发布清单 `docs/dongzhi-douyin-publish.md`）
 │   ├── alphapi.json   # 给小学生介绍 AlphaPi，顺便普及一点单片机知识（横版 16:9 · B站，童趣主题，17 屏 63 句双人对话，girl_jie + boy_hero）
 │   └── xiangyu.json    # 相遇问题（竖版 3:4，超出课本，练习用）
 ├── english/            # ★ 第二条生产线：课本跟读视频（课本页原图 + 镜头跟随 + 字幕条）
@@ -165,6 +166,7 @@ vibe-k12/
 | `out/dianci/dianci.mp4` | 电磁铁与电磁起重机（横版 16:9 · B站 · 通电吸起/断电掉落演示 · 五步拼装流程 · Index TTS 真人童音 boy_hero） | ~224s | `content/dianci.json` |
 | `english/unit5-weather/out/unit5-weather.mp4` | 第五单元 Weather 课文跟读（人教五上 · 横版 16:9 · 课本页镜头跟随 + 英中字幕条 · Index 童音 · 语速 90%） | 294.2s | `english/unit5-weather/dialogue.json` |
 | `out/dongzhi/dongzhi.mp4` | 冬至的故事（横版 16:9 · B站 · 节气圆盘聚焦冬至 · 张仲景与娇耳汤 · 九九消寒图 81 瓣逐日染色 · Index TTS 真人童音 boy_hero） | 219.9s | `content/dongzhi.json` |
+| `out/dongzhi-dy/dongzhi-dy.mp4` | 冬至的故事·抖音竖版（1080×1920 · 9:16 · `body.douyin` 原生重排：圆盘 760px / 对比卡竖排 / 美食 2×2 / 人物上图下文 / 九朵梅网格 + 下方安全区大字幕 · 复用横版原音轨，不重配 TTS · 封面 `covers/dongzhi/cover-douyin-9x16.png`、`cover-douyin-3x4.png` · 投稿清单 `docs/dongzhi-douyin-publish.md`） | 219.9s | `content/dongzhi-dy.json` |
 | `out/alphapi/alphapi.mp4`（带字幕 B站母版在 NAS，本地这张是 `alphapi-nosub.mp4`） | 给小学生介绍 AlphaPi，顺便普及一点单片机知识（B站标题；片内标题卡「给小学生介绍 AlphaPi」·横版 16:9 · B站 · 童趣主题 · 17 屏 63 句哥哥妹妹一问一答 · 流程图/加速度计演示 · girl_jie + boy_hero · 板子叫 AlphaPi Zero，念作「阿尔法派 zero」） | 327.9s | `content/alphapi.json` |
 | `out/alphapi/douyin/alphapi-douyin.mp4` | 同上的抖音竖版（1080×1920 · 9:16 · 上半卡片放横版画面 + 下半 84px 大字幕 · 同一配音同一时间轴 · `templates/player-v.html` 逐帧渲染） | 327.9s | `content/alphapi.json` |
 | `out/alphapi2/alphapi2.mp4` | 让 25 颗小灯说出 HELLO：AlphaPi Zero 第 1 课（第二期 · 横版 16:9 · B站 · 20 屏 84 句 · 点阵 = 一张格子图 / 滚字像小火车 / 九行 hello_only_c3.py 逐句拆 / 三步送进板子（插线·找门牌号·一条命令）/ WROTE 307 回执 / deploy_c3.py 四步（Ctrl-C 三连·raw paste·写 main.py·reset）/ 同步与异步 / 3.5 秒是试出来的 / 改一个字再送 / 三条排查 · girl_ertong_mengmengbaobei + boy_hero（第 2 版换女声、台词改成口语，第 3 版男声台词也口语化）· 沿用 `code` 模板，新增 `figure` 位图插画用法） | 378.6s | `content/alphapi2.json` |
@@ -195,6 +197,8 @@ vibe-k12/
 | `第5期-给Zero刷上小智AI/` | 横版 · 封面 · 头条版 · 头条封面 · 抖音竖版 · 抖音封面 9:16 / 3:4 |
 
 命名沿用 `<中文标题>-<类型>.<ext>`。备份顺序固定：先 `md5` 核对本地 `out/`、`covers/` 与 NAS 同名文件 → 覆盖同名文件 → 再删旧版，别让旧版本留在 NAS 上（第二、三期换过封面板子实拍，曾出现 NAS 里还是旧片的情况）。
+
+节气系列（含冬至竖版）归档在 `/Volumes/video/2026/二十四节气/`，命名同样用 `<中文标题>-<类型>.<ext>`。
 
 ## 跑一条片子
 
@@ -826,7 +830,7 @@ def raster_to_svg(image_bytes: bytes, engine: str = "tracer") -> str:
 
 同一条片子投三个平台，要求完全不同。**下面这张表是生成内容前的检查依据**，不是发完再补。
 
-本期 AlphaPi 已经按平台拆好了两份可照着填的清单：横版 B 站见 `docs/alphapi-bili-publish.md`，竖版抖音见 `docs/alphapi-douyin-publish.md`。第二至五期抖音竖版（成片 `out/alphapi2/douyin/alphapi2-douyin.mp4`、`out/alphapi3/douyin/alphapi3-douyin.mp4`、`out/alphapi4/douyin/alphapi4-douyin.mp4`、`out/alphapi5/douyin/alphapi5-douyin.mp4` + 竖版封面）的清单见 `docs/alphapi2-douyin-publish.md`、`docs/alphapi3-douyin-publish.md`、`docs/alphapi4-douyin-publish.md`、`docs/alphapi5-douyin-publish.md`；第四、五期的横版 B 站清单见 `docs/alphapi4-bili-publish.md`、`docs/alphapi5-bili-publish.md`。
+本期 AlphaPi 已经按平台拆好了两份可照着填的清单：横版 B 站见 `docs/alphapi-bili-publish.md`，竖版抖音见 `docs/alphapi-douyin-publish.md`。第二至五期抖音竖版（成片 `out/alphapi2/douyin/alphapi2-douyin.mp4`、`out/alphapi3/douyin/alphapi3-douyin.mp4`、`out/alphapi4/douyin/alphapi4-douyin.mp4`、`out/alphapi5/douyin/alphapi5-douyin.mp4` + 竖版封面）的清单见 `docs/alphapi2-douyin-publish.md`、`docs/alphapi3-douyin-publish.md`、`docs/alphapi4-douyin-publish.md`、`docs/alphapi5-douyin-publish.md`；第四、五期的横版 B 站清单见 `docs/alphapi4-bili-publish.md`、`docs/alphapi5-bili-publish.md`。节气《冬至的故事》抖音竖版清单见 `docs/dongzhi-douyin-publish.md`。
 
 | 维度 | 抖音 | 小红书 | B 站 |
 |---|---|---|---|
@@ -910,6 +914,15 @@ ffmpeg -i /tmp/c43.png -vf scale=520:-1 /tmp/c43s.png                        # �
 # 3) 出抖音封面（9:16 与 3:4；封面文案/图片在 make_cover_douyin.py 的 EPISODES 里，可带 slug 只出某期）
 ~/miniconda3/envs/vibe12/bin/python tools/make_cover_douyin.py alphapi2 alphapi3 alphapi4 alphapi5
 ```
+
+### 节气/单旁白片：原生 9:16 重排（`body.douyin`）
+
+AlphaPi 对话片用 `player-v.html` 把 16:9 舞台缩进上卡片；节气/单旁白片画面本身信息密度低，更适合**原生 1080×1920 重排**（参考大雪竖版做法，冬至落地）：
+
+- `content/dongzhi-dy.json`：复制原剧本，只改 `meta`：`id: dongzhi-dy`、`width: 1080`、`height: 1920`、`layout: "douyin"`、`base_id: "dongzhi"`（复用 `assets/dongzhi/`，不重复拷素材）。`player.html` 会把 `meta.layout` 打到 `<body>` 上。
+- 配音不重做：把原横版的 `out/dongzhi/audio/seg_*.wav` 拷到 `out/dongzhi-dy/audio/`，跑 `~/miniconda3/envs/vibe12/bin/python engine/build.py content/dongzhi-dy.json --skip-tts`，时间轴与横版逐帧一致（219.95s）。
+- 竖版排法全写在 `templates/style.css` 末尾 `body.douyin ...`：`#stage` 只占上方 1560px，下方留字幕安全区（顶部 y≈1584、左右各 56px、38px 白底圆角胶囊、最多 2 行）；`terms_circle` 圆盘 760px、`compare` 两张卡竖排、`food` 2×2 卡、`fg` 上图下文、`plum` 九朵梅网格在上 + 计数器与说明在下、`q-body.h` 加宽到 920px 防折行。
+- 封面脚本 `tools/make_cover_dongzhi_dy.py`（1080×1920 与 1080×1440，圆盘与九九消寒图主视觉，底部 380px 不放关键信息）；出片后跑 `~/miniconda3/envs/vibe12/bin/python tools/make_cover_dongzhi_dy.py`。
 
 ### 改版式的工作量（重要）
 

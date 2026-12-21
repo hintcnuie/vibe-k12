@@ -18,6 +18,7 @@
   /* 主题与版式：meta.theme 决定色板，纵向画幅自动标记 portrait */
   document.body.classList.add('theme-' + (tl.meta.theme || 'paper'));
   if (tl.meta.height > tl.meta.width) document.body.classList.add('portrait');
+  if (tl.meta.layout) document.body.classList.add(tl.meta.layout);
 
   const built = tl.scenes.map(s => {
     const tpl = window.SCENES[s.template];

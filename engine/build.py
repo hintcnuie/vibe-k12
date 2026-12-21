@@ -193,6 +193,8 @@ def main():
         shutil.copy2(ROOT / "templates" / f, out / f)
     # 剧本专属素材（拓片字形、封面插图等），相对路径 assets/<id>/...
     assets_src = ROOT / "assets" / meta["id"]
+    if not assets_src.is_dir() and meta.get("base_id"):
+        assets_src = ROOT / "assets" / meta["base_id"]
     if assets_src.is_dir():
         shutil.copytree(assets_src, out / "assets", dirs_exist_ok=True)
     print(f"■ 时间轴：{total:.2f}s（{int(round(total * fps))} 帧）")
