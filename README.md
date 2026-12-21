@@ -885,7 +885,7 @@ ffmpeg -i out/dongzhi/cover-dial.png -vf crop=1440:1080:240:0 /tmp/c43.png   # �
 ffmpeg -i /tmp/c43.png -vf scale=520:-1 /tmp/c43s.png                        # 模拟站内缩略图
 ```
 
-**一致性**：封面上出现的图形要和成片同构。圆盘节气名从**春分**起、`0°` 在正上方顺时针排，冬至落在 index 18 = **270° 正左**（`templates/scenes.js` 的 `terms_circle` 就是这么排的）；封面若另起一套顺序，观众会发现视频里"冬至"的位置和图不一样。
+**一致性**：封面上出现的图形要和成片同构。圆盘节气名从**立春**起、立春在正上方顺时针排 24 格（四立落在 12/3/6/9 点，春绿/夏粉/秋橙/冬蓝四色分区），冬至落在 index 21 = **315° 左上**（`templates/scenes.js` 的 `terms_circle` 与 `tools/make_cover_dongzhi_dy.py` 同步这么排）；封面若另起一套顺序，观众会发现视频里"冬至"的位置和图不一样。
 
 ### 三个平台通用的红线（不随平台变）
 
@@ -922,7 +922,7 @@ AlphaPi 对话片用 `player-v.html` 把 16:9 舞台缩进上卡片；节气/单
 - `content/dongzhi-dy.json`：复制原剧本，只改 `meta`：`id: dongzhi-dy`、`width: 1080`、`height: 1920`、`layout: "douyin"`、`base_id: "dongzhi"`（复用 `assets/dongzhi/`，不重复拷素材）。`player.html` 会把 `meta.layout` 打到 `<body>` 上。
 - 配音不重做：把原横版的 `out/dongzhi/audio/seg_*.wav` 拷到 `out/dongzhi-dy/audio/`，跑 `~/miniconda3/envs/vibe12/bin/python engine/build.py content/dongzhi-dy.json --skip-tts`，时间轴与横版逐帧一致（219.95s）。
 - 竖版排法全写在 `templates/style.css` 末尾 `body.douyin ...`：`#stage` 只占上方 1560px，下方留字幕安全区（顶部 y≈1584、左右各 56px、38px 白底圆角胶囊、最多 2 行）；`terms_circle` 圆盘 760px、`compare` 两张卡竖排、`food` 2×2 卡、`fg` 上图下文、`plum` 九朵梅网格在上 + 计数器与说明在下、`q-body.h` 加宽到 920px 防折行。
-- 圆盘线条规范：`terms_circle` 的四等分线 `.tc-diam` 与十二等分线 `.tc-m12` 必须同为 `var(--ink-2)` / 1.6px，四等分线开场 0.12–0.5s 同步显出（不要延后淡入），否则 31–32s 四等分线会显得又淡又细、与 33s 的切披萨线不一致；24 等分细线 `.tc-spoke` 保持 ≥ 1.35px / 28% alpha 并显式 `stroke-dasharray:none`，防止 760px 放大后在 H.264 下断续成“虚线”（2026-12-21 冬至竖版 v3 修复）。
+- 圆盘顺序与线条规范：`terms_circle` 必须从**立春**起顺时针排 24 格（立春/立夏/立秋/立冬落 12/3/6/9 点，春绿 / 夏粉 / 秋橙 / 冬蓝四色 24 块披萨），不要再用“春分置顶”的旧画法（观众会按参考图对照出四季错位）；四等分线 `.tc-diam` 与十二等分线 `.tc-m12` 同为 `var(--ink-2)` / 1.6px，四等分线开场 0.12–0.5s 同步显出；24 等分细线 `.tc-spoke` 保持 ≥ 1.35px / 28% alpha 并显式 `stroke-dasharray:none`（2026-12-21 冬至竖版 v4 修复）。
 - 封面脚本 `tools/make_cover_dongzhi_dy.py`（1080×1920 与 1080×1440，圆盘与九九消寒图主视觉，底部 380px 不放关键信息）；出片后跑 `~/miniconda3/envs/vibe12/bin/python tools/make_cover_dongzhi_dy.py`。
 
 ### 改版式的工作量（重要）

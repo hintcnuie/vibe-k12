@@ -2,7 +2,7 @@
 """冬至抖音竖版封面：9:16（1080×1920）与 3:4（1080×1440）。
 
 沿用 AlphaPi 抖音封面的版式（顶部栏目名 + 两行大标题 + 倾斜主卡 + 要点胶囊），
-主图是冬至二十四节气圆盘（冬至落在正左 270°，与成片 terms_circle 同构），
+主图是冬至二十四节气圆盘（立春置顶、冬至落在左上 315°，与成片 terms_circle 同构），
 副图是九九消寒图九朵梅。右下与底部 380px 不放关键信息，避免被抖音 UI 压住。
 
 用法：~/miniconda3/envs/vibe12/bin/python tools/make_cover_dongzhi_dy.py
@@ -17,21 +17,32 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from engine.render import find_chromium  # noqa: E402
 
-TERMS = ["春分","清明","谷雨","立夏","小满","芒种","夏至","小暑","大暑","立秋",
-         "处暑","白露","秋分","寒露","霜降","立冬","小雪","大雪","冬至","小寒",
-         "大寒","立春","雨水","惊蛰"]
+TERMS = ["立春","雨水","惊蛰","春分","清明","谷雨","立夏","小满","芒种","夏至",
+         "小暑","大暑","立秋","处暑","白露","秋分","寒露","霜降","立冬","小雪",
+         "大雪","冬至","小寒","大寒"]
+SEASON_FILL = [("#46B865", ".25"), ("#E85A8B", ".22"), ("#F2A43A", ".25"), ("#4A93DD", ".23")]
 
 
 def dial_svg():
     size, R, lab = 620, 208, 252
     cx = cy = size / 2
     s = [f'<svg viewBox="0 0 {size} {size}" xmlns="http://www.w3.org/2000/svg">']
-    s.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="#F4FBFF" stroke="#2C5578" stroke-width="3"/>')
+    s.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="#F4FBFF" stroke="none"/>')
+    # 24 块四季色带（春绿 / 夏粉 / 秋橙 / 冬蓝），每块之间留细白缝
+    for i in range(24):
+        color, op = SEASON_FILL[i // 6]
+        a0, a1 = math.radians(i * 15 - 6.9), math.radians(i * 15 + 6.9)
+        x0, y0 = cx + R * math.sin(a0), cy - R * math.cos(a0)
+        x1, y1 = cx + R * math.sin(a1), cy - R * math.cos(a1)
+        s.append(f'<path d="M{cx:.1f},{cy:.1f} L{x0:.1f},{y0:.1f} A{R},{R} 0 0 1 {x1:.1f},{y1:.1f} Z" '
+                 f'fill="{color}" fill-opacity="{op}"/>')
     for i in range(24):
         a = math.radians(i * 15)
         x, y = cx + R * math.sin(a), cy - R * math.cos(a)
-        s.append(f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{x:.1f}" y2="{y:.1f}" stroke="#7FA7C4" stroke-width="1.1" opacity=".55"/>')
-    a1, a2 = math.radians(262.5), math.radians(277.5)
+        w, op = (1.9, ".85") if i % 6 == 0 else (1.25, ".42")
+        s.append(f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{x:.1f}" y2="{y:.1f}" stroke="#2C5578" stroke-width="{w}" opacity="{op}"/>')
+    s.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#2C5578" stroke-width="3"/>')
+    a1, a2 = math.radians(307.5), math.radians(322.5)
     p1 = (cx + R * math.sin(a1), cy - R * math.cos(a1))
     p2 = (cx + R * math.sin(a2), cy - R * math.cos(a2))
     s.append(f'<path d="M{cx},{cy} L{p1[0]:.1f},{p1[1]:.1f} A{R},{R} 0 0 1 {p2[0]:.1f},{p2[1]:.1f} Z" fill="#FF5B5B" fill-opacity=".30" stroke="#FF5B5B" stroke-width="2.4"/>')
@@ -41,16 +52,12 @@ def dial_svg():
         a = math.radians(i * 15)
         x, y = cx + lab * math.sin(a), cy - lab * math.cos(a)
         color, weight, fs = "#2C5578", "400", 19
-        if i in (0, 6, 12, 18):
+        if i in (3, 9, 15, 21):
             color = "#FF5B5B"
-        if i == 18:
+        if i == 21:
             weight, fs = "700", 27
             s.append(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="46" ry="29" fill="none" stroke="#FF5B5B" stroke-width="3" opacity=".9"/>')
         s.append(f'<text x="{x:.1f}" y="{y+7:.1f}" text-anchor="middle" font-size="{fs}" fill="{color}" font-weight="{weight}" letter-spacing="1">{t}</text>')
-    for deg in (0, 90, 180, 270):
-        a = math.radians(deg)
-        x, y = cx + R * 0.86 * math.sin(a), cy - R * 0.86 * math.cos(a)
-        s.append(f'<text x="{x:.1f}" y="{y+5:.1f}" text-anchor="middle" font-size="16" fill="#8FB2CB">{deg}°</text>')
     s.append("</svg>")
     return "".join(s)
 

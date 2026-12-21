@@ -266,18 +266,16 @@
     /* 02c 黄道圆盘：圆 → 十字四分 → 12 月 → 24 节气，24 名按黄经落位 */
     terms_circle(p_) {
       /* 从春分（0°，正上方）起顺时针；card=二分二至 */
+      /* 按传统顺序从「立春」起顺时针排：四立落在 12/3/6/9 点，与通行节气图一致 */
       const TERMS = [
+        ["立春", 0], ["雨水", 0], ["惊蛰", 0],
         ["春分", 1], ["清明", 0], ["谷雨", 0],
         ["立夏", 0], ["小满", 0], ["芒种", 0],
-        ["夏至", 1],
-        ["小暑", 0], ["大暑", 0],
+        ["夏至", 1], ["小暑", 0], ["大暑", 0],
         ["立秋", 0], ["处暑", 0], ["白露", 0],
-        ["秋分", 1],
-        ["寒露", 0], ["霜降", 0],
+        ["秋分", 1], ["寒露", 0], ["霜降", 0],
         ["立冬", 0], ["小雪", 0], ["大雪", 0],
-        ["冬至", 1],
-        ["小寒", 0], ["大寒", 0],
-        ["立春", 0], ["雨水", 0], ["惊蛰", 0]
+        ["冬至", 1], ["小寒", 0], ["大寒", 0]
       ];
       const CX = 300, CY = 300, R = 205, LR = 252;
       const rad = i => i * 15 * Math.PI / 180;
@@ -286,6 +284,15 @@
       const diam = [0, 90, 180, 270];                       // 十字两条直径
       const m12 = [30, 60, 120, 150, 210, 240, 300, 330];   // 四分之一再三等分
       const m24 = [15, 45, 75, 105, 135, 165, 195, 225, 255, 285, 315, 345]; // 再二分
+
+      /* 四季色块：画面里 24 块「披萨」按春绿 / 夏粉 / 秋橙 / 冬蓝分组 */
+      const sectorD = i => {
+        const [x0, y0] = pt(R, i - .46), [x1, y1] = pt(R, i + .46);
+        return `M${CX},${CY} L${x0.toFixed(2)},${y0.toFixed(2)} ` +
+               `A${R},${R} 0 0,1 ${x1.toFixed(2)},${y1.toFixed(2)} Z`;
+      };
+      const sectorHtml = TERMS.map((_, i) =>
+        `<path class="tc-sector s${Math.floor(i / 6)}" d="${sectorD(i)}"></path>`).join('');
 
       const spokes = arr => arr.map(a => {
         const i = Math.round(a / 15);
@@ -296,11 +303,6 @@
       const labHtml = TERMS.map(([name, card], i) => {
         const [lx, ly] = pt(LR, i);
         return `<text class="tc-lab${card ? ' card' : ''}" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}">${name}</text>`;
-      }).join('');
-
-      const degHtml = [[0, '0°'], [6, '90°'], [12, '180°'], [18, '270°']].map(([i, t]) => {
-        const [dx, dy] = pt(R - 24, i);
-        return `<text class="tc-deg" x="${dx.toFixed(1)}" y="${dy.toFixed(1)}">${t}</text>`;
       }).join('');
 
       /* 可选：focus = "冬至" —— 把一块「披萨」拉出来高亮（issue #1 要求强调冬至） */
@@ -321,6 +323,7 @@
         <div class="tc-head">${p_.head || '黄道二十四节气圆盘'}</div>
         <div class="tc-dial">
           <svg class="tc-svg" viewBox="0 0 600 600">
+            <g class="tc-seasons">${sectorHtml}</g>
             <circle class="tc-ring" cx="${CX}" cy="${CY}" r="${R}"></circle>
             ${fi >= 0 ? `<path class="tc-wedge" d=""></path>
             <ellipse class="tc-halo" cx="${hlx.toFixed(1)}" cy="${hly.toFixed(1)}" rx="41" ry="26"></ellipse>` : ''}
@@ -330,11 +333,11 @@
             <circle class="tc-hub" cx="${CX}" cy="${CY}" r="30"></circle>
             <text class="tc-hub-t" x="${CX}" y="${CY}">节气</text>
             ${labHtml}
-            ${degHtml}
           </svg>
         </div>`);
 
       const ring = el.querySelector('.tc-ring');
+      const seasons = el.querySelector('.tc-seasons');
       const diamG = el.querySelector('.tc-diam');
       const spokes12 = [...el.querySelectorAll('.tc-m12 .tc-spoke')];
       const spokes24 = [...el.querySelectorAll('.tc-m24 .tc-spoke')];
@@ -347,7 +350,9 @@
 
       return {
         el, update(l) {
-          ring.style.opacity = ei(l, 0, .9).toFixed(3);
+          const ringOp = ei(l, 0, .9);
+          ring.style.opacity = ringOp.toFixed(3);
+          seasons.style.opacity = ringOp.toFixed(3);
           diamG.style.opacity = ei(l, .12, .5).toFixed(3);
           spokes12.forEach((n, i) => n.style.opacity = eo(l, 1.5 + i * .1, .6).toFixed(3));
           spokes24.forEach((n, i) => n.style.opacity = eo(l, 2.3 + i * .08, .6).toFixed(3));

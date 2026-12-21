@@ -247,6 +247,11 @@ body.theme-kids .st-bg{opacity:1;}
   color:var(--mute);margin-bottom:18px;}
 .tc-dial{position:relative;width:600px;height:600px;}
 .tc-svg{width:600px;height:600px;display:block;overflow:visible;}
+.tc-sector{stroke:none;}
+.tc-sector.s0{fill:#46B865;fill-opacity:.22;}
+.tc-sector.s1{fill:#E85A8B;fill-opacity:.19;}
+.tc-sector.s2{fill:#F2A43A;fill-opacity:.22;}
+.tc-sector.s3{fill:#4A93DD;fill-opacity:.20;}
 .tc-ring{fill:none;stroke:var(--ink-2);stroke-width:1.6;}
 .tc-spoke{stroke:rgba(18,58,90,.28);stroke-width:1.35;stroke-linecap:round;stroke-dasharray:none;}
 .tc-diam .tc-spoke,.tc-m12 .tc-spoke{stroke:var(--ink-2);stroke-width:1.6;stroke-dasharray:none;}
