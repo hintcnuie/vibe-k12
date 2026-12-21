@@ -1,0 +1,51 @@
+# 二十四节气系列 · 圆盘画面排查与修复记录（2026-12-21）
+
+## 结论
+
+全系列逐一排查后，只有 **3 支视频** 真正使用了 `terms_circle` 圆盘，其他节气片不含这张“披萨图”：
+
+| 视频 | 平台/画幅 | 是否含圆盘 | 排查结果 | 处理 |
+| --- | --- | --- | --- | --- |
+| 二十四节气的由来（`jieqi`） | B站横版 16:9 | 是 | 旧画面：春分置顶顺时针、四等分线 1.1px 且晚淡入、十二等分线 1.3px；横竖中线与切披萨线粗细不一致 | 已重渲并覆盖 NAS |
+| 冬至的故事（`dongzhi`） | B站横版 16:9 | 是 | 同上，且冬至落在正左 270°（参考图应为立春置顶、冬至左上 315°） | 已重渲并覆盖 NAS |
+| 冬至大如年（`dongzhi-dy`） | 抖音竖版 9:16 | 是 | 已在 v4 修复：立春置顶、四季色块、四等分与十二等分统一 1.6px | 无需再改 |
+| 大雪 / 大雪·瑞雪兆丰年（抖音竖版） | B站横版 / 抖音竖版 | 否 | 无 `terms_circle` 画面，不涉及圆盘 | 不改 |
+| 立冬 | B站横版 16:9 | 否 | 无 `terms_circle` 画面 | 不改 |
+| 「冬」字的故事 | 竖版 3:4 | 否 | 无 `terms_circle` 画面 | 不改 |
+| 「雪」字的故事 | 竖版 3:4 | 否 | 无 `terms_circle` 画面 | 不改 |
+
+## 统一修法
+
+1. **顺序与起点**：`terms_circle` 改为从立春起顺时针排 24 格，立春/立夏/立秋/立冬落在 12/3/6/9 点，春分/夏至/秋分/冬至分别在 45°/135°/225°/315°，与通行《二十四节气时间表》一致。
+2. **四季色块**：24 块披萨按春绿 / 夏粉 / 秋橙 / 冬蓝填色；《节气的由来》因为旁白在“边画线边分份”，用 `quarterFill: true` 只铺四个 90° 象限，等 12/24 等分线一条条画出来，不提前漏出 24 道白缝。
+3. **横竖中线粗细**：`.tc-diam .tc-spoke` 与 `.tc-m12 .tc-spoke` 统一为 `var(--ink-2)` / 1.6px，且 `.tc-diam` 开场 0.12–0.5s 快速显出；四等分截图与最终 24 格截图中横线、竖线、切披萨线同为 1.6px。
+4. **细线防断**：`.tc-spoke` 保持 ≥1.35px / 28% alpha 并显式 `stroke-dasharray:none`，避免放大压缩后断续成虚线。
+
+## 新版成片实测
+
+| 视频 | 画幅 | 时长 | 体积 | 总码率 | md5 | 留痕抽帧 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 二十四节气的由来（新版） | 1920×1080 / 30fps | 192.67s | 12,630,753B | 524kbps | `0fe12c7e883ae98eee464be284760ccf` | `docs/issues/solar-dial-fix/jieqi-113s.jpg`、`jieqi-128s.jpg` |
+| 冬至的故事·横版（新版） | 1920×1080 / 30fps | 219.95s | 15,878,087B | 578kbps | `846abcd6a84b00fa29d868a1001e364d` | `docs/issues/solar-dial-fix/dongzhi-32s.jpg`、`dongzhi-38s.jpg` |
+
+旧版归档校验值（覆盖前）：
+
+- 二十四节气的由来：192.45s / 12,141,003B / md5 `e1f11eed2e77dccbfc00dd8ee72de812`
+- 冬至的故事·横版：219.95s / 14,730,850B / md5 `bc0e5fe11f9ec584ff4935e3848d631b`
+
+## 复现与更新方法
+
+```bash
+cd /Users/think/Documents/dev/vibe12
+# 横版冬至：复用旧工程 20 段配音，不重配 TTS
+mkdir -p out/dongzhi/audio
+cp /Users/think/Documents/dev/vibe-k12/out/dongzhi/audio/seg_*.wav out/dongzhi/audio/
+~/miniconda3/envs/vibe12/bin/python engine/build.py content/dongzhi.json --skip-tts
+
+# 二十四节气的由来：旧分段配音未留在工程内，用本机 TTS 重新合成 boy_hero
+TTS_BASE=http://127.0.0.1:8080 ~/miniconda3/envs/vibe12/bin/python engine/build.py content/jieqi.json --skip-render
+rm -rf out/jieqi/frames out/jieqi/snaps
+~/miniconda3/envs/vibe12/bin/python engine/build.py content/jieqi.json --skip-tts
+```
+
+> 注意：重渲前必须删 `out/<id>/frames`，否则 build 会复用已渲旧帧；`jieqi` 重配后时间轴由 192.45s 变为 192.67s（同音色 `boy_hero`，只差 0.22s），平台替换时以新文件为准。

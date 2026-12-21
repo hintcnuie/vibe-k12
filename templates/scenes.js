@@ -285,14 +285,19 @@
       const m12 = [30, 60, 120, 150, 210, 240, 300, 330];   // 四分之一再三等分
       const m24 = [15, 45, 75, 105, 135, 165, 195, 225, 255, 285, 315, 345]; // 再二分
 
-      /* 四季色块：画面里 24 块「披萨」按春绿 / 夏粉 / 秋橙 / 冬蓝分组 */
-      const sectorD = i => {
-        const [x0, y0] = pt(R, i - .46), [x1, y1] = pt(R, i + .46);
+      /* 四季色块：画面里 24 块「披萨」按春绿 / 夏粉 / 秋橙 / 冬蓝分组。
+         quarterFill=true（如《节气的由来》边画线边数份数）时只铺 4 个 90° 象限，
+         不提前画出 24 道白缝，避免抢在旁白前面把圆分成 24 份。 */
+      const sliceD = (a0, a1) => {
+        const [x0, y0] = pt(R, a0), [x1, y1] = pt(R, a1);
         return `M${CX},${CY} L${x0.toFixed(2)},${y0.toFixed(2)} ` +
                `A${R},${R} 0 0,1 ${x1.toFixed(2)},${y1.toFixed(2)} Z`;
       };
-      const sectorHtml = TERMS.map((_, i) =>
-        `<path class="tc-sector s${Math.floor(i / 6)}" d="${sectorD(i)}"></path>`).join('');
+      const sectorHtml = p_.quarterFill
+        ? [0, 1, 2, 3].map(q =>
+            `<path class="tc-sector s${q}" d="${sliceD(q * 6, (q + 1) * 6)}"></path>`).join('')
+        : TERMS.map((_, i) =>
+            `<path class="tc-sector s${Math.floor(i / 6)}" d="${sliceD(i - .46, i + .46)}"></path>`).join('');
 
       const spokes = arr => arr.map(a => {
         const i = Math.round(a / 15);
