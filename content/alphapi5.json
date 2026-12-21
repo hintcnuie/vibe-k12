@@ -19,7 +19,7 @@
   "bgm_gain": 0.085,
   "bgm_seed": 61,
   "doc_ref": "`alpha-pi-one-s-port-report/kids-science/zero-for-beginners.md` 第九节「第 4 课：给 Zero 刷上小智 AI」与 9.1 节「AI 帮手（Skill）」（提交 `a0c0851`）",
-  "dialogue_note": "本期是第 4 课的**首版**，没有「相对已发布版本的改动」。全片照文档九节 + 9.1 节讲五件事：\n\n1. **刷机前三件准备**：认门牌号 `ls /dev/cu.usbmodemAlphaPi*`（`AlphaPi2` 才是 Zero，`ONES2` 是另一块板，先停手）；备份 `python -m esptool --port /dev/cu.usbmodemAlphaPi2 --chip esp32c3 read-flash 0x0 0x400000 zero_backup_20261220.bin`（同名会覆盖；报 `Failed to connect` 就拔线重插，Zero 不用按 BOOT）；一次只接一块板。第 4 屏 `flow` 列三件准备。\n2. **网页刷机**：仓库 `shj4588/AlphaPi-STEM-XIAOZHI` 的 `AlphaPi_Xiaozhi_Flasher_V2.4.16.html`（约 8MB，工具 + 固件都在里面，文件名须 `.html` 结尾，Chrome / Edge 双击打开 `file://`，首次打开要联网）；串口 `cu.usbmodemAlphaPi2`、波特率固定 **115200**、选**分文件烧录（推荐）**、点「开始烧录」看到「烧录完成」再拔线。第 8 屏 `flash` 画 4 块固件依次写入。\n3. **只能安全上下文**：`file://`、`http://localhost`、HTTPS 可以；普通远程 HTTP 不行（Web Serial 被禁用）；没有官方在线刷机网址。\n4. **刷完先验收 + 配网 + 激活**：串口出现 `=== AlphaPi_Xiaozhi V2.4.16 (ESP32-C3) ===` 才算刷对版本；板子热点 `AlphaPi-XZ-xxxx` 无密码 → 手机 → 浏览器 `http://192.168.4.1/` → 填 **2.4GHz** Wi-Fi 保存重启（第 12 屏 `wifi` 四跳）；**旧号码不作数**：先在网页点「切换到官方服务器 / 获取激活码（重启生效）」→ 等约 15 秒重启联网拿**新**号码 → `xiaozhi.me` 控制台新建智能体 → 添加设备 → 填 6 位新号码；官网设备列表和板子两边都说「已激活」才算成功（网页说已激活但不出声，串口发 `a`，再发 `r`；本地服务器模式不用官方激活）。\n5. **恢复 + Skill**：`write-flash 0x0 zero_backup_20261220.bin` 整片写回（同名文件；会把第 1、2 课的 `main.py` 和声音卡片清空；One S 不能用这套，要用另外的 4in1）；9.1 节的 AI 帮手 Skill `alphapi-stem-xiaozhi-skill`：不是程序、不是固件，是给 AI 看的操作说明书，开头只跑只读预检 `preflight.py`，浏览器点「开始烧录」仍需本人点。\n\n本期新增 2 个 SVG 原生动画模板（README「SVG 原生动画（每期必做）」）：`flash`、`wifi`；`helpers` 新增 `book` / `chip` / `shield` 三个图标。"
+  "dialogue_note": "本期是第 4 课的**首版**，没有「相对已发布版本的改动」。全片照文档九节 + 9.1 节讲五件事：\n\n1. **刷机前三件准备**：认门牌号 `ls /dev/cu.usbmodemAlphaPi*`（`AlphaPi2` 才是 Zero，`ONES2` 是另一块板，先停手）；备份 `python -m esptool --port /dev/cu.usbmodemAlphaPi2 --chip esp32c3 read-flash 0x0 0x400000 zero_backup_20261220.bin`（同名会覆盖；报 `Failed to connect` 就拔线重插，Zero 不用按 BOOT）；一次只接一块板。第 4 屏 `flow` 列三件准备。\n2. **网页刷机**：仓库 `shj4588/AlphaPi-STEM-XIAOZHI` 的 `AlphaPi_Xiaozhi_Flasher_V2.4.16.html`（约 8MB，工具 + 固件都在里面，文件名须 `.html` 结尾，Chrome / Edge 双击打开 `file://`，首次打开要联网）；串口 `cu.usbmodemAlphaPi2`、波特率固定 **115200**、选**分文件烧录（推荐）**、点「开始烧录」看到「烧录完成」再拔线。第 8 屏 `flash` 画 4 块固件依次写入。\n3. **只能安全上下文**：`file://`、`http://localhost`、HTTPS 可以；普通远程 HTTP 不行（Web Serial 被禁用）；没有官方在线刷机网址。\n4. **刷完先验收 + 配网 + 激活**：串口出现 `=== AlphaPi_Xiaozhi V2.4.16 (ESP32-C3) ===` 才算刷对版本；板子热点 `AlphaPi-XZ-xxxx` 无密码 → 手机 → 浏览器 `http://192.168.4.1/` → 填 **2.4GHz** Wi-Fi 保存重启（第 12 屏 `wifi` 四跳）；**旧号码不作数**：先在网页点「切换到官方服务器 / 获取激活码（重启生效）」→ 等约 15 秒重启联网拿**新**号码 → `xiaozhi.me` 控制台新建智能体 → 添加设备 → 填 6 位新号码；官网设备列表和板子两边都说「已激活」才算成功（网页说已激活但不出声，串口发 `a`，再发 `r`；本地服务器模式不用官方激活）。\n5. **恢复 + Skill**：`write-flash 0x0 zero_backup_20261220.bin` 整片写回（同名文件；会把第 1、2 课的 `main.py` 和声音卡片清空；One S 不能用这套，要用另外的 4in1）；9.1 节的 AI 帮手 Skill `alphapi-stem-xiaozhi-skill`：不是程序、不是固件，是给 AI 看的操作说明书，开头只跑只读预检 `preflight.py`，浏览器点「开始烧录」仍需本人点。\n\n本期新增 2 个 SVG 原生动画模板（README「SVG 原生动画（每期必做）」）：`flash`、`wifi`；`helpers` 新增 `book` / `chip` / `shield` 三个图标。\n\n2026-12-21 版更新（台词不变）：01 封面配图换成小智问答实拍合成图 `cover-art.png`（按住 C 键提问 + 亮起小表情回答）；第 18 屏由 `statement` 改为 `figure`，配 `qa-pair.png` 双实拍（IMG_8423 按 C 提问 / IMG_8426 亮表情回答）。"
  },
  "voices": {
   "girl": {
@@ -56,7 +56,7 @@
     "sub": "AlphaPi Zero · 换一本大书，住进一个小伙伴",
     "seal": "智",
     "corner": "核桃 AlphaPi Zero · 第 4 课 · 刷小智 AI",
-    "art": "assets/images/08-alphapi-zero.png",
+    "art": "assets/images/cover-art.png",
     "size": 60
    }
   },
@@ -441,8 +441,8 @@
      "只认安全地址：",
      "file:// · localhost · HTTPS"
     ],
-    "foot": "普通 HTTP 网页会被浏览器禁用串口，点了没反应；固件本来就在 HTML 里",
-    "s2": 108
+    "s2": 108,
+    "foot": "普通 HTTP 网页会被浏览器禁用串口，点了没反应；固件本来就在 HTML 里"
    }
   },
   {
@@ -763,7 +763,7 @@
   },
   {
    "name": "按住 C 键，说句话试试",
-   "template": "statement",
+   "template": "figure",
    "pad": 1.2,
    "lines": [
     {
@@ -784,11 +784,15 @@
     }
    ],
    "props": {
+    "img": "assets/images/qa-pair.png",
+    "kicker": "小智 AI · 板子实拍",
+    "title": "按住 C 键说话",
+    "fs": 68,
     "lines": [
-     "按住 C 键说话，",
-     "松开听它回答"
+     "按住 C 键，说句话试试",
+     "松开，听它回答"
     ],
-    "foot": "同样的硬件，换一份程序，就变成另一个「小伙伴」"
+    "cap": "同样的硬件，换一份程序，就变成另一个「小伙伴」"
    }
   },
   {

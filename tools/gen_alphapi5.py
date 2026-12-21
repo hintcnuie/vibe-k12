@@ -40,7 +40,9 @@ d = {"meta": {"id": "alphapi5",
     "5. **恢复 + Skill**：`write-flash 0x0 zero_backup_20261220.bin` 整片写回（同名文件；会把第 1、2 课的 `main.py` 和声音卡片清空；One S 不能用这套，要用另外的 4in1）；"
     "9.1 节的 AI 帮手 Skill `alphapi-stem-xiaozhi-skill`：不是程序、不是固件，是给 AI 看的操作说明书，开头只跑只读预检 `preflight.py`，"
     "浏览器点「开始烧录」仍需本人点。\n\n"
-    "本期新增 2 个 SVG 原生动画模板（README「SVG 原生动画（每期必做）」）：`flash`、`wifi`；`helpers` 新增 `book` / `chip` / `shield` 三个图标。"
+    "本期新增 2 个 SVG 原生动画模板（README「SVG 原生动画（每期必做）」）：`flash`、`wifi`；`helpers` 新增 `book` / `chip` / `shield` 三个图标。\n\n"
+    "2026-12-21 版更新（台词不变）：01 封面配图换成小智问答实拍合成图 `cover-art.png`（按住 C 键提问 + 亮起小表情回答）；"
+    "第 18 屏由 `statement` 改为 `figure`，配 `qa-pair.png` 双实拍（IMG_8423 按 C 提问 / IMG_8426 亮表情回答）。"
   )},
  "voices": {"girl": {"engine": "index", "name": "girl_ertong_mengmengbaobei", "speed": 1.0, "duration_factor": 1.0},
             "boy": {"engine": "index", "name": "boy_hero", "speed": 1.0, "duration_factor": 1.0}},
@@ -61,7 +63,7 @@ scene("封面 · 给 Zero 刷上小智 AI", "cover", 1.4, [
      "title": "给 Zero 刷上小智 AI",
      "sub": "AlphaPi Zero · 换一本大书，住进一个小伙伴",
      "seal": "智", "corner": "核桃 AlphaPi Zero · 第 4 课 · 刷小智 AI",
-     "art": "assets/images/08-alphapi-zero.png", "size": 60})
+     "art": "assets/images/cover-art.png", "size": 60})
 
 # 02 换一本大书
 scene("换一本大书：住进一个小伙伴", "statement", 1.1, [
@@ -274,13 +276,15 @@ scene("给大人的五条小规矩", "card", 1.6, [
      "foot": "贴在桌角也行：刷机是大人的事，孩子在旁边看、帮忙按 C 键"})
 
 # 18 按住 C 键说话
-scene("按住 C 键，说句话试试", "statement", 1.2, [
+scene("按住 C 键，说句话试试", "figure", 1.2, [
     L("girl", "终于可以试了吗？"),
     L("boy", "对。按住 C 键说话。松开，听它回答。"),
     L("girl", "板子没换，怎么就变了？"),
     L("boy", "同样的硬件，换一份程序。就变成小伙伴了。")],
-    {"lines": ["按住 C 键说话，", "松开听它回答"],
-     "foot": "同样的硬件，换一份程序，就变成另一个「小伙伴」"})
+    {"img": "assets/images/qa-pair.png", "kicker": "小智 AI · 板子实拍",
+     "title": "按住 C 键说话", "fs": 68,
+     "lines": ["按住 C 键，说句话试试", "松开，听它回答"],
+     "cap": "同样的硬件，换一份程序，就变成另一个「小伙伴」"})
 
 # 19 恢复原样
 scene("想换回去？把系统照片贴回去", "code", 1.0, [

@@ -51,7 +51,7 @@ EPISODES = {
         pills=("红外眼睛", "真板实拍"),
     ),
     "alphapi5": dict(
-        img="assets/alphapi5/images/08-alphapi-zero.png",
+        img="assets/alphapi5/images/cover-art-sq.png",
         kicker="VIBE · K12 单片机第五期",
         t1="给 Zero 刷上", t2="小智 AI",
         badge="AlphaPi Zero",

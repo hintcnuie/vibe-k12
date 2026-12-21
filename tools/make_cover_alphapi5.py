@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from engine.render import find_chromium  # noqa: E402
 
-IMG = ROOT / "assets/alphapi5/images/08-alphapi-zero.png"
+IMG = ROOT / "assets/alphapi5/images/cover-art.png"
 OUTDIR = ROOT / "covers/alphapi5"
 
 TITLE = "给 Zero<br>刷上小智 AI"
@@ -24,7 +24,8 @@ BADGE = "第 4 课 · 刷小智 AI"
 
 
 def data_uri(p: Path) -> str:
-    return "data:image/jpeg;base64," + base64.b64encode(p.read_bytes()).decode()
+    mime = "image/png" if p.suffix.lower() == ".png" else "image/jpeg"
+    return f"data:{mime};base64," + base64.b64encode(p.read_bytes()).decode()
 
 
 HEAD = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>
@@ -41,7 +42,7 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
 .b2{width:420px;height:420px;right:-150px;bottom:-140px;background:#C9F0D8;opacity:.55}
 .card{position:absolute;background:#fff;border-radius:24px;box-shadow:0 26px 60px rgba(16,60,90,.16);
   transform:rotate(-3.2deg);overflow:hidden;border:8px solid #fff}
-.card img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.card img{width:100%;height:100%;object-fit:cover;object-position:50% 16%}
 .badge{position:absolute;transform:rotate(4deg);background:#FF7A59;color:#fff;font-weight:700;
   border-radius:12px;box-shadow:0 10px 22px rgba(255,90,60,.28)}
 .pill{border:2px solid #9BD6C2;border-radius:999px;color:#1D7A62;background:#F2FCF8;font-weight:600}

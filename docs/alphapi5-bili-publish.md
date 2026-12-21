@@ -1,8 +1,9 @@
 # 《给 Zero 刷上小智 AI》第 4 课 · B 站投稿清单
 
-成片：`out/alphapi5/alphapi5.mp4`（1920×1080 / 30fps / 513.4s = 8:33 / 35.9MB / H.264 High yuv420p tv range + AAC 44.1k 立体声 / faststart，md5 `111165fc79c737c9b1b7e3f62a3fe23a`）
-封面：`covers/alphapi5/cover-bili-16x9.png`（B 站 16:9，1920×1080，md5 `5f3890d2517c2e556970596a7ff4e5e9`）、`covers/alphapi5/preview-4x3.png`（站内 4:3 裁切预览，投稿仍上传 16:9）
-头条版备用封面：`covers/alphapi5/toutiao-16x9.png`（内容压在中心 1080×608）
+成片：`out/alphapi5/alphapi5.mp4`（1920×1080 / 30fps / 513.4s = 8:33 / 38.2MiB（40.0MB） / H.264 High yuv420p tv range + AAC 44.1k 立体声 / faststart，md5 `d56a218897802d2ea76a10cafd9db3c5`）
+> 2026-12-21 视觉更新（台词、配音、时长不变）：01 封面配图换小智问答实拍合成图 `cover-art.png`（按住 C 键提问 + 圆圈小图亮起小表情回答）；第 18 屏「按住 C 键说话」由纯文字改为 `figure` 模板配 `qa-pair.png` 双实拍（`photo-ask-c-key.jpg` / `photo-reply-mood.jpg` 合成）。
+封面：`covers/alphapi5/cover-bili-16x9.png`（B 站 16:9，1920×1080，1.34MB，md5 `209847ac3f0229e928042ce53ca098ad`）、`covers/alphapi5/preview-4x3.png`（站内 4:3 裁切预览，投稿仍上传 16:9，md5 `c2e0f47236e4566435e719f17ea52c05`）
+头条版备用封面：`covers/alphapi5/toutiao-16x9.png`（内容压在中心 1080×608，1.07MB，md5 `7db57f8e621035b5221a85f8e4fcb9e1`）
 剧本：`content/alphapi5.json`（26 屏 118 句 1945 字，girl_ertong_mengmengbaobei + boy_hero，与第二～四期同一组音色、同一套版式、同一套台词规矩）
 依据：`alpha-pi-one-s-port-report/kids-science/zero-for-beginners.md` 第九节「第 4 课：给 Zero 刷上小智 AI」与 9.1 节「AI 帮手（Skill）」（提交 `a0c0851`）
 逐屏对话稿（review 用）：`docs/alphapi5-dialogue.md`
@@ -25,7 +26,7 @@
 ## 二、封面
 
 - 16:9 · 1920×1080；文字和板子实拍都在居中 1440 安全区（站内缩略图会按 4:3 裁切，`preview-4x3.png` 就是裁切后的样子）。
-- 文案：`给 Zero / 刷上小智 AI` + `VIBE · K12 · AlphaPi 第 4 课`，副标题「备份 → 刷机 → 配网激活」「换一本「大书」，住进一个小伙伴」，右侧真板实拍（`08-alphapi-zero.png`，能看到 P1 / P2 插口与 A / B / C 按键），三枚标签「先备份 / 网页刷机 / 按住 C 键说话」，小注「波特率只用 115200；旧激活码不作数，先切官方模式重启。」，角标「第 4 课 · 刷小智 AI」，印章「智」。
+- 文案：`给 Zero / 刷上小智 AI` + `VIBE · K12 · AlphaPi 第 4 课`，副标题「备份 → 刷机 → 配网激活」「换一本「大书」，住进一个小伙伴」，右侧真板实拍合成图 `cover-art.png`（主图 IMG_8423：拇指按住 C 键提问，板子完整，LED 亮声波；右上圆形小窗 IMG_8426：白纸上 LED 亮起小表情回答；图上两枚步骤标签「① 按住 C 键，问它」「② 亮起小表情，答它」），三枚标签「先备份 / 网页刷机 / 按住 C 键说话」，小注「波特率只用 115200；旧激活码不作数，先切官方模式重启。」，角标「第 4 课 · 刷小智 AI」，印章「智」。
 - 与第四期封面同模板（`tools/make_cover_alphapi5.py`），系列感一致。
 
 ## 三、简介（直接粘贴）
