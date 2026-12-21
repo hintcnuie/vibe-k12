@@ -130,3 +130,24 @@
 | 21 Skill 是给 AI 的操作说明书 | `helpers` | 三张卡的内联 SVG 线稿图标（非/是/本：芯片、书、盾牌）`pathLength=1` 描边画出，再按节奏轮播高亮 |
 
 （另 `flow` / `code` / `table` / `statement` / `card` 沿用前几期的 SVG 升级：箭头描边 + 光点、行高亮擦入、四角取景角标、笔刷下划线。）
+## 九、发布结果（2026-12-21 已投）
+
+| 项目 | 实际填写 / 结果 |
+|---|---|
+| 稿件 | https://www.bilibili.com/video/BV1J4UfzzEXJ （BV1J4UfzzEXJ） |
+| 投稿时间 | 2026-12-21 16:44:43 CST，未设定时，立即投稿 |
+| 状态 | 审核完成，公开页可见（投稿后转码 360P/480P/720P/1080P 均已完成） |
+| 标题 | 给 Zero 刷上小智 AI：按住 C 键说句话｜AlphaPi Zero 第 4 课 |
+| 分区 | 科技数码 |
+| 类型 | 自制（新版投稿页无独立类型下拉；创作声明中标注内容为自制） |
+| 创作声明 | 含AI生成内容 |
+| 标签 | MicroPython、ESP32、AlphaPi、Python、小智AI、刷机、小学生编程、STEAM、嵌入式（9 个） |
+| 合集 | AlphaPi 上板说明书・第 2 集（合集原名为带后缀的「AlphaPi 上板说明书・第 2 集」，本次入集后公开页显示 3/3；第四期尚未上 B 站，原清单写的「第 5 集」按实际合集顺位为准） |
+| 封面 | `covers/alphapi5/cover-bili-16x9.png`（1920×1080，1,339,621B，md5 `209847ac3f0229e928042ce53ca098ad`），按 16:9 上传，首页 4:3/个人空间 16:9 双比例同步 |
+| 字幕 | 未上传外挂字幕（画面已烧字幕） |
+| 简介 | 上文「三、简介」+「五、章节」原文粘贴，投稿页计数 1947 字（上限 2000） |
+| 成片 | `out/alphapi5/alphapi5.mp4`（1920×1080 / 30fps / 513.4s = 08:33 / 40,025,686B / H.264 High yuv420p + AAC 44.1k 立体声 / faststart，md5 `d56a218897802d2ea76a10cafd9db3c5`） |
+
+公开页截图：`docs/issues/alphapi5-bili-33/bili-published-page.png`
+
+留痕 issue：https://github.com/hintcnuie/vibe-k12/issues/33
