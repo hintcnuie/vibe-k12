@@ -4,9 +4,10 @@
 第一节成片与封面自检，第二节上传页面每一项填什么，第三节可直接复制的作品文案与话题，
 第四节 A/B 备选标题，第五节评论区运营，第六节关键时间点，第七节与横版差异对照。
 
-> 竖版成片 `out/dongzhi-dy/dongzhi-dy.mp4`（1080×1920 / 219.95s = 3:40 / 30fps / 16,311,414B ≈ 15.6MiB / 总码率 593kbps，H.264 High yuv420p + AAC-LC 44.1kHz 立体声 192k，md5 `1eb926378c9b12b9d8d936769b0499e4`）。
+> 竖版成片 `out/dongzhi-dy/dongzhi-dy.mp4`（1080×1920 / 219.95s = 3:40 / 30fps / 16,323,166B ≈ 15.6MiB / 总码率 593kbps，H.264 High yuv420p + AAC-LC 44.1kHz 立体声 192k，md5 `a7b49e5a7b18f374e73f40068c3161ee`）。
 > 封面：`covers/dongzhi/cover-douyin-9x16.png`（作品页竖版，1080×1920 PNG，801,584B，md5 `15457485a4cb7b5c58d85625b8e061fc`；封面字「冬至大如年 / 数九过冬天 / 白天最短的一天 · 吃饺子 · 画消寒图 · 4 分钟 / 小学生也能听懂 · 数九消寒图」，主图为二十四节气圆盘，冬至落在正左 270°，副图为九九消寒图九朵梅）与 `covers/dongzhi/cover-douyin-3x4.png`（主页作品卡，1080×1440，636,677B，md5 `b77d1b5707f03edc638190357de686d6`）。
 > 音轨与时间轴：复用横版原始 20 段配音（`seg_00.wav`～`seg_19.wav` + 原 BGM 混音，同一 pace），**没有重配 TTS**；只是把画面按竖屏重排，并把字幕放大到下半屏安全区。
+> v2 修正（2026-12-21）：`terms_circle` 的 24 等分浅色辐条由 1.1px / 13% alpha 加深到 1.35px / 28% alpha（12 等分加粗到 1.6px）并显式 `stroke-dasharray:none`，避免 760px 放大后在 H.264 压缩下出现断续“虚线”观感；38s 抽帧见 `docs/issues/dongzhi-douyin/qa-38s.jpg`。
 > 生成脚本：`engine/build.py content/dongzhi-dy.json --skip-tts`；封面 `tools/make_cover_dongzhi_dy.py`；竖版版式来自 `templates/style.css` 末尾 `body.douyin` 覆盖（`meta.layout = "douyin"`）。
 
 ## 一、成片与封面自检
@@ -19,7 +20,7 @@
 | 码率 | 视频约 541kbps / 总 593kbps（纯色扁平动画，码率天然低）| 建议 ≥ 1–2Mbps；本片文字边缘仍干净 | ✅ 抽帧确认无糊边 |
 | 音频 | AAC-LC 44.1kHz 立体声 192kbps | AAC ≥ 44.1kHz | ✅ |
 | 时长 | 3:40（219.95s）| ≤ 15 分钟（网页端 4GB）| ✅ 知识类 3–4 分钟完播友好 |
-| 体积 | 15.6MiB（16.33MB）| ≤ 4GB | ✅ |
+| 体积 | 15.6MiB（16.32MB）| ≤ 4GB | ✅ |
 | 首帧就绪 | `faststart` | 建议 | ✅ |
 | 解码自检 | `ffmpeg -v error -i … -f null -` 输出 0 行 | — | ✅ |
 | 字幕 | **烧进画面**（下方 38px 大字幕，白底圆角胶囊，2 行以内）| 抖音自动字幕会重复，发布时关闭自动字幕 | ✅ |
