@@ -49,3 +49,18 @@ rm -rf out/jieqi/frames out/jieqi/snaps
 ```
 
 > 注意：重渲前必须删 `out/<id>/frames`，否则 build 会复用已渲旧帧；`jieqi` 重配后时间轴由 192.45s 变为 192.67s（同音色 `boy_hero`，只差 0.22s），平台替换时以新文件为准。
+
+## 封面同步重生成（2026-12-22）
+
+旧封面仍按「春分置顶、冬至正左 270°、带 0/90/180/270 刻度」绘制，与修复后的成片圆盘矛盾，已全部重做：
+
+| 封面 | 本地文件 | 规格 / 校验 | NAS 归档 |
+| --- | --- | --- | --- |
+| 《二十四节气的由来》B 站封面 | `covers/jieqi/cover-bili-16x9.png`（4:3 预览 `covers/jieqi/preview-4x3.png`） | 1920×1080 / md5 `1daf4de4f7e1113ba56003f5f485ab5f` | `/Volumes/video/2026/二十四节气/二十四节气的由来-封面.png` |
+| 《冬至》B 站封面（圆盘版） | `covers/dongzhi/cover-dial.png`（4:3 预览 `covers/dongzhi/preview-4x3-dial.png`） | 1920×1080 / md5 `b75a4f99581b503d5832bd736b8584e2` | `/Volumes/video/2026/二十四节气/冬至是一年里白天最短的一天，可古人偏偏说它最值得庆祝-封面.png` |
+| 《冬至大如年》抖音封面 9:16 | `covers/dongzhi/cover-douyin-9x16.png` | 1080×1920 / md5 `90b1f5bdf847bc5f7c1eae16d84ccc60` | `/Volumes/video/2026/二十四节气/冬至大如年-抖音封面-9x16.png`（已校验一致） |
+| 《冬至大如年》抖音封面 3:4 | `covers/dongzhi/cover-douyin-3x4.png` | 1080×1440 / md5 `732f35293e37845a1f37395467bb4466` | `/Volumes/video/2026/二十四节气/冬至大如年-抖音封面-3x4.png`（已校验一致） |
+
+- `tools/make_cover.py` 已重写：ROOT 改为本仓库，圆盘改新规范（立春置顶、四季色块、二分二至红字、四立等粗线，冬至 index 21 = 315° 左上），一次生成《冬至》与《二十四节气的由来》两张 B 站封面及 4:3 预览；文案/版式见 `html_dongzhi` / `html_jieqi`。
+- 抖音竖版封面用 `tools/make_cover_dongzhi_dy.py` 重跑，输出与上次一致。
+- `covers/README.md` 已更新文件清单、重生成命令、新圆盘规范与 NAS 归档对照。B 站两期旧封面（冬至 `6307b5e4…`、节气由来 `34fba28a…`）由新版替换；冬至 BV1ogCsz9EM1 公开接口已确认新封面 `9081898f…`。

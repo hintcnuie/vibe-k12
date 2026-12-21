@@ -162,10 +162,10 @@ vibe-k12/
 | `out/dong/dong.mp4` | 「冬」字演变（汉字/节气 · 竖版 3:4 · 童趣主题 · 楷体→甲骨→金文→小篆） | 69.7s | `content/dong.json` |
 | `out/xue/xue.mp4` | 「雪」字演变（汉字/冬天 · 竖版 3:4 · 童趣主题 · 落雪 + 接雪化水动画） | 70.3s | `content/xue.json` |
 | `out/daxue/daxue.mp4` | 大雪节气 + 《江雪》+ 瑞雪民俗 + 「兆」字演变（横版 16:9 · B站 · 拓片贴图 + 封面插图漂浮） | 97.4s | `content/daxue.json` |
-| `out/jieqi/jieqi.mp4` | 二十四节气的由来（横版 16:9 · B站 · 黄道圆盘 24 格动画 · 立春置顶+四季四象限底色 · 四等分/十二等分线统一 1.6px · Index TTS 真人童音 boy_hero · 节气歌竖排；2026-12-21 重渲） | 192.7s | `content/jieqi.json` |
+| `out/jieqi/jieqi.mp4` | 二十四节气的由来（横版 16:9 · B站 · 黄道圆盘 24 格动画 · 立春置顶+四季四象限底色 · 四等分/十二等分线统一 1.6px · Index TTS 真人童音 boy_hero · 节气歌竖排；2026-12-21 重渲 · 封面 `covers/jieqi/cover-bili-16x9.png`） | 192.7s | `content/jieqi.json` |
 | `out/dianci/dianci.mp4` | 电磁铁与电磁起重机（横版 16:9 · B站 · 通电吸起/断电掉落演示 · 五步拼装流程 · Index TTS 真人童音 boy_hero） | ~224s | `content/dianci.json` |
 | `english/unit5-weather/out/unit5-weather.mp4` | 第五单元 Weather 课文跟读（人教五上 · 横版 16:9 · 课本页镜头跟随 + 英中字幕条 · Index 童音 · 语速 90%） | 294.2s | `english/unit5-weather/dialogue.json` |
-| `out/dongzhi/dongzhi.mp4` | 冬至的故事（横版 16:9 · B站 · 节气圆盘聚焦冬至（立春置顶/四季色块/冬至左上 315°）· 张仲景与娇耳汤 · 九九消寒图 81 瓣逐日染色 · Index TTS 真人童音 boy_hero；2026-12-21 重渲） | 219.9s | `content/dongzhi.json` |
+| `out/dongzhi/dongzhi.mp4` | 冬至的故事（横版 16:9 · B站 · 节气圆盘聚焦冬至（立春置顶/四季色块/冬至左上 315°）· 张仲景与娇耳汤 · 九九消寒图 81 瓣逐日染色 · Index TTS 真人童音 boy_hero；2026-12-21 重渲 · 封面 `covers/dongzhi/cover-dial.png`） | 219.9s | `content/dongzhi.json` |
 | `out/dongzhi-dy/dongzhi-dy.mp4` | 冬至的故事·抖音竖版（1080×1920 · 9:16 · `body.douyin` 原生重排：圆盘 760px / 对比卡竖排 / 美食 2×2 / 人物上图下文 / 九朵梅网格 + 下方安全区大字幕 · 复用横版原音轨，不重配 TTS · 封面 `covers/dongzhi/cover-douyin-9x16.png`、`cover-douyin-3x4.png` · 投稿清单 `docs/dongzhi-douyin-publish.md`） | 219.9s | `content/dongzhi-dy.json` |
 | `out/alphapi/alphapi.mp4`（带字幕 B站母版在 NAS，本地这张是 `alphapi-nosub.mp4`） | 给小学生介绍 AlphaPi，顺便普及一点单片机知识（B站标题；片内标题卡「给小学生介绍 AlphaPi」·横版 16:9 · B站 · 童趣主题 · 17 屏 63 句哥哥妹妹一问一答 · 流程图/加速度计演示 · girl_jie + boy_hero · 板子叫 AlphaPi Zero，念作「阿尔法派 zero」） | 327.9s | `content/alphapi.json` |
 | `out/alphapi/douyin/alphapi-douyin.mp4` | 同上的抖音竖版（1080×1920 · 9:16 · 上半卡片放横版画面 + 下半 84px 大字幕 · 同一配音同一时间轴 · `templates/player-v.html` 逐帧渲染） | 327.9s | `content/alphapi.json` |
