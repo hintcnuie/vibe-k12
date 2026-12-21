@@ -56,11 +56,47 @@ rm -rf out/jieqi/frames out/jieqi/snaps
 
 | 封面 | 本地文件 | 规格 / 校验 | NAS 归档 |
 | --- | --- | --- | --- |
-| 《二十四节气的由来》B 站封面 | `covers/jieqi/cover-bili-16x9.png`（4:3 预览 `covers/jieqi/preview-4x3.png`） | 1920×1080 / md5 `1daf4de4f7e1113ba56003f5f485ab5f` | `/Volumes/video/2026/二十四节气/二十四节气的由来-封面.png` |
-| 《冬至》B 站封面（圆盘版） | `covers/dongzhi/cover-dial.png`（4:3 预览 `covers/dongzhi/preview-4x3-dial.png`） | 1920×1080 / md5 `b75a4f99581b503d5832bd736b8584e2` | `/Volumes/video/2026/二十四节气/冬至是一年里白天最短的一天，可古人偏偏说它最值得庆祝-封面.png` |
-| 《冬至大如年》抖音封面 9:16 | `covers/dongzhi/cover-douyin-9x16.png` | 1080×1920 / md5 `90b1f5bdf847bc5f7c1eae16d84ccc60` | `/Volumes/video/2026/二十四节气/冬至大如年-抖音封面-9x16.png`（已校验一致） |
-| 《冬至大如年》抖音封面 3:4 | `covers/dongzhi/cover-douyin-3x4.png` | 1080×1440 / md5 `732f35293e37845a1f37395467bb4466` | `/Volumes/video/2026/二十四节气/冬至大如年-抖音封面-3x4.png`（已校验一致） |
+| 《二十四节气的由来》B 站封面 | `covers/jieqi/cover-bili-16x9.png`（4:3 预览 `covers/jieqi/preview-4x3.png`） | 1920×1080 / md5 `1daf4de4f7e1113ba56003f5f485ab5f` | `/Volumes/video/2026/二十四节气/二十四节气的由来/二十四节气的由来-封面.png` |
+| 《冬至》B 站封面（圆盘版） | `covers/dongzhi/cover-dial.png`（4:3 预览 `covers/dongzhi/preview-4x3-dial.png`） | 1920×1080 / md5 `b75a4f99581b503d5832bd736b8584e2` | `/Volumes/video/2026/二十四节气/冬至的故事/冬至是一年里白天最短的一天，可古人偏偏说它最值得庆祝-封面.png` |
+| 《冬至大如年》抖音封面 9:16 | `covers/dongzhi/cover-douyin-9x16.png` | 1080×1920 / md5 `90b1f5bdf847bc5f7c1eae16d84ccc60` | `/Volumes/video/2026/二十四节气/冬至的故事/冬至大如年-抖音封面-9x16.png`（已校验一致） |
+| 《冬至大如年》抖音封面 3:4 | `covers/dongzhi/cover-douyin-3x4.png` | 1080×1440 / md5 `732f35293e37845a1f37395467bb4466` | `/Volumes/video/2026/二十四节气/冬至的故事/冬至大如年-抖音封面-3x4.png`（已校验一致） |
 
 - `tools/make_cover.py` 已重写：ROOT 改为本仓库，圆盘改新规范（立春置顶、四季色块、二分二至红字、四立等粗线，冬至 index 21 = 315° 左上），一次生成《冬至》与《二十四节气的由来》两张 B 站封面及 4:3 预览；文案/版式见 `html_dongzhi` / `html_jieqi`。
 - 抖音竖版封面用 `tools/make_cover_dongzhi_dy.py` 重跑，输出与上次一致。
 - `covers/README.md` 已更新文件清单、重生成命令、新圆盘规范与 NAS 归档对照。B 站两期旧封面（冬至 `6307b5e4…`、节气由来 `34fba28a…`）由新版替换；冬至 BV1ogCsz9EM1 公开接口已确认新封面 `9081898f…`。
+
+## NAS 目录整理（2026-12-22）
+
+`/Volumes/video/2026/二十四节气/` 由平铺改为按「期」一个子目录（与 `/Volumes/video/2026/单片机/第N期-…/` 同一归档习惯），原有 8 支视频 + 4 张旧封面全部移动，移动前后 md5 逐一核对一致：
+
+```text
+/Volumes/video/2026/二十四节气/
+├── 立冬-冬天的第一个节气/
+│   ├── 立冬-冬天的第一个节气.mp4
+│   └── 立冬-冬天的第一个节气-封面.png            # 2026-12-22 补生成 1920×1080（covers/lidong/cover-bili-16x9.png）
+├── 大雪-瑞雪兆丰年/
+│   ├── 大雪-瑞雪兆丰年.mp4
+│   ├── 大雪-瑞雪兆丰年-封面.png                  # 2026-12-22 补生成 1920×1080（covers/daxue/cover-bili-16x9.png）
+│   ├── 大雪-瑞雪兆丰年-抖音竖版.mp4
+│   ├── 大雪-瑞雪兆丰年-抖音封面-9x16.png         # 2026-12-22 补生成 1080×1920（covers/daxue/cover-douyin-9x16.png）
+│   └── 大雪-瑞雪兆丰年-抖音封面-3x4.png          # 2026-12-22 补生成 1080×1440（covers/daxue/cover-douyin-3x4.png）
+├── 冬至的故事/
+│   ├── 冬至是一年里白天最短的一天，可古人偏偏说它最值得庆祝.mp4
+│   ├── 冬至是一年里白天最短的一天，可古人偏偏说它最值得庆祝-封面.png
+│   ├── 冬至大如年-抖音竖版.mp4
+│   ├── 冬至大如年-抖音封面-9x16.png
+│   └── 冬至大如年-抖音封面-3x4.png
+├── 二十四节气的由来/
+│   ├── 二十四节气的由来.mp4
+│   └── 二十四节气的由来-封面.png
+├── 「冬」字的故事/
+│   ├── 「冬」字的故事.mp4
+│   └── 「冬」字的故事-封面.png                   # 2026-12-22 补生成 1080×1440（covers/dong/cover-3x4.png）
+└── 「雪」字的故事/
+    ├── 「雪」字的故事.mp4
+    └── 「雪」字的故事-封面.png                   # 2026-12-22 补生成 1080×1440（covers/xue/cover-3x4.png）
+```
+
+- 缺失封面统一用 `tools/make_cover_solar.py` 生成：立冬用纸感主题 + 四季圈「冬」高亮；大雪用 kids 主题 + `assets/daxue/cover-bear.png`（含 B 站 16:9、抖音 9:16 / 3:4）；「冬」「雪」用 kids 主题楷体大字 3:4 封面。
+- 移动前视频 md5：大雪横版 `2ebf415f…`、大雪抖音 `f5111e35…`、立冬 `f10ca64a…`、节气由来 `0fe12c7e…`、冬至横版 `846abcd6…`、冬至抖音 `297abc38…`、冬字 `98df00ae…`、雪字 `eaafcbce…`；移动后全部一致。
+- 文档同步：`README.md` 增加「NAS 归档（二十四节气系列）」目录表；`docs/dongzhi-douyin-publish.md` 的横版路径改为 `二十四节气/冬至的故事/…`；`covers/README.md` 增加补齐封面清单与 NAS 对照。
