@@ -18,6 +18,7 @@
 conda create -n vibe12 python=3.12 -y        # 首次
 conda activate vibe12
 pip install -r requirements.txt
+pip install -r requirements-studio.txt       # 管线台（桌面 + Web）需要
 playwright install chromium                  # 已有浏览器可跳过
 ```
 
@@ -121,6 +122,8 @@ vibe-k12/
 ├── english/            # ★ 第二条生产线：课本跟读视频（课本页原图 + 镜头跟随 + 字幕条）
 │   ├── README.md       # 系列规范：新做一期照这里抄
 │   └── unit5-weather/  # 人教五上 Unit 5 Weather（横版 16:9，294s，59 句）
+├── studio/             # 管线台：本机 Web + PySide6 桌面窗口 + 系统托盘，展示流程与分系列历史
+├── covers/<id>/        # 各期封面（B 站 16:9 / 抖音 9:16 · 3:4）
 ├── assets/             # 剧本专属素材（拓片字形、封面插图），按 id 分目录
 │   ├── daxue/          # 兆字金文/小篆/楷书拓片、封面角色插图
 │   ├── dongzhi/        # 医圣张仲景像（含 @2x 放大版）、九字消寒图、梅花消寒图
@@ -981,6 +984,18 @@ tools/commit-with-issue.sh "feat(scope): 做了什么"   # 不装钩子时的替
 
 > 踩过的坑：`git commit --amend --no-edit -m "..."` 里的 `--no-edit` 会盖掉 `-m`，amend 出来还是原消息、`Refs` 永远落不了盘。必须写成 `git commit --amend -q -m "$MSG" -m "Refs #$NUM"`（两个 `-m` 分两段，不加 `--no-edit`）。
 纯错别字/格式化这类不产生行为的提交可以 `SKIP_ISSUE_HOOK=1 git commit ...` 跳过，但当天要在相关 issue 里留一句。
+
+## 管线台（studio/：Web + 桌面 + 系统托盘）
+
+把整条制作流程「用代码记录」下来：`studio/pipelines.py` 定义阶段与系列，`studio/catalog.py` 扫描真实产物，`studio/server.py` 提供本机页面，`studio/desktop.py` 用 PySide6 把页面装进桌面窗口并常驻托盘（风格参照 TTS Gateway）。界面用从左到右的 pipe flow 展示每个阶段的**输入 / 输出 / 参数 / 注意事项 / 命令**，并按系列展示全部制作历史。
+
+| 入口 | 命令 |
+|---|---|
+| 桌面窗口 + 托盘（推荐） | `~/miniconda3/envs/vibe12/bin/python -m studio`，或双击 `run-studio.command` |
+| 仅本机 Web | `~/miniconda3/envs/vibe12/bin/python -m studio --server`（自动在 8775–8779 选端口） |
+| 自检 / 截图 | `python -m studio.desktop --selftest --no-splash` / `--capture /tmp/studio.png --no-splash` |
+
+首次使用先在 `vibe12` 环境里 `pip install -r requirements-studio.txt`。端口、数据目录、接口、界面说明与扩展方式见 [`studio/README.md`](studio/README.md)。
 
 ## 已知约束
 

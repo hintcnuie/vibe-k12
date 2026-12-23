@@ -1,0 +1,5 @@
+# fastapi / uvicorn：本机 Web 服务（studio.server）
+fastapi>=0.168.4
+uvicorn[standard]>=0.58.0
+# PySide6：桌面窗口（QWebEngineView）+ 系统托盘 + 启动画面
+PySide6>=6.12.1

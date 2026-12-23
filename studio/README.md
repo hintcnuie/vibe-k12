@@ -1,0 +1,101 @@
+# vibe-k12 管线台（studio/）
+
+把整条视频制作管线用代码记录下来，并用「**本机 Web 页面 + PySide6 桌面窗口 + 系统托盘**」展示出来。
+界面风格参照本机 TTS Gateway：FastAPI/uvicorn 本机服务 + QtWebEngine 桌面壳 + 托盘常驻 + 单实例。
+
+## 它能做什么
+
+- **左→右管线流程**：每个阶段是一张卡片，点开看 **输入 / 输出 / 参数 / 注意事项 / 命令 / 代码位置**。
+- **分系列制作历史**：按 AlphaPi、二十四节气、Python、英语跟读、数学思维、科学实验分组，展示每期封面、时长、分辨率、发布素材与 NAS 备份状态。
+- **在管线中查看本期**：选中某一期时，各阶段会标出该期的真实参数与产物（绿色=已有，橙色=部分，灰色=缺失）。
+- **本期详情抽屉**：关键文件、封面、发布文档 / BV 链接、NAS 归档文件；可在 Finder 中显示。
+- **只读展示**：不触发出片、不修改仓库；「刷新数据」只重新扫描本地文件与 NAS。
+
+## 启动
+
+```bash
+# 0) 首次安装界面依赖（只装在 vibe12 环境里）
+~/miniconda3/envs/vibe12/bin/pip install -r requirements-studio.txt
+
+# 1) 桌面窗口 + 系统托盘（默认，推荐）
+~/miniconda3/envs/vibe12/bin/python -m studio
+# 或双击仓库根目录的 run-studio.command
+
+# 2) 只启动本机 Web 服务（自动在 8775–8779 里选空闲端口）
+~/miniconda3/envs/vibe12/bin/python -m studio --server
+# 等价：~/miniconda3/envs/vibe12/bin/python -m studio.runtime --server
+# 指定端口：... --server --port 8776
+# 找到地址：查看 ~/Library/Application Support/Vibe12 Studio/server.log
+```
+
+桌面端行为：
+
+- 首次启动显示启动画面，自动拉起（或复用）本机服务；服务固定只监听 `127.0.0.1`。
+- 关闭窗口 = 隐藏到系统托盘，服务继续运行；托盘菜单可「打开工作台 / 在浏览器中打开 / 复制网页地址 / 刷新数据 / 打开仓库目录 / 查看本机服务日志 / 退出并停止服务」。
+- 再次双击启动器不会开第二个实例：通过 `QLocalServer` 唤起已有窗口。
+- 数据目录默认 `~/Library/Application Support/Vibe12 Studio`，可用 `VIBE_STUDIO_DATA_DIR` 覆盖；日志在同目录 `server.log`。
+
+## 界面怎么读
+
+| 区域 | 说明 |
+|---|---|
+| 左侧系列栏 | 六个系列 + 各期数量；底部可刷新数据、打开仓库 |
+| 管线面板 | 顶部切换「主线·自绘动画 / English·课本跟读」；横向滚动看全部阶段，卡片间有流动箭头 |
+| 阶段详情 | 点任意阶段卡片：输入、输出、参数、注意事项、执行命令、源码位置 |
+| 本期实际 | 点历史里的「在管线中查看本期」后，在阶段详情上方显示该期的真实文件与参数 |
+| 历史网格 | 选中系列后按期展示封面、状态、时长、分辨率、屏数/句数、BV、抖音竖版、NAS 标签 |
+| 期详情抽屉 | 点期卡片打开：指标、9 阶段状态条、各阶段产物、关键文件、封面、发布文档、NAS 文件 |
+
+## 代码结构
+
+```
+studio/
+├── config.py       # 仓库根目录、数据目录、本机 host、端口候选（8775–8779）
+├── pipelines.py    # ★ 管线唯一事实来源：阶段定义（输入/输出/参数/注意事项/命令）+ 系列定义
+├── catalog.py      # 扫描仓库与 NAS，生成每期档案、MP4 真实参数、stage_actual 映射
+├── server.py       # FastAPI：单文件 UI + /api/overview 等接口 + /media 静态文件
+├── runtime.py      # uvicorn 服务入口（python -m studio.runtime --server）
+├── service.py      # 探测/启动/停止本机服务、选空闲端口、日志
+├── desktop.py      # PySide6 桌面窗口 + 托盘 + 单实例 + 启动画面 + selftest/capture
+├── __main__.py     # 默认桌面端；--server 转 runtime
+└── ui/index.html   # 单文件 UI（无构建步骤，原生 HTML/CSS/JS）
+```
+
+`pipelines.py` 是改流程时唯一要动的地方：`PIPELINES["main"]`、`PIPELINES["english"]` 里每个阶段有 `id / name / summary / inputs / outputs / params / notes / commands / files`；`SERIES` 定义系列名称、顺序、配色、期 id 规则与 NAS 目录匹配规则。改完刷新页面即可。
+
+## 数据是怎么来的
+
+- **剧本**：`content/<id>.json`、`english/<slug>/dialogue.json`
+- **成片**：`out/<id>/*.mp4`（用 ffprobe 读时长、分辨率、视频/音频编码、采样率、faststart）
+- **封面**：`covers/<id>/`（`-dy` 后缀优先 9:16，其余优先 B 站 16:9）
+- **文档 / 发布记录**：`docs/` 里与期 id、标题、BV 号匹配的 markdown
+- **NAS 归档**：`/Volumes/video/2026/<系列目录>/<期目录>/`；NAS 未挂载时对应标签会显示为未归档，挂载后点「刷新数据」
+
+## HTTP 接口（只监听 127.0.0.1）
+
+| 方法 | 路径 | 用途 |
+|---|---|---|
+| GET | `/` | 管线台页面（`?desktop=1` 时隐藏 Web 自带 header） |
+| GET | `/api/health` | 健康检查，返回 `service: vibe12-studio` |
+| GET | `/api/overview` | 管线 + 系列 + 全部期摘要（缓存 8 秒） |
+| POST | `/api/refresh` | 清缓存并重新扫描 |
+| GET | `/api/episode/{id}` | 单期详情（含 stage_actual、文件、封面、文档、NAS） |
+| GET | `/media/{path}` | 仓库内图片/文件预览 |
+| POST | `/api/open` | 在 Finder 中显示仓库或 NAS 路径 |
+| POST | `/api/open-url` | 用系统默认浏览器打开外部链接 |
+
+## 自检与截图
+
+```bash
+# 页面自检：输出 SELFTEST_OK / SELFTEST_TRAY
+~/miniconda3/envs/vibe12/bin/python -m studio.desktop --selftest --no-splash
+
+# 桌面窗口截图（Retina 2x）
+~/miniconda3/envs/vibe12/bin/python -m studio.desktop --capture /tmp/studio.png --no-splash
+```
+
+## 已知说明
+
+- 端口默认从 **8775** 开始找：本机 `8765` 被 `audiobook-mediaserver` 占用，不要再用 8765 作为候选。
+- `studio/` 只负责「看」和「追溯」，不会代替 `engine/build.py` 出片；要新增真实产物识别，在 `catalog.py` 对应函数里补映射即可。
+- macOS 下 QtWebEngine 启动日志里的 `GPUInfo not initialized`、`IMKCFRunLoopWakeUpReliable` 是无害提示。
