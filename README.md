@@ -994,8 +994,9 @@ tools/commit-with-issue.sh "feat(scope): 做了什么"   # 不装钩子时的替
 | 桌面窗口 + 托盘（推荐） | `~/miniconda3/envs/vibe12/bin/python -m studio`，或双击 `run-studio.command` |
 | 仅本机 Web | `~/miniconda3/envs/vibe12/bin/python -m studio --server`（自动在 8775–8779 选端口） |
 | 自检 / 截图 | `python -m studio.desktop --selftest --no-splash` / `--capture /tmp/studio.png --no-splash` |
+| 打包 DMG | `~/miniconda3/envs/vibe12/bin/python tools/build_studio_dmg.py` → `dist/vibe-k12-studio-1.0.0-arm64.dmg`（拖动安装） |
 
-首次使用先在 `vibe12` 环境里 `pip install -r requirements-studio.txt`。端口、数据目录、接口、界面说明与扩展方式见 [`studio/README.md`](studio/README.md)。
+首次使用先在 `vibe12` 环境里 `pip install -r requirements-studio.txt`。端口、数据目录、接口、界面说明、打包细节与扩展方式见 [`studio/README.md`](studio/README.md)。
 
 ## 已知约束
 

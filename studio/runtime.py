@@ -13,10 +13,11 @@ def run_server(port: int | None = None) -> None:
     import uvicorn
 
     from . import config
+    from .server import app as fastapi_app
 
     p = port or int(os.getenv("VIBE_STUDIO_PORT", str(config.PORT)))
     uvicorn.run(
-        "studio.server:app",
+        fastapi_app,
         host=config.HOST,
         port=p,
         log_level="info",

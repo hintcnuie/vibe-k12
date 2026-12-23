@@ -4,6 +4,7 @@ from __future__ import annotations
 import mimetypes
 import platform
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -13,7 +14,10 @@ from pydantic import BaseModel
 
 from . import catalog, config
 
-UI_FILE = Path(__file__).resolve().parent / "ui" / "index.html"
+if getattr(sys, "frozen", False):
+    UI_FILE = Path(getattr(sys, "_MEIPASS")) / "studio" / "ui" / "index.html"
+else:
+    UI_FILE = Path(__file__).resolve().parent / "ui" / "index.html"
 
 app = FastAPI(title=config.APP_NAME, version=config.APP_VERSION, docs_url=None, redoc_url=None)
 

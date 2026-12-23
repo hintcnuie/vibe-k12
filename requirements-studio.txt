@@ -3,3 +3,5 @@ fastapi>=0.168.4
 uvicorn[standard]>=0.58.0
 # PySide6：桌面窗口（QWebEngineView）+ 系统托盘 + 启动画面
 PySide6>=6.12.1
+# 仅打包 macOS .app / DMG 时需要（tools/build_studio_dmg.py）
+pyinstaller>=6.11

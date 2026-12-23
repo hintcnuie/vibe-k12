@@ -661,6 +661,16 @@ def main(argv: list[str] | None = None) -> int:
         splash.showMessage("本机服务已就绪，正在载入工作台…", Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignBottom, QColor("#6a7c96"))
         app.processEvents()
 
+    health = service.health(service.port) if service.port else None
+    if health and not health.get("repo_exists") and not args.selftest and not args.capture:
+        QMessageBox.warning(
+            None,
+            config.APP_NAME,
+            f"找不到 vibe-k12 仓库：\n{config.REPO_ROOT}\n\n"
+            f"请把仓库路径写入：\n{config.DATA_DIR / 'repo.txt'}\n"
+            "或设置环境变量 VIBE_STUDIO_ROOT 后重新打开。",
+        )
+
     window = StudioWindow(service, splash)
     window._capture_path = args.capture
     window._selftest = args.selftest

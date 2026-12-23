@@ -84,6 +84,28 @@ studio/
 | POST | `/api/open` | 在 Finder 中显示仓库或 NAS 路径 |
 | POST | `/api/open-url` | 用系统默认浏览器打开外部链接 |
 
+## 打包成 macOS App / DMG
+
+```bash
+# 在 vibe12 环境里执行；首次需要 pyinstaller（requirements-studio.txt 已包含）
+~/miniconda3/envs/vibe12/bin/python tools/build_studio_dmg.py
+```
+
+产物：
+
+- `dist/vibe-k12 管线台.app`：自包含 Python + FastAPI + PySide6 的桌面应用，不需要启动 conda。
+- `dist/vibe-k12-studio-1.0.0-arm64.dmg`：打开后把 `vibe-k12 管线台.app` 拖到 `Applications` 即可安装。
+
+打包说明：
+
+- 构建脚本会自动用管线台 Logo 生成 `.icns`，补全 `Info.plist`（版本、文稿目录 / NAS 网络卷用途说明），做 ad-hoc 签名，并校验 DMG。
+- 打包后 `sys.executable` 是 `.app` 内可执行文件；桌面端会用 `同可执行文件 --server` 拉起内置服务，不再依赖 `-m studio.runtime`。
+- 打包后的仓库定位顺序：`VIBE_STUDIO_ROOT` → 数据目录下 `repo.txt` → `~/Documents/dev/vibe12` → `~/Documents/dev/*`。
+  仓库搬家后在 `~/Library/Application Support/Vibe12 Studio/repo.txt` 写入新路径即可。
+- 首次双击会请求访问「文稿」文件夹（读 vibe-k12 仓库）和 NAS 网络卷（读归档目录），点允许即可；未点允许前页面会停在加载状态。
+- NAS 根目录默认 `/Volumes/video/2026`，可用 `VIBE_STUDIO_NAS_ROOT` 临时覆盖（只影响展示，不改动 NAS）。
+- 本包是 ad-hoc 签名、未做 Apple 公证；本机直接打开正常，拷给别的 Mac 时如被 Gatekeeper 拦截，右键 → 打开。
+
 ## 自检与截图
 
 ```bash

@@ -109,13 +109,18 @@ class StudioService:
         extra = [str(Path(p)) for p in config.EXTRA_BIN if Path(p).is_dir()]
         env["PATH"] = os.pathsep.join(extra + [env.get("PATH", "/usr/bin:/bin")])
 
-        cmd = [sys.executable, "-m", "studio.runtime", "--server", "--port", str(self.port)]
+        if getattr(sys, "frozen", False):
+            # PyInstaller 打包后 sys.executable 是 .app 内的可执行文件，不能带 -m
+            cmd = [sys.executable, "--server", "--port", str(self.port)]
+        else:
+            cmd = [sys.executable, "-m", "studio.runtime", "--server", "--port", str(self.port)]
         kwargs: dict = {}
         if os.name == "posix":
             kwargs["start_new_session"] = True
+        cwd = config.REPO_ROOT if config.REPO_ROOT.is_dir() else Path.home()
         self.proc = subprocess.Popen(
             cmd,
-            cwd=str(config.REPO_ROOT),
+            cwd=str(cwd),
             env=env,
             stdout=self._log_fh,
             stderr=subprocess.STDOUT,

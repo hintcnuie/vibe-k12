@@ -26,7 +26,7 @@ from .pipelines import PIPELINES, SERIES, pipeline_for_series, series_meta
 
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
 VIDEO_EXT = {".mp4", ".mov", ".m4v"}
-NAS_YEAR_ROOT = Path("/Volumes/video/2026")
+NAS_YEAR_ROOT = config.NAS_ROOT
 
 COVER_LABELS = {
     "cover-bili-16x9.png": "B站 16:9",
