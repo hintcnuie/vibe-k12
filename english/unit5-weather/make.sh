@@ -5,4 +5,4 @@ PY=$HOME/miniconda3/envs/vibe12/bin/python
 cd "$(dirname "$0")"
 $PY synth.py        # 调 192.168.50.249:8080 网关，音色见 dialogue.json
 $PY build_book.py   # 生成字幕条 + zoompan 镜头 + 拼接音轨
-echo "done → ../out/unit5-weather.mp4"
+echo "done → out/S04-unit5-weather.mp4"

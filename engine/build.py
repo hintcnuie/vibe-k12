@@ -19,6 +19,8 @@ import soundfile as sf
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "engine"))
+sys.path.insert(0, str(ROOT))
+from studio.pipelines import video_code_for  # noqa: E402
 import tts_edge      # noqa: E402
 import tts_index     # noqa: E402
 import bgm           # noqa: E402
@@ -249,7 +251,8 @@ def main():
         print("\n⚠ 没有帧可编码（可能用了 --skip-render），已停在混音步骤。")
         return
     ext = "jpg" if a.fmt == "jpg" else "png"
-    dst = out / f"{meta['id']}.mp4"
+    video_code = video_code_for(str(meta["id"]))
+    dst = out / f"{video_code}.mp4"
     dur_out = min(total, a.clip) if a.clip else total
     run(["ffmpeg", "-y", "-v", "error",
          "-framerate", str(fps), "-i", str(frames_dir / f"f_%05d.{ext}"),

@@ -189,7 +189,7 @@ PIPELINES: dict[str, dict] = {
                     kv("帧 + 音轨", "out/<id>/frames/f_%05d.jpg + out/<id>/mix.wav"),
                 ],
                 [
-                    kv("成片", "out/<id>/<id>.mp4"),
+                    kv("成片", "out/<id>/<编号>.mp4"),
                     kv("联系表", "out/<id>/sheet.jpg（4×3 缩略拼图）"),
                 ],
                 [
@@ -209,7 +209,7 @@ PIPELINES: dict[str, dict] = {
             stage(
                 "qa", 7, "质检", "check", "green",
                 "检查封装与码流，抽帧核对版式；任一项不达标不得交付。",
-                [kv("成片", "out/<id>/<id>.mp4 + timeline.json + sheet.jpg")],
+                [kv("成片", "out/<id>/<编号>.mp4 + timeline.json + sheet.jpg")],
                 [
                     kv("自检结果", "faststart / 编码 / 采样率 / 全片解码 0 错误"),
                     kv("抽帧截图", "docs/issues/<id>/… 或 engine/snap.py 临时抽帧"),
@@ -226,8 +226,8 @@ PIPELINES: dict[str, dict] = {
                     "改稿重渲后检查尾帧 / 字幕和联系表，避免只验第一帧。",
                 ],
                 commands=[
-                    "~/miniconda3/envs/vibe12/bin/python tools/check_video.py out/<id>/<id>.mp4",
-                    "ffmpeg -v error -i out/<id>/<id>.mp4 -f null - 2>&1 | wc -l",
+                    "~/miniconda3/envs/vibe12/bin/python tools/check_video.py out/<id>/<编号>.mp4",
+                    "ffmpeg -v error -i out/<id>/<编号>.mp4 -f null - 2>&1 | wc -l",
                 ],
                 files=["tools/check_video.py", "engine/snap.py"],
             ),
@@ -240,7 +240,7 @@ PIPELINES: dict[str, dict] = {
                 ],
                 [
                     kv("封面", "covers/<id>/：cover-bili-16x9.png · preview-4x3.png · cover-douyin-9x16.png · cover-douyin-3x4.png · toutiao-16x9.png"),
-                    kv("抖音竖版", "out/<id>/douyin/<id>-douyin.mp4（1080×1920）"),
+                    kv("抖音竖版", "out/<id>/douyin/<编号>-douyin.mp4（1080×1920）"),
                 ],
                 [
                     kv("B站封面", "1920×1080；文字与主体在居中 1440px 安全区；另出 4:3 裁切预览"),
@@ -284,7 +284,7 @@ PIPELINES: dict[str, dict] = {
                     "NAS 备份顺序：md5 核对本地 → 覆盖同名 → 再删旧版；按每期目录，别平铺。",
                 ],
                 commands=[
-                    "~/miniconda3/envs/vibe12/bin/python tools/check_video.py out/<id>/<id>.mp4",
+                    "~/miniconda3/envs/vibe12/bin/python tools/check_video.py out/<id>/<编号>.mp4",
                     'git add … && git commit -m "feat(<id>): …"',
                 ],
                 files=["docs/<id>-bili-publish.md", "docs/<id>-douyin-publish.md", "tools/commit-with-issue.sh"],
@@ -397,7 +397,7 @@ PIPELINES: dict[str, dict] = {
                 ],
                 [
                     kv("完整音轨", "build/voice_gw.wav"),
-                    kv("成片", "english/<unit>/out/<unit>.mp4"),
+                    kv("成片", "english/<unit>/out/<编号>.mp4"),
                 ],
                 [
                     kv("视频", "copy 分段视频 · 1920×1080 · 30fps"),
@@ -415,7 +415,7 @@ PIPELINES: dict[str, dict] = {
             stage(
                 "en-qa", 6, "质检 · 交付", "check", "green",
                 "逐板块抽帧核对字幕与气泡，再按课本跟读的发布规范交付。",
-                [kv("成片", "english/<unit>/out/<unit>.mp4 + 对话稿.md")],
+                [kv("成片", "english/<unit>/out/<编号>.mp4 + 对话稿.md")],
                 [
                     kv("抽帧", "每个板块至少 1 帧，确认字幕 ↔ 当前气泡 / 卡片"),
                     kv("发布物料", "标题 / 简介 / 封面（按平台要求）"),
@@ -440,6 +440,7 @@ PIPELINES: dict[str, dict] = {
 SERIES: list[dict] = [
     {
         "id": "alphapi",
+        "code": "S01",
         "name": "AlphaPi 单片机",
         "short": "单片机",
         "description": "AlphaPi Zero 项目课：从认识开发板、点灯、按键到迎宾小机器人与刷小智 AI。",
@@ -458,6 +459,7 @@ SERIES: list[dict] = [
     },
     {
         "id": "solar",
+        "code": "S02",
         "name": "二十四节气",
         "short": "节气",
         "description": "立冬、大雪、冬至与节气圆盘，以及「冬」「雪」两个汉字的故事。",
@@ -478,6 +480,7 @@ SERIES: list[dict] = [
     },
     {
         "id": "python",
+        "code": "S03",
         "name": "四年级 Python",
         "short": "Python",
         "description": "从 C++ 转学 Python：两课一支，覆盖 print / input / 循环 / 列表 / random / 函数。",
@@ -497,6 +500,7 @@ SERIES: list[dict] = [
     },
     {
         "id": "english",
+        "code": "S04",
         "name": "英语 · 课本跟读",
         "short": "英语",
         "description": "人教版五年级上册 Unit 5 Weather：课本页原图 + 镜头跟随 + 英中字幕条。",
@@ -509,6 +513,7 @@ SERIES: list[dict] = [
     },
     {
         "id": "math",
+        "code": "S05",
         "name": "数学思维",
         "short": "数学",
         "description": "路程 · 时间 · 速度与相遇问题：横版讲知识，竖版做练习。",
@@ -525,6 +530,7 @@ SERIES: list[dict] = [
     },
     {
         "id": "science",
+        "code": "S06",
         "name": "科学实验",
         "short": "科学",
         "description": "电磁铁与电磁起重机：通电吸起、断电掉落，五步拼装流程。",
@@ -551,6 +557,7 @@ def series_meta(series_id: str | None) -> dict:
             return s
     return {
         "id": series_id or "other",
+        "code": "S99",
         "name": "未分组",
         "short": "其他",
         "description": "仓库里尚未归入系列的内容。",
@@ -561,3 +568,22 @@ def series_meta(series_id: str | None) -> dict:
         "nas_dir": "",
         "nas_match": {},
     }
+
+# ---------------- 视频编号（系列编号 + 视频唯一 id） ----------------
+def series_code_for(series_id: str | None) -> str:
+    """返回系列编号（S01…）；未登记系列归 S99，不参与正式发布编号。"""
+    return str(series_meta(series_id).get("code") or "S99")
+
+
+def video_code_for(ep_id: str, series_id: str | None = None) -> str:
+    """视频编号 = 系列编号 + '-' + 视频唯一 id，例如 S02-dongzhi / S01-alphapi5。
+
+    同一主视频的派生文件只加用途后缀（-nosub / -douyin / -toutiao），不另发编号；
+    独立内容 id（例如 content/dongzhi-dy.json）按唯一 id 单独编号。
+    """
+    if series_id is None:
+        for s in SERIES:
+            if ep_id in (s.get("order") or []):
+                series_id = s["id"]
+                break
+    return f"{series_code_for(series_id)}-{ep_id}"

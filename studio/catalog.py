@@ -21,8 +21,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
-from . import config
-from .pipelines import PIPELINES, SERIES, pipeline_for_series, series_meta
+from . import animations, config
+from .pipelines import PIPELINES, SERIES, pipeline_for_series, series_meta, video_code_for
 
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
 VIDEO_EXT = {".mp4", ".mov", ".m4v"}
@@ -109,6 +109,25 @@ def _tool(name: str) -> str:
         if p.exists():
             return str(p)
     return name
+
+
+def _episode_code(ep_id: str, series_cfg: dict) -> str:
+    return video_code_for(ep_id, series_cfg.get("id"))
+
+
+def _episode_video_paths(out_dir: Path, ep_id: str, code: str) -> tuple[Path, Path, Path]:
+    """优先使用带视频编号的文件名，兼容未改名的旧文件。"""
+    def pick(*names: str) -> Path:
+        for n in names:
+            cand = out_dir / n
+            if cand.is_file():
+                return cand
+        return out_dir / names[0]
+
+    video_path = pick(f"{code}.mp4", f"{ep_id}.mp4")
+    nosub_path = pick(f"{code}-nosub.mp4", f"{ep_id}-nosub.mp4")
+    douyin_path = pick(f"douyin/{code}-douyin.mp4", f"douyin/{ep_id}-douyin.mp4")
+    return video_path, nosub_path, douyin_path
 
 
 def _file_entry(path: Path, label: str | None = None) -> dict:
@@ -543,10 +562,9 @@ def _main_episode(script_path: Path, series_cfg: dict, ordinal_label: str | None
 
     profiles, voice_summary = _parse_voice_profiles(cfg)
 
+    code = _episode_code(ep_id, series_cfg)
     out_dir = config.REPO_ROOT / "out" / ep_id
-    video_path = out_dir / f"{ep_id}.mp4"
-    nosub_path = out_dir / f"{ep_id}-nosub.mp4"
-    douyin_path = out_dir / "douyin" / f"{ep_id}-douyin.mp4"
+    video_path, nosub_path, douyin_path = _episode_video_paths(out_dir, ep_id, code)
     timeline_path = out_dir / "timeline.json"
     timeline_js = out_dir / "timeline.js"
     mix_path = out_dir / "mix.wav"
@@ -616,6 +634,7 @@ def _main_episode(script_path: Path, series_cfg: dict, ordinal_label: str | None
 
     return {
         "id": ep_id,
+        "code": code,
         "series_id": series_cfg["id"],
         "series_name": series_cfg["name"],
         "series_short": series_cfg.get("short", series_cfg["name"]),
@@ -714,6 +733,8 @@ def _main_episode(script_path: Path, series_cfg: dict, ordinal_label: str | None
         "covers": covers,
         "docs": docs,
         "nas": nas,
+        "animation": animations.build_episode_animation(
+            ep_id, code, str(meta.get("title") or ep_id), series_cfg["id"], "main", cfg),
     }
 
 
@@ -724,8 +745,9 @@ def _english_episode(unit_dir: Path, series_cfg: dict, ordinal_label: str | None
     lines = data.get("lines") or []
     voices = data.get("voices") or {}
     title = data.get("title") or ep_id
+    code = _episode_code(ep_id, series_cfg)
     out_dir = unit_dir / "out"
-    video_path = out_dir / f"{ep_id}.mp4"
+    video_path, _, _ = _episode_video_paths(out_dir, ep_id, code)
     build_dir = unit_dir / "build"
     audio_dir = build_dir / "audio"
     audio_json = build_dir / "audio.json"
@@ -791,6 +813,7 @@ def _english_episode(unit_dir: Path, series_cfg: dict, ordinal_label: str | None
 
     return {
         "id": ep_id,
+        "code": code,
         "series_id": series_cfg["id"],
         "series_name": series_cfg["name"],
         "series_short": series_cfg.get("short", series_cfg["name"]),
@@ -890,6 +913,8 @@ def _english_episode(unit_dir: Path, series_cfg: dict, ordinal_label: str | None
         "covers": [],
         "docs": docs,
         "nas": nas,
+        "animation": animations.build_episode_animation(
+            ep_id, code, str(title), series_cfg["id"], "english", None),
     }
 
 
@@ -916,7 +941,8 @@ def scan_episodes() -> list[dict]:
                         assigned.add(ep_id)
                     except Exception as e:  # noqa: BLE001
                         episodes.append({
-                            "id": ep_id, "series_id": series_cfg["id"], "series_name": series_cfg["name"],
+                            "id": ep_id, "code": _episode_code(ep_id, series_cfg),
+                            "series_id": series_cfg["id"], "series_name": series_cfg["name"],
                             "series_short": series_cfg.get("short", ""), "series_color": series_cfg.get("color", "#64748b"),
                             "pipeline_id": "main", "ordinal_label": label, "kind": "main",
                             "title": f"{ep_id}（读取失败）", "subtitle": str(e), "width": 0, "height": 0, "fps": 30,
@@ -928,6 +954,7 @@ def scan_episodes() -> list[dict]:
                             "script_path": _rel(script), "script_file": _file_entry(script, "剧本 JSON"),
                             "meta_info": {}, "files": {}, "inspect_video": None, "inspect_douyin": None,
                             "covers": [], "docs": [], "nas": {"mounted": False, "files": [], "videos": [], "covers": []},
+                            "animation": None,
                         })
                         assigned.add(ep_id)
 
@@ -1255,6 +1282,7 @@ def build_overview(force: bool = False) -> dict:
             continue
         series_list.append({
             "id": s["id"],
+            "code": s.get("code", "S99"),
             "name": s["name"],
             "short": s.get("short", s["name"]),
             "description": s.get("description", ""),
@@ -1270,8 +1298,14 @@ def build_overview(force: bool = False) -> dict:
     git = _git_info()
     compact = []
     for ep in episodes:
+        anim = ep.get("animation") or {}
         compact.append({
             "id": ep["id"],
+            "code": ep.get("code") or video_code_for(ep["id"], ep["series_id"]),
+            "animation_rule_id": anim.get("rule_id"),
+            "animation_summary": anim.get("summary"),
+            "animation_key_scenes": anim.get("key_scene_count", 0),
+            "animation_benchmark": bool(anim.get("is_benchmark")),
             "series_id": ep["series_id"],
             "series_name": ep["series_name"],
             "series_short": ep["series_short"],
@@ -1322,6 +1356,7 @@ def build_overview(force: bool = False) -> dict:
         "pipelines": PIPELINES,
         "series": series_list,
         "episodes": compact,
+        "animation_guidelines": animations.guidelines(),
     }
 
 

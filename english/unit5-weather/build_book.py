@@ -2,6 +2,11 @@ import json, os, subprocess, sys
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.abspath(os.path.join(ROOT, "..", ".."))
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+from studio.pipelines import video_code_for  # noqa: E402
+VIDEO_CODE = video_code_for(os.path.basename(ROOT))
 B = os.path.join(ROOT, "build")
 FF = os.environ.get("FFMPEG") or ("/opt/homebrew/bin/ffmpeg" if os.path.exists("/opt/homebrew/bin/ffmpeg") else "ffmpeg")
 OUT = os.path.join(ROOT, "out")
@@ -181,7 +186,7 @@ subprocess.run([FF, "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i",
 
 if LIMIT:
     print("smoke ok:", len(segs), "segments"); sys.exit(0)
-final = os.path.join(OUT, "unit5-weather.mp4")
+final = os.path.join(OUT, f"{VIDEO_CODE}.mp4")
 subprocess.run([FF, "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i",
                 os.path.join(B, "seg_book.txt"), "-i", voice,
                 "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",

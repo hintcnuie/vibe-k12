@@ -143,6 +143,7 @@
     max-width: 1760px;
   }
   .section { margin-bottom: 30px; }
+  #animationSection { scroll-margin-top: 92px; }
   .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 13px; }
   .section-title { margin: 0; font-size: 20px; font-weight: 850; letter-spacing: -.2px; }
   .section-sub { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; }
@@ -484,6 +485,72 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
   }
+
+  /* ---------- Animation guidelines ---------- */
+  .anim-bench {
+    border: 1px solid #e7cf9c; border-radius: 16px; padding: 16px 18px; margin-bottom: 14px;
+    background: linear-gradient(135deg, #fff9ec 0%, #fffdf7 55%, #f7fbff 100%);
+    box-shadow: var(--shadow-sm);
+  }
+  .anim-bench-head { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .anim-bench-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #ffe7b0; color: #7a4b00; font-size: 11px; font-weight: 850; white-space: nowrap; }
+  .anim-bench-title { margin: 0; font-size: 16px; font-weight: 850; }
+  .anim-bench-why { color: #67553a; font-size: 12.5px; margin: 5px 0 0; }
+  .anim-bench-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; margin-top: 12px; }
+  .anim-bench-box { background: rgba(255,255,255,.72); border: 1px solid rgba(226, 207, 166, .65); border-radius: 12px; padding: 11px 12px; }
+  .anim-bench-box h4 { margin: 0 0 7px; font-size: 12px; color: #80591a; }
+  .anim-bench-box ul { margin: 0; padding-left: 17px; color: #5f4c2c; font-size: 12px; line-height: 1.6; }
+  .anim-bench-box code { font-family: var(--mono); font-size: 11px; color: #5a4626; background: #f6edda; padding: 1px 5px; border-radius: 5px; display: inline-block; margin: 2px 0; }
+  .anim-layout { display: grid; grid-template-columns: 1.05fr .95fr; gap: 14px; align-items: start; }
+  .anim-panel { padding: 16px 17px; }
+  .anim-panel h3 { margin: 0 0 4px; font-size: 15px; font-weight: 850; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .anim-panel h3 span { color: var(--muted); font-size: 11.5px; font-weight: 600; }
+  .anim-panel-sub { color: var(--muted); font-size: 12px; margin: 0 0 11px; }
+  .anim-rules { display: flex; flex-direction: column; gap: 7px; }
+  .anim-rule { flex: 0 0 auto; display: grid; grid-template-columns: 56px 1fr; gap: 9px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 11px; background: #fbfdff; }
+  .anim-rule .rid { font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--blue-deep); background: var(--blue-soft); border: 1px solid #cdddfb; border-radius: 7px; padding: 3px 4px; text-align: center; height: fit-content; }
+  .anim-rule b { font-size: 12.3px; display: block; margin-bottom: 2px; }
+  .anim-rule p { margin: 0; color: #536987; font-size: 11.7px; line-height: 1.55; }
+  .anim-series-rules { margin-top: 12px; border-top: 1px dashed var(--line-strong); padding-top: 11px; }
+  .anim-series-rules h4 { margin: 0 0 7px; font-size: 12px; color: #516a8d; }
+  .anim-series-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 7px; }
+  .anim-series-tag { flex: 0 0 auto; font-size: 11px; font-weight: 800; color: #405a7c; background: #eef4fd; border: 1px solid #d8e4f6; border-radius: 999px; padding: 2px 8px; }
+  .anim-series-rules ul { margin: 0; padding-left: 16px; color: #536987; font-size: 11.8px; line-height: 1.55; flex: 1; }
+  .anim-tpl-list { display: flex; flex-direction: column; gap: 6px; max-height: 620px; overflow-y: auto; padding-right: 4px; }
+  .anim-tpl { flex: 0 0 auto; border: 1px solid var(--line); border-radius: 11px; background: #fbfdff; overflow: hidden; }
+  .anim-tpl[open] { background: #fff; border-color: #cbdaf1; box-shadow: var(--shadow-sm); }
+  .anim-tpl summary { cursor: pointer; padding: 9px 11px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.3px; font-weight: 750; list-style: none; }
+  .anim-tpl summary::-webkit-details-marker { display: none; }
+  .anim-tpl summary::before { content: "▸"; color: #7b93b5; font-size: 11px; }
+  .anim-tpl[open] summary::before { content: "▾"; }
+  .anim-tpl summary code { font-family: var(--mono); font-size: 11px; color: var(--blue-deep); background: var(--blue-soft); padding: 2px 6px; border-radius: 6px; }
+  .anim-tpl .tpl-body { padding: 0 12px 11px 25px; }
+  .anim-tpl .tpl-body ul { margin: 0 0 7px; padding-left: 16px; color: #4d6483; font-size: 11.9px; line-height: 1.55; }
+  .anim-impl { font-family: var(--mono); font-size: 10.8px; color: #526885; background: #f2f6fc; border: 1px solid #e3ecf8; border-radius: 8px; padding: 6px 8px; line-height: 1.5; word-break: break-word; }
+  .anim-flag { font-size: 10px; font-weight: 850; padding: 2px 7px; border-radius: 999px; background: #ffe9b8; color: #7a4b00; border: 1px solid #f0d495; }
+  .anim-flag.blue { background: var(--blue-soft); color: var(--blue-deep); border-color: #cdddfb; }
+  .anim-bench-note { margin: 6px 0 7px; padding: 7px 9px; border-radius: 8px; background: #fff7e6; border: 1px solid #f2ddb0; color: #6f511d; font-size: 11.7px; line-height: 1.55; }
+  .drawer-section.anim-drawer { border-color: #e2d2ae; background: linear-gradient(160deg, #fffdf8, #fff); }
+  .anim-drawer .anim-summary { color: #4d6483; font-size: 12.2px; line-height: 1.55; margin-bottom: 8px; }
+  .anim-drawer .anim-must { margin: 0 0 10px; padding-left: 17px; color: #536987; font-size: 11.9px; line-height: 1.6; }
+  .anim-drawer .anim-must li { margin-bottom: 3px; }
+  .anim-subhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 800; color: #4e5f7b; margin: 10px 0 7px; padding-top: 9px; border-top: 1px dashed var(--line-strong); }
+  .anim-subhead span { font-weight: 600; font-size: 11px; color: #8796ab; }
+  .anim-scene-list { display: flex; flex-direction: column; gap: 5px; }
+  .anim-scene { flex: 0 0 auto; border: 1px solid var(--line); border-radius: 10px; background: #fbfdff; overflow: hidden; }
+  .anim-scene[open] { background: #fff; border-color: #cbdaf1; }
+  .anim-scene summary { cursor: pointer; padding: 7px 9px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11.8px; font-weight: 700; color: #314b6d; list-style: none; }
+  .anim-scene summary::-webkit-details-marker { display: none; }
+  .anim-scene summary::before { content: "▸"; color: #7b93b5; font-size: 10px; }
+  .anim-scene[open] summary::before { content: "▾"; }
+  .anim-scene .sc-idx { font-family: var(--mono); font-size: 10px; color: #6c7f99; background: #edf3fb; padding: 1px 5px; border-radius: 5px; }
+  .anim-scene .sc-tpl { font-family: var(--mono); font-size: 10.3px; color: var(--blue-deep); }
+  .anim-scene .sc-body { padding: 0 10px 9px 22px; }
+  .anim-scene .sc-body ul { margin: 0 0 6px; padding-left: 15px; color: #4d6483; font-size: 11.7px; line-height: 1.55; }
+  @media (max-width: 1100px) {
+    .anim-layout, .anim-bench-grid { grid-template-columns: 1fr; }
+    .anim-tpl-list { max-height: none; }
+  }
 </style>
 </head>
 <body>
@@ -546,6 +613,30 @@
             <div class="flow-track" id="flowTrack"></div>
           </div>
           <div class="stage-detail" id="stageDetail"></div>
+        </div>
+      </section>
+
+      <section class="section" id="animationSection">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">动画规范</h2>
+            <p class="section-sub">全系列动画硬规则、模板设计要点与实现，以及每期动态动画规则；冬至为当前动画标杆。</p>
+          </div>
+          <div class="pill-row" id="animationSummaryPills"></div>
+        </div>
+        <div id="animationBenchmark"></div>
+        <div class="anim-layout">
+          <div class="panel anim-panel">
+            <h3>全局动画规则 <span id="animRuleCount"></span></h3>
+            <p class="anim-panel-sub">规则来自 <code>studio/animations.py</code>，每次刷新与代码同步。</p>
+            <div class="anim-rules" id="animRules"></div>
+            <div class="anim-series-rules" id="animSeriesRules"></div>
+          </div>
+          <div class="panel anim-panel">
+            <h3>模板动画库 <span id="animTplCount"></span></h3>
+            <p class="anim-panel-sub">点开查看每个模板的设计要点与 <code>templates/scenes.js</code> 实现位置。</p>
+            <div class="anim-tpl-list" id="animTemplates"></div>
+          </div>
         </div>
       </section>
 
@@ -732,6 +823,7 @@
     renderHeader();
     renderSidebar();
     renderPipeline();
+    renderAnimations();
     renderHistory();
     if (state.drawerOpen && state.drawerDetail) renderDrawer();
   }
@@ -751,6 +843,7 @@
     const { series, repo } = state.overview;
     const nav = [];
     nav.push(`<button class="side-item" data-side="overview"><span class="side-icon">${icon('pipeline')}</span><span class="side-name">管线总览</span></button>`);
+    nav.push(`<button class="side-item" data-side="animations"><span class="side-icon">${icon('film')}</span><span class="side-name">动画规范</span></button>`);
     for (const s of series) {
       nav.push(`
         <button class="side-item ${state.seriesId === s.id ? 'active' : ''}" data-series="${esc(s.id)}" title="${esc(s.name)}">
@@ -762,6 +855,9 @@
     $('#sideNav').innerHTML = nav.join('');
     $$('[data-side="overview"]', $('#sideNav')).forEach(el => el.addEventListener('click', () => {
       $('#pipelineSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+    $$('[data-side="animations"]', $('#sideNav')).forEach(el => el.addEventListener('click', () => {
+      $('#animationSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }));
     $$('[data-series]', $('#sideNav')).forEach(el => el.addEventListener('click', () => {
       setSeries(el.dataset.series);
@@ -939,6 +1035,72 @@
     });
   }
 
+  // ---------------- Rendering: animations ----------------
+  function renderAnimations() {
+    const g = state.overview.animation_guidelines || {};
+    const rules = g.rules || [];
+    const templates = g.templates || [];
+    const bench = g.benchmark || {};
+    const seriesRules = g.series_rules || [];
+    const seriesName = id => (state.overview.series.find(s => s.id === id) || {}).name || id;
+    const benchScenes = (state.overview.episodes || []).filter(e => e.animation_benchmark);
+
+    $('#animationSummaryPills').innerHTML = `
+      <span class="pill accent"><b>${rules.length}</b> 条全局规则</span>
+      <span class="pill"><b>${templates.length}</b> 个已登记模板</span>
+      <span class="pill">${benchScenes.length ? `标杆 <b>${benchScenes.map(e => esc(e.code)).join(' / ')}</b>` : '未标记标杆'}</span>
+    `;
+    $('#animRuleCount').textContent = `${rules.length} 条`;
+    $('#animTplCount').textContent = `${templates.length} 个`;
+    $('#animationBenchmark').innerHTML = bench.title ? `
+      <div class="anim-bench">
+        <div class="anim-bench-head">
+          <span class="anim-bench-badge">★ 动画标杆</span>
+          <div style="min-width:0">
+            <h3 class="anim-bench-title">${esc(bench.title)} <span class="anim-flag blue">${esc((bench.codes || []).join(' · '))}</span></h3>
+            <p class="anim-bench-why">${esc(bench.why || '')}</p>
+          </div>
+        </div>
+        <div class="anim-bench-grid">
+          <div class="anim-bench-box">
+            <h4>标杆动效拆解（后续视频重点参考）</h4>
+            <ul>${(bench.signature || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+          </div>
+          <div class="anim-bench-box">
+            <h4>代码落点</h4>
+            ${(bench.reference_code || []).map(x => `<code>${esc(x)}</code>`).join('<br>')}
+          </div>
+        </div>
+      </div>` : '';
+    $('#animRules').innerHTML = rules.map(r => `
+      <div class="anim-rule">
+        <span class="rid">${esc(r.id)}</span>
+        <div><b>${esc(r.title)}</b><p>${esc(r.detail)}</p></div>
+      </div>`).join('');
+    $('#animSeriesRules').innerHTML = `
+      <h4>分系列附加规则</h4>
+      ${seriesRules.map(sr => `
+        <div class="anim-series-row">
+          <span class="anim-series-tag">${esc(seriesName(sr.series_id))}</span>
+          <ul>${(sr.rules || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        </div>`).join('')}`;
+    const sorted = [...templates].sort((a, b) => Number(!!b.key) - Number(!!a.key));
+    $('#animTemplates').innerHTML = sorted.map(t => `
+      <details class="anim-tpl" ${['terms_circle', 'figure', 'plum'].includes(t.template_key) ? 'open' : ''}>
+        <summary>
+          <code>${esc(t.template_key)}</code>
+          <span>${esc(t.name)}</span>
+          ${t.key ? '<span class="anim-flag blue">主动画</span>' : ''}
+          ${t.benchmark_note ? '<span class="anim-flag">用于冬至</span>' : ''}
+        </summary>
+        <div class="tpl-body">
+          ${t.benchmark_note ? `<div class="anim-bench-note">${esc(t.benchmark_note)}</div>` : ''}
+          <ul>${(t.design || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+          <div class="anim-impl">${esc(t.implementation || '')}</div>
+        </div>
+      </details>`).join('');
+  }
+
   // ---------------- Rendering: history ----------------
   function setSeries(id) {
     state.seriesId = id;
@@ -990,6 +1152,9 @@
       if (ep.scenes) badges.push(`<span class="ep-chip">${ep.pipeline_id === 'english' ? `${ep.utterance_count} 句` : `${ep.scenes} 屏`}</span>`);
       if (ep.nas_archived) badges.push(`<span class="ep-chip green">NAS 已归档</span>`);
       if (ep.douyin_exists) badges.push(`<span class="ep-chip">抖音竖版</span>`);
+      if (ep.code) badges.push(`<span class="ep-chip blue">${esc(ep.code)}</span>`);
+      if (ep.animation_key_scenes) badges.push(`<span class="ep-chip">动画 ${ep.animation_key_scenes} 屏</span>`);
+      if (ep.animation_benchmark) badges.push(`<span class="ep-chip green">动画标杆</span>`);
       if (ep.cover_count) badges.push(`<span class="ep-chip">封面 ${ep.cover_count}</span>`);
       badges.push(`<span class="ep-chip">${esc((ep.voice_summary || '—').replace(/^.*?·\\s*/, ''))}</span>`);
       const statusCls = ep.status === 'complete' ? '' : (ep.status === 'recorded' ? 'recorded' : 'draft');
@@ -1007,7 +1172,7 @@
             <div class="ep-title">${esc(ep.title)}</div>
             <div class="ep-meta">${badges.join('')}</div>
             <div class="ep-foot">
-              <span>${esc(ep.id)} · 更新 ${esc(fmtDate(ep.updated_at))}</span>
+              <span>${esc(ep.code || ep.id)} · ${esc(ep.id)} · 更新 ${esc(fmtDate(ep.updated_at))}</span>
               ${ep.bv && ep.bv.length ? `<span class="bv">${esc(ep.bv[0])}</span>` : `<span>${ep.doc_count ? ep.doc_count + ' 份文档' : '暂无发布文档'}</span>`}
             </div>
           </div>
@@ -1060,7 +1225,7 @@
       <button class="drawer-close" id="drawerClose" aria-label="关闭">×</button>
       <div class="drawer-kicker">
         <span class="series-dot" style="--c:${esc(ep.series_color)}"></span>
-        ${esc(ep.series_name)} ${ep.ordinal_label ? `· ${esc(ep.ordinal_label)}` : ''} · ${esc(ep.id)}
+        ${esc(ep.series_name)} ${ep.ordinal_label ? `· ${esc(ep.ordinal_label)}` : ''} · ${esc(ep.code || ep.id)}
         <span class="ep-cover-badge ${statusCls}" style="position:static;box-shadow:none;padding:2px 6px;font-size:10px"><span class="dot"></span>${esc(ep.status_text)}</span>
       </div>
       <h3 class="drawer-title">${esc(ep.title)}</h3>
@@ -1160,6 +1325,34 @@
       </div>`;
     }).join('');
 
+    const anim = ep.animation;
+    const animScenes = (anim && anim.scenes) || [];
+    const animHtml = anim ? `
+      <div class="drawer-section anim-drawer">
+        <h4>动态动画规则 <span>${esc(anim.rule_id || '')}${anim.is_benchmark ? ' · 本期为标杆' : ''}</span></h4>
+        <div class="anim-summary">${esc(anim.summary || '')}</div>
+        <ul class="anim-must">${(anim.must || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <div class="anim-subhead">逐屏动画设计 <span>${animScenes.length} 屏 · ${anim.key_scene_count || 0} 个主动画 · 标杆 ${esc(anim.benchmark_ref || 'dongzhi')}</span></div>
+        <div class="anim-scene-list">
+          ${animScenes.map(sc => {
+            const open = sc.benchmark_note ? 'open' : '';
+            return `<details class="anim-scene" ${open}>
+              <summary>
+                <span class="sc-idx">#${String(sc.index || 0).padStart(2, '0')}</span>
+                <span class="sc-tpl">${esc(sc.template || '')}</span>
+                <span>${esc(sc.label || '')}</span>
+                ${sc.key ? '<span class="anim-flag blue">主动画</span>' : ''}
+                ${sc.benchmark ? '<span class="anim-flag">标杆</span>' : ''}
+              </summary>
+              <div class="sc-body">
+                ${sc.benchmark_note ? `<div class="anim-bench-note">${esc(sc.benchmark_note)}</div>` : ''}
+                <ul>${(sc.design || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+                <div class="anim-impl">${esc(sc.implementation || '')}</div>
+              </div>
+            </details>`;
+          }).join('')}
+        </div>
+      </div>` : '';
     $('#drawerBody').innerHTML = `
       <div class="drawer-cta">
         <button class="btn primary grow" id="btnViewInPipeline">在管线中查看本期</button>
@@ -1167,6 +1360,7 @@
       </div>
       ${thumb ? `<div class="drawer-cover"><img src="${esc(thumb)}" alt="${esc(ep.title)}" onerror="this.style.display='none'"></div>` : ''}
       <div class="metric-grid">${metricHtml}</div>
+      ${animHtml}
       <div class="drawer-section">
         <h4>本期流程状态 <span>${pipe.name} · ${pipe.stages.length} 个阶段</span></h4>
         <div class="stage-rail">${stageRail}</div>

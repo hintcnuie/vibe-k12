@@ -3,12 +3,12 @@
 
 做法：把 templates/player-v.html（16:9 舞台按 0.5625 缩进卡片 + 大字幕）
 连同 timeline.js/scenes.js 等拷到 out/<slug>/dy/，写入本期 dyconfig.js
-（栏目名 + 每屏小标题），直接逐帧截图；音频优先取 out/<slug>/<slug>-nosub.mp4，
-没有 nosub 母版时退回复用横版成片 out/<slug>/<slug>.mp4 的音轨，编码成竖版成片。
+（栏目名 + 每屏小标题），直接逐帧截图；音频优先取 out/<slug>/<编号>-nosub.mp4，
+没有 nosub 母版时退回复用横版成片 out/<slug>/<编号>.mp4 的音轨，编码成竖版成片。
 
 用法：~/miniconda3/envs/vibe12/bin/python tools/build_douyin.py [slug] [clip]
       slug 缺省 alphapi；clip 为只渲前 N 秒（试片）
-产物：out/<slug>/douyin/<slug>-douyin.mp4
+产物：out/<slug>/douyin/<编号>-douyin.mp4（编号 = 系列编号-<slug>，如 S01-alphapi）
 """
 import json
 import shutil
@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from engine.render import render_frames  # noqa: E402
+from studio.pipelines import video_code_for  # noqa: E402
 
 FOOT = "完整工程与实测数据 · 评论区置顶"
 
@@ -93,10 +94,15 @@ def main(slug: str = "alphapi", clip: float | None = None) -> None:
     cfg = EPISODES[slug]
     out = ROOT / "out" / slug
     dy = out / "dy"
-    src_audio = out / f"{slug}-nosub.mp4"
+    code = video_code_for(slug)
+    src_audio = out / f"{code}-nosub.mp4"
+    if not src_audio.exists():
+        src_audio = out / f"{code}.mp4"
+    if not src_audio.exists():
+        src_audio = out / f"{slug}-nosub.mp4"
     if not src_audio.exists():
         src_audio = out / f"{slug}.mp4"
-    final = out / "douyin" / f"{slug}-douyin.mp4"
+    final = out / "douyin" / f"{code}-douyin.mp4"
 
     tl = json.loads((out / "timeline.json").read_text())
     total = float(tl["total"])

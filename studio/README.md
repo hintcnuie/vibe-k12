@@ -6,7 +6,8 @@
 ## 它能做什么
 
 - **左→右管线流程**：每个阶段是一张卡片，点开看 **输入 / 输出 / 参数 / 注意事项 / 命令 / 代码位置**。
-- **分系列制作历史**：按 AlphaPi、二十四节气、Python、英语跟读、数学思维、科学实验分组，展示每期封面、时长、分辨率、发布素材与 NAS 备份状态。
+- **分系列制作历史**：按 AlphaPi、二十四节气、Python、英语跟读、数学思维、科学实验分组，展示每期封面、时长、分辨率、**视频编号（如 `S02-dongzhi`）**、发布素材与 NAS 备份状态。
+- **动画规范显性化**：独立「动画规范」区展示 10 条全局硬规则、36 个模板的设计要点与代码落点、分系列附加规则，以及**冬至（`S02-dongzhi` / `S02-dongzhi-dy`）动画标杆**；每期抽屉内展示本期 `<编号>-ANIM` 规则与逐屏动画设计（模板 / 要点 / 实现 / 标杆标记）。数据全部由 `studio/animations.py` 生成。
 - **在管线中查看本期**：选中某一期时，各阶段会标出该期的真实参数与产物（绿色=已有，橙色=部分，灰色=缺失）。
 - **本期详情抽屉**：关键文件、封面、发布文档 / BV 链接、NAS 归档文件；可在 Finder 中显示。
 - **只读展示**：不触发出片、不修改仓库；「刷新数据」只重新扫描本地文件与 NAS。
@@ -44,14 +45,16 @@
 | 阶段详情 | 点任意阶段卡片：输入、输出、参数、注意事项、执行命令、源码位置 |
 | 本期实际 | 点历史里的「在管线中查看本期」后，在阶段详情上方显示该期的真实文件与参数 |
 | 历史网格 | 选中系列后按期展示封面、状态、时长、分辨率、屏数/句数、BV、抖音竖版、NAS 标签 |
-| 期详情抽屉 | 点期卡片打开：指标、9 阶段状态条、各阶段产物、关键文件、封面、发布文档、NAS 文件 |
+| 动画规范 | 顶部动画标杆卡、全局动画规则、分系列附加规则、模板动画库（可折叠查看要点与实现） |
+| 期详情抽屉 | 点期卡片打开：指标、**动态动画规则 + 逐屏动画设计**、9 阶段状态条、各阶段产物、关键文件、封面、发布文档、NAS 文件 |
 
 ## 代码结构
 
 ```
 studio/
 ├── config.py       # 仓库根目录、数据目录、本机 host、端口候选（8775–8779）
-├── pipelines.py    # ★ 管线唯一事实来源：阶段定义（输入/输出/参数/注意事项/命令）+ 系列定义
+├── pipelines.py    # ★ 管线唯一事实来源：阶段定义（输入/输出/参数/注意事项/命令）+ 系列定义与视频编号（code）
+├── animations.py   # ★ 动画规则库：全局规则、模板动画要点/实现、每期动画档案、冬至标杆
 ├── catalog.py      # 扫描仓库与 NAS，生成每期档案、MP4 真实参数、stage_actual 映射
 ├── server.py       # FastAPI：单文件 UI + /api/overview 等接口 + /media 静态文件
 ├── runtime.py      # uvicorn 服务入口（python -m studio.runtime --server）
@@ -61,7 +64,7 @@ studio/
 └── ui/index.html   # 单文件 UI（无构建步骤，原生 HTML/CSS/JS）
 ```
 
-`pipelines.py` 是改流程时唯一要动的地方：`PIPELINES["main"]`、`PIPELINES["english"]` 里每个阶段有 `id / name / summary / inputs / outputs / params / notes / commands / files`；`SERIES` 定义系列名称、顺序、配色、期 id 规则与 NAS 目录匹配规则。改完刷新页面即可。
+`pipelines.py` 是改流程时唯一要动的地方：`PIPELINES["main"]`、`PIPELINES["english"]` 里每个阶段有 `id / name / summary / inputs / outputs / params / notes / commands / files`；`SERIES` 定义系列编号（`code`）、名称、顺序、配色、期 id 规则与 NAS 目录匹配规则。`video_code_for(ep_id)` 生成「系列编号 + 视频唯一 id」编号，`animations.py` 登记每期动画规则与模板设计要点。改完刷新页面即可。
 
 ## 数据是怎么来的
 
@@ -77,9 +80,9 @@ studio/
 |---|---|---|
 | GET | `/` | 管线台页面（`?desktop=1` 时隐藏 Web 自带 header） |
 | GET | `/api/health` | 健康检查，返回 `service: vibe12-studio` |
-| GET | `/api/overview` | 管线 + 系列 + 全部期摘要（缓存 8 秒） |
+| GET | `/api/overview` | 管线 + 系列 + 全部期摘要 + `animation_guidelines`（规则/模板/标杆，缓存 8 秒） |
 | POST | `/api/refresh` | 清缓存并重新扫描 |
-| GET | `/api/episode/{id}` | 单期详情（含 stage_actual、文件、封面、文档、NAS） |
+| GET | `/api/episode/{id}` | 单期详情（含视频编号、`animation` 逐屏档案、stage_actual、文件、封面、文档、NAS） |
 | GET | `/media/{path}` | 仓库内图片/文件预览 |
 | POST | `/api/open` | 在 Finder 中显示仓库或 NAS 路径 |
 | POST | `/api/open-url` | 用系统默认浏览器打开外部链接 |
