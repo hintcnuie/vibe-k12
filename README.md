@@ -1028,6 +1028,7 @@ tools/commit-with-issue.sh "feat(scope): 做了什么"   # 不装钩子时的替
 - `db/02_seed.sql`：由 `tools/gen_db_seed.py` 生成，包含 6 个系列、23 期视频与编号、资产清单、36 个模板动画、每期动画档案与已知 BV。
 - `db/03_user.sql`：独立应用账号 `vibe_k12_app`（`localhost` + `%`，仅 SELECT/INSERT/UPDATE/DELETE）；执行前把 `CHANGE_ME_BEFORE_EXECUTE` 换成强密码。
 - 执行顺序、验证 SQL 与连接参数见 **`db/README.md`**；所有 SQL 幂等，可重复导入。
+- 应用接入：管线台侧栏底部「数据库」卡片可直接配置 Host / Port / Database / User / Password 并测试连接（也可用 `VIBE_K12_DB_*` 环境变量覆盖），详见 `db/README.md` 与 `studio/README.md`。
 
 ## 管线台（studio/：Web + 桌面 + 系统托盘）
 

@@ -12,7 +12,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel
 
-from . import catalog, config
+from . import catalog, config, db
 
 if getattr(sys, "frozen", False):
     UI_FILE = Path(getattr(sys, "_MEIPASS")) / "studio" / "ui" / "index.html"
@@ -167,3 +167,41 @@ def open_url(req: UrlRequest) -> dict:
     except Exception as e:  # noqa: BLE001
         raise HTTPException(status_code=500, detail=f"打开链接失败：{e}")
     return {"ok": True}
+
+# ---------------- 数据库连接配置（MariaDB / vibe_k12） ----------------
+
+
+class DbConfigIn(BaseModel):
+    host: str | None = None
+    port: int | None = None
+    database: str | None = None
+    user: str | None = None
+    password: str | None = None
+    clear_password: bool = False
+
+
+@app.get("/api/db/config")
+def db_config() -> dict:
+    """返回当前生效的连接信息（永不返回密码）。"""
+    return db.public_config()
+
+
+@app.post("/api/db/config")
+def db_config_save(req: DbConfigIn) -> dict:
+    try:
+        return db.save_config(req.model_dump())
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    except OSError as exc:
+        raise HTTPException(status_code=500, detail=f"保存配置失败：{exc}")
+
+
+@app.post("/api/db/test")
+def db_test(req: DbConfigIn | None = None) -> dict:
+    """测试连接；可带入尚未保存的表单值，不落盘、不写日志。"""
+    return db.test_connection(req.model_dump() if req is not None else None)
+
+
+@app.get("/api/db/status")
+def db_status(probe: bool = False) -> dict:
+    return db.status(probe=probe)

@@ -551,6 +551,65 @@
     .anim-layout, .anim-bench-grid { grid-template-columns: 1fr; }
     .anim-tpl-list { max-height: none; }
   }
+  /* ---------- Database settings ---------- */
+  .db-box {
+    flex: 0 0 auto;
+    border: 1px solid var(--line); background: #fbfdff; border-radius: 13px; padding: 10px 11px;
+    margin-bottom: 8px; box-shadow: var(--shadow-sm);
+  }
+  .db-box-title { font-weight: 800; font-size: 12px; display: flex; align-items: center; gap: 6px; color: #314b6d; }
+  .db-dot { width: 7px; height: 7px; border-radius: 50%; background: #a7b6ca; flex: 0 0 auto; }
+  .db-dot.ok { background: #12a06b; }
+  .db-dot.err { background: #d0483f; }
+  .db-dot.warn { background: #d99528; }
+  .db-text { color: var(--muted); font-size: 10.8px; line-height: 1.45; margin: 4px 0 8px; word-break: break-all; }
+  .db-actions { display: flex; gap: 6px; }
+  .db-modal-backdrop {
+    position: fixed; inset: 0; z-index: 100; background: rgba(11, 23, 45, .38);
+    backdrop-filter: blur(2px); display: none;
+  }
+  .db-modal-backdrop.open { display: block; }
+  .db-modal {
+    position: fixed; z-index: 110; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: min(480px, calc(100vw - 28px)); max-height: calc(100vh - 36px); overflow-y: auto;
+    background: #f8fbff; border: 1px solid #dbe5f3; border-radius: 16px;
+    box-shadow: 0 24px 70px rgba(14, 34, 74, .28); display: none;
+  }
+  .db-modal.open { display: block; }
+  .db-modal-head {
+    position: relative; padding: 15px 18px 12px; border-bottom: 1px solid var(--line);
+    background: linear-gradient(135deg, #eaf2ff, #fbfdff 70%); border-radius: 16px 16px 0 0;
+  }
+  .db-modal-head h3 { margin: 0 26px 3px 0; font-size: 16px; font-weight: 850; }
+  .db-modal-head p { margin: 0; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+  .db-modal-body { padding: 15px 18px 17px; }
+  .db-form { display: flex; flex-direction: column; gap: 10px; }
+  .db-field { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; font-weight: 700; color: #425a78; }
+  .db-field input {
+    width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cfdcef;
+    border-radius: 9px; background: #fff; font-size: 13px; color: var(--ink); outline: none;
+  }
+  .db-field input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(43, 110, 240, .12); }
+  .db-row { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; }
+  .db-help {
+    font-size: 11px; color: var(--muted); line-height: 1.55; background: #eef5ff;
+    border: 1px solid #dce8f9; border-radius: 9px; padding: 7px 9px;
+  }
+  .db-help code { font-family: var(--mono); font-size: 10.2px; word-break: break-all; }
+  .db-env-note {
+    font-size: 11px; color: #80561a; background: #fff8e8; border: 1px solid #f0d9a8;
+    border-radius: 9px; padding: 7px 9px; line-height: 1.5;
+  }
+  .db-result {
+    border-radius: 10px; padding: 8px 10px; font-size: 11.8px; line-height: 1.55;
+    border: 1px solid #c5ead7; background: #e9f8f0; color: #0d6b49; word-break: break-word;
+  }
+  .db-result.err { border-color: #edc9c6; background: #fdf1f0; color: #9e2e28; }
+  .db-result.warn { border-color: #f0d9a8; background: #fff8e8; color: #80561a; }
+  .db-form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 2px; }
+  .db-form-actions .mini-btn { padding: 8px 14px; font-size: 12.5px; }
+  .db-form-actions .mini-btn:disabled { opacity: .6; cursor: wait; }
+
 </style>
 </head>
 <body>
@@ -586,6 +645,7 @@
       <div class="side-label">工作台</div>
       <nav class="side-nav" id="sideNav"></nav>
       <div class="side-spacer"></div>
+      <div class="db-box" id="dbBox"></div>
       <div class="repo-box" id="repoBox"></div>
     </aside>
 
@@ -661,6 +721,43 @@
   <div class="drawer-head" id="drawerHead"></div>
   <div class="drawer-body" id="drawerBody"></div>
 </aside>
+<div class="db-modal-backdrop" id="dbModalBackdrop"></div>
+<div class="db-modal" id="dbModal" role="dialog" aria-modal="true" aria-labelledby="dbModalTitle">
+  <div class="db-modal-head">
+    <button class="drawer-close" id="dbModalClose" aria-label="关闭">×</button>
+    <h3 id="dbModalTitle">数据库连接</h3>
+    <p>填写 NAS 上 MariaDB 的连接信息；密码仅保存在本机，不回显、不进仓库。</p>
+  </div>
+  <div class="db-modal-body">
+    <form class="db-form" id="dbForm" autocomplete="off">
+      <label class="db-field">Host（NAS 局域网 IP）
+        <input id="dbHost" name="host" placeholder="例如 192.168.50.10" spellcheck="false">
+      </label>
+      <div class="db-row">
+        <label class="db-field">Port
+          <input id="dbPort" name="port" type="number" min="1" max="65535" value="3306">
+        </label>
+        <label class="db-field">Database
+          <input id="dbName" name="database" value="vibe_k12" spellcheck="false">
+        </label>
+      </div>
+      <label class="db-field">User
+        <input id="dbUser" name="user" value="vibe_k12_app" spellcheck="false">
+      </label>
+      <label class="db-field">Password
+        <input id="dbPass" name="password" type="password" placeholder="输入 03_user.sql 里设置的强密码">
+      </label>
+      <div class="db-help">对应 <code>db/README.md</code> 的连接参数表：Host=NAS 局域网 IP，Port=3306，Database=vibe_k12，User=vibe_k12_app，Password=你自己设置的强密码。也可以改由环境变量 <code>VIBE_K12_DB_HOST / PORT / NAME / USER / PASSWORD</code> 注入。</div>
+      <div class="db-env-note" id="dbEnvNote" hidden></div>
+      <div class="db-help" id="dbFileNote"></div>
+      <div class="db-result" id="dbResult" hidden></div>
+      <div class="db-form-actions">
+        <button type="button" class="mini-btn" id="dbTestBtn">测试连接</button>
+        <button type="submit" class="mini-btn primary" id="dbSaveBtn">保存</button>
+      </div>
+    </form>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 <div class="loading-veil" id="loadingVeil"><div class="loader"></div></div>
 
@@ -1410,15 +1507,162 @@
     }));
   }
 
+
+  // ---------------- Database settings ----------------
+  let dbInfo = null;
+  let dbTestResult = null;
+  let dbModalOpen = false;
+
+  function renderDbBox() {
+    const box = $('#dbBox');
+    if (!box) return;
+    const info = dbInfo || { configured: false };
+    const test = dbTestResult || info.test || null;
+    let dot = '', label = '', text = '', btn = '配置连接';
+    if (!info.configured) {
+      label = '数据库未配置';
+      text = '点下面按钮填写 NAS MariaDB 连接信息（Host / Port / 库名 / 账号 / 密码）。';
+    } else {
+      const where = `${info.user}@${info.host}:${info.port}/${info.database}`;
+      if (test && test.ok) {
+        dot = test.schema_ready === false ? 'warn' : 'ok';
+        label = test.schema_ready === false ? '已连接 · 未初始化' : '数据库已连接';
+        text = esc(where);
+      } else if (test) {
+        dot = 'err';
+        label = '数据库连接失败';
+        text = `${esc(where)}<br>${esc(test.message || '')}`;
+      } else {
+        label = '数据库已配置';
+        text = `${esc(where)}<br>点击打开设置并测试连通性。`;
+      }
+      btn = '数据库设置';
+    }
+    box.innerHTML = `
+      <div class="db-box-title"><span class="db-dot ${dot}"></span>${label}</div>
+      <div class="db-text">${text}</div>
+      <div class="db-actions"><button class="mini-btn" id="btnDbOpen">${btn}</button></div>`;
+    $('#btnDbOpen').addEventListener('click', openDbModal);
+  }
+
+  async function loadDbStatus(probe = true) {
+    try {
+      const info = await api(`/api/db/status?probe=${probe ? 1 : 0}`);
+      dbInfo = info;
+      if (info.test) dbTestResult = info.test;
+      renderDbBox();
+    } catch (e) {
+      dbInfo = { configured: false };
+      renderDbBox();
+    }
+  }
+
+  async function openDbModal() {
+    try {
+      const cfg = await api('/api/db/config');
+      dbInfo = { ...(dbInfo || {}), ...cfg };
+      $('#dbHost').value = cfg.host || '';
+      $('#dbPort').value = cfg.port || 3306;
+      $('#dbName').value = cfg.database || 'vibe_k12';
+      $('#dbUser').value = cfg.user || 'vibe_k12_app';
+      $('#dbPass').value = '';
+      $('#dbPass').placeholder = cfg.password_set ? '已保存密码；留空表示保持不变' : '输入 03_user.sql 里设置的强密码';
+      const locked = cfg.env_locked || [];
+      const envNote = $('#dbEnvNote');
+      envNote.hidden = !locked.length;
+      if (locked.length) envNote.textContent = `以下字段由环境变量锁定：${locked.join('、')}；此处修改会被环境变量覆盖。`;
+      $('#dbFileNote').textContent = `配置文件：${cfg.config_file}（仅当前用户可读，密码不会回显）`;
+      const res = $('#dbResult');
+      res.hidden = true; res.className = 'db-result'; res.textContent = '';
+      dbModalOpen = true;
+      $('#dbModalBackdrop').classList.add('open');
+      $('#dbModal').classList.add('open');
+      setTimeout(() => $('#dbHost').focus(), 40);
+    } catch (e) { toast(e.message, true); }
+  }
+
+  function closeDbModal() {
+    dbModalOpen = false;
+    $('#dbModal').classList.remove('open');
+    $('#dbModalBackdrop').classList.remove('open');
+  }
+
+  function dbFormPayload() {
+    const payload = {
+      host: $('#dbHost').value.trim(),
+      port: Number($('#dbPort').value || 3306),
+      database: $('#dbName').value.trim(),
+      user: $('#dbUser').value.trim(),
+    };
+    const password = $('#dbPass').value;
+    if (password) payload.password = password;
+    return payload;
+  }
+
+  function showDbResult(res) {
+    const box = $('#dbResult');
+    box.hidden = false;
+    const kind = res.ok ? (res.schema_ready === false ? ' warn' : '') : ' err';
+    box.className = `db-result${kind}`;
+    box.textContent = res.message || (res.ok ? '连接成功' : '连接失败');
+  }
+
+  async function testDbForm() {
+    const btn = $('#dbTestBtn');
+    btn.disabled = true; btn.textContent = '测试中…';
+    try {
+      const res = await api('/api/db/test', { method: 'POST', body: JSON.stringify(dbFormPayload()) });
+      dbTestResult = res;
+      showDbResult(res);
+      if (res.ok) await loadDbStatus(false); else renderDbBox();
+    } catch (e) {
+      showDbResult({ ok: false, message: e.message });
+    } finally {
+      btn.disabled = false; btn.textContent = '测试连接';
+    }
+  }
+
+  async function saveDbForm(event) {
+    if (event) event.preventDefault();
+    const btn = $('#dbSaveBtn');
+    btn.disabled = true; btn.textContent = '保存中…';
+    try {
+      const cfg = await api('/api/db/config', { method: 'POST', body: JSON.stringify(dbFormPayload()) });
+      dbInfo = cfg;
+      $('#dbPass').value = '';
+      $('#dbPass').placeholder = cfg.password_set ? '已保存密码；留空表示保持不变' : '输入 03_user.sql 里设置的强密码';
+      const res = await api('/api/db/test', { method: 'POST', body: '{}' });
+      dbTestResult = res;
+      showDbResult(res);
+      await loadDbStatus(false);
+      if (res.ok) toast('数据库配置已保存，连接成功'); else toast('配置已保存，但连接未通过', true);
+    } catch (e) {
+      showDbResult({ ok: false, message: e.message });
+      toast(e.message, true);
+    } finally {
+      btn.disabled = false; btn.textContent = '保存';
+    }
+  }
+
   // ---------------- Events & boot ----------------
   $('#drawerBackdrop').addEventListener('click', closeDrawer);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.drawerOpen) closeDrawer(); });
+  $('#dbModalBackdrop').addEventListener('click', closeDbModal);
+  $('#dbModalClose').addEventListener('click', closeDbModal);
+  $('#dbForm').addEventListener('submit', saveDbForm);
+  $('#dbTestBtn').addEventListener('click', testDbForm);
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (dbModalOpen) { closeDbModal(); return; }
+    if (state.drawerOpen) closeDrawer();
+  });
 
   if (new URLSearchParams(location.search).get('desktop') === '1') {
     document.documentElement.classList.add('desktop-embed');
   }
 
+  renderDbBox();
   loadOverview(false);
+  loadDbStatus(true);
 })();
 </script>
 </body>

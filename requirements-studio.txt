@@ -5,3 +5,5 @@ uvicorn[standard]>=0.58.0
 PySide6>=6.12.1
 # 仅打包 macOS .app / DMG 时需要（tools/build_studio_dmg.py）
 pyinstaller>=6.11
+# 数据库连接（管线台「数据库设置」→ 测试连接 / 读取 MariaDB vibe_k12）
+PyMySQL>=1.1.1

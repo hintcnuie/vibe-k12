@@ -124,3 +124,12 @@ studio/
 - 端口默认从 **8775** 开始找：本机 `8765` 被 `audiobook-mediaserver` 占用，不要再用 8765 作为候选。
 - `studio/` 只负责「看」和「追溯」，不会代替 `engine/build.py` 出片；要新增真实产物识别，在 `catalog.py` 对应函数里补映射即可。
 - macOS 下 QtWebEngine 启动日志里的 `GPUInfo not initialized`、`IMKCFRunLoopWakeUpReliable` 是无害提示。
+## 数据库连接配置
+
+侧栏底部「数据库」卡片用于填写 NAS 上 MariaDB（库 `vibe_k12`、账号 `vibe_k12_app`）的连接信息，详见 `db/README.md`：
+
+- 界面配置：侧栏「配置连接」→ 填 Host / Port / Database / User / Password →「测试连接」→「保存」。
+- 存储位置：`~/Library/Application Support/Vibe12 Studio/db.json`（仅当前用户可读，接口只返回 `password_set`，永不回显密码）。
+- 环境变量覆盖：`VIBE_K12_DB_HOST`、`VIBE_K12_DB_PORT`、`VIBE_K12_DB_NAME`、`VIBE_K12_DB_USER`、`VIBE_K12_DB_PASSWORD`；也可用 `VIBE_K12_DB_CONFIG` 指定配置文件路径。
+- 接口：`GET /api/db/config`、`POST /api/db/config`、`POST /api/db/test`、`GET /api/db/status?probe=1`。
+- 依赖：`PyMySQL`（已列入 `requirements-studio.txt`，装在 `vibe12` conda 环境，打包时一并进入 DMG）。
