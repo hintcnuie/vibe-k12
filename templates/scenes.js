@@ -2413,6 +2413,419 @@
       };
     },
 
+    /* 31 媒体中心架构（AlphaPi 第 6 期）：左侧 AlphaPi / R1，中间 NAS 服务，右侧三个数据源
+       SVG 原生动画：5 条链路描边生长 + 双色数据包沿 getPointAtLength 往返 + 服务端呼吸光环
+       + 机架 LED 循环闪烁 + 节点依次上浮
+       props: head / foot */
+    arch(p_) {
+      const LK = [
+        { d: 'M330 180 C420 180 470 205 560 240', k: 0 },   // AlphaPi → 服务
+        { d: 'M330 450 C420 450 470 410 560 390', k: 0 },   // R1 → 服务
+        { d: 'M1040 230 C1110 230 1150 112 1220 112', k: 1 }, // 服务 → 在线音乐
+        { d: 'M1040 310 C1110 310 1150 280 1220 280', k: 1 }, // 服务 → 本地音乐
+        { d: 'M1040 390 C1110 390 1150 478 1220 478', k: 1 }  // 服务 → 有声书
+      ];
+      const SRC = [
+        { y: 58, h: 112, bar: '#2E8BF0', t: '在线音乐 · 可选', s1: 'lxserver:9527', s2: '容器名访问 · 可整段删除' },
+        { y: 202, h: 152, bar: '#2E6B63', t: '本地音乐', s1: '/volume1/music', s2: '102 首 MP3 · 72 歌手 / 98 专辑' },
+        { y: 390, h: 164, bar: '#A93226', t: '本地有声书', s1: '/volume1/web/audiobooks', s2: 'metadata.json + 章节 MP3' }
+      ];
+      const boardIcon = `<g transform="translate(177 132)" fill="none" stroke="#2E6B63" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="-44" y="-34" width="88" height="68" rx="11"/>
+        <circle cx="-20" cy="13" r="5.5" fill="#2E6B63"/>
+        <circle cx="0" cy="13" r="5.5" fill="#2E6B63"/>
+        <circle cx="20" cy="13" r="5.5" fill="#2E6B63"/>
+        <circle cx="-24" cy="-10" r="4" fill="#A93226" stroke="none"/>
+        <circle cx="-8" cy="-10" r="4" fill="#A93226" stroke="none"/>
+        <circle cx="8" cy="-10" r="4" fill="#A93226" stroke="none"/>
+        <circle cx="24" cy="-10" r="4" fill="#A93226" stroke="none"/></g>`;
+      const speakerIcon = `<g transform="translate(177 398)" fill="none" stroke="#A93226" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="-42" y="-30" width="84" height="60" rx="11"/>
+        <circle cx="-10" cy="0" r="13"/><circle cx="-10" cy="0" r="3.5" fill="#A93226" stroke="none"/>
+        <path d="M20 -12 Q32 0 20 12 M33 -22 Q52 0 33 22"/></g>`;
+      const el = mk('div', 'ar', `
+        <div class="ar-head">${p_.head || ''}</div>
+        <svg class="ar-svg" viewBox="0 0 1600 620">
+          <g class="ar-links">
+            ${LK.map((k, i) => `
+              <path class="ar-path ar-link" d="${k.d}" pathLength="1"/>
+              <path class="ar-on ar-link-on" d="${k.d}" pathLength="1"/>
+              <circle class="ar-pkt ar-req" data-i="${i}" r="7" cx="0" cy="0" opacity="0"/>
+              <circle class="ar-pkt ar-res" data-i="${i}" r="7" cx="0" cy="0" opacity="0"/>`).join('')}
+          </g>
+          <g class="ar-c ar-c1">
+            <rect class="ar-card" x="24" y="64" width="306" height="222" rx="22"/>
+            ${boardIcon}
+            <text class="ar-ct" x="177" y="222" text-anchor="middle">AlphaPi STEM</text>
+            <text class="ar-cs" x="177" y="254" text-anchor="middle">小智 AI · 8bit PCM</text>
+          </g>
+          <g class="ar-c ar-c2">
+            <rect class="ar-card" x="24" y="330" width="306" height="222" rx="22"/>
+            ${speakerIcon}
+            <text class="ar-ct" x="177" y="488" text-anchor="middle">R1 音箱</text>
+            <text class="ar-cs" x="177" y="520" text-anchor="middle">小智客户端 · 直出 MP3</text>
+          </g>
+          <text class="ar-lb" x="445" y="156" text-anchor="middle">/ap/play</text>
+          <text class="ar-lb" x="445" y="352" text-anchor="middle">:8100</text>
+          <text class="ar-tag ar-tt1" x="445" y="136" text-anchor="middle">请求</text>
+          <text class="ar-tag ar-tt2" x="445" y="332" text-anchor="middle">请求</text>
+          <g class="ar-srv">
+            <rect class="ar-halo" x="542" y="110" width="516" height="400" rx="34"/>
+            <rect class="ar-halo ar-halo2" x="542" y="110" width="516" height="400" rx="34"/>
+            <rect class="ar-srv-bg" x="560" y="128" width="480" height="364" rx="26"/>
+            <text class="ar-srv-tag" x="800" y="104" text-anchor="middle">NAS · 192.168.50.60</text>
+            <text class="ar-srv-t" x="800" y="184" text-anchor="middle">MyXiaoZhi_MediaServer</text>
+            <text class="ar-srv-s" x="800" y="218" text-anchor="middle">Docker 容器 · 端口 8100</text>
+            <circle class="ar-live" cx="1004" cy="158" r="6"/>
+            ${[0, 1, 2].map(r => `
+              <g class="ar-rack">
+                <rect x="604" y="${240 + r * 36}" width="392" height="26" rx="8"/>
+                ${[0, 1, 2].map(k => `<circle class="ar-led" cx="${628 + k * 24}" cy="${253 + r * 36}" r="4.5" fill="${['#4FD1B0', '#FFC53D', '#8FC7FF'][k]}"/>`).join('')}
+                <line x1="706" y1="${253 + r * 36}" x2="974" y2="${253 + r * 36}"/>
+              </g>`).join('')}
+            <line class="ar-div" x1="604" y1="358" x2="996" y2="358"/>
+            <rect class="ar-pill" x="604" y="378" width="392" height="42" rx="21"/>
+            <text class="ar-pillt" x="800" y="405" text-anchor="middle">ffmpeg 实时转码 → 8bit PCM</text>
+            <text class="ar-srv-f" x="800" y="456" text-anchor="middle">板子请求 /ap/play · 服务端按需转码</text>
+          </g>
+          <g class="ar-srcs">
+            ${SRC.map((s, i) => `
+              <g class="ar-src" data-i="${i}">
+                <rect class="ar-src-bg" x="1220" y="${s.y}" width="356" height="${s.h}" rx="20"/>
+                <rect x="1220" y="${s.y + 18}" width="7" height="${s.h - 36}" rx="3.5" fill="${s.bar}"/>
+                <text class="ar-sc-t" x="1250" y="${s.y + 42}">${s.t}</text>
+                <text class="ar-sc-p" x="1250" y="${s.y + (i === 0 ? 76 : 82)}">${s.s1}</text>
+                <text class="ar-sc-s" x="1250" y="${s.y + (i === 0 ? 100 : s.h - 24)}">${s.s2}</text>
+              </g>`).join('')}
+          </g>
+        </svg>
+        <div class="ar-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.ar-head'), foot = q('.ar-foot');
+      const cs = qa('.ar-c'), sources = qa('.ar-src'), srv = q('.ar-srv');
+      const bas = qa('.ar-link-on'), baseP = qa('.ar-path');
+      const reqDots = qa('.ar-req'), resDots = qa('.ar-res');
+      const leds = qa('.ar-led'), halos = qa('.ar-halo'), live = q('.ar-live');
+      const tags = [q('.ar-tt1'), q('.ar-tt2')];
+      const plen = baseP.map(b => { try { return b.getTotalLength(); } catch (e) { return 0; } });
+      const T0 = .55, T1 = 1.35, LOOP = 2.2;
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          cs.forEach((g, i) => {
+            const pr = eo(l, .2 + i * .14, .6);
+            g.style.opacity = pr.toFixed(3);
+            g.setAttribute('transform', `translate(0 ${((1 - pr) * 16).toFixed(1)})`);
+          });
+          /* 中间服务端：先浮起，再轻微呼吸缩放 */
+          const sp = eo(l, .45, .65);
+          const breathe = 1 + .012 * Math.sin(l * 1.9) * eo(l, 1.1, .6);
+          srv.style.opacity = sp.toFixed(3);
+          srv.setAttribute('transform', `translate(800 310) scale(${breathe.toFixed(4)}) translate(-800 -310)`);
+          sources.forEach((g, i) => {
+            const pr = eo(l, .95 + i * .16, .6);
+            g.style.opacity = pr.toFixed(3);
+            g.setAttribute('transform', `translate(${((1 - pr) * 20).toFixed(1)} 0)`);
+          });
+          /* 链路描边生长 */
+          bas.forEach((p, i) => {
+            const pr = ei(l, .72 + i * .11, .62);
+            p.style.strokeDashoffset = (1 - pr).toFixed(3);
+            baseP[i].style.opacity = eo(l, .6 + i * .1, .5).toFixed(3);
+          });
+          /* 数据包：橙=请求，青=音频返回，沿路径往返循环 */
+          for (let i = 0; i < LK.length; i++) {
+            const on = l - T1 - i * .12;
+            if (on <= 0 || !plen[i]) {
+              reqDots[i].style.opacity = '0'; resDots[i].style.opacity = '0';
+              continue;
+            }
+            const u = frac(on / LOOP);
+            const pt1 = baseP[i].getPointAtLength(u * plen[i]);
+            const pt2 = baseP[i].getPointAtLength((1 - frac(u + .5)) * plen[i]);
+            reqDots[i].setAttribute('cx', pt1.x.toFixed(1));
+            reqDots[i].setAttribute('cy', pt1.y.toFixed(1));
+            resDots[i].setAttribute('cx', pt2.x.toFixed(1));
+            resDots[i].setAttribute('cy', pt2.y.toFixed(1));
+            reqDots[i].style.opacity = (Math.pow(Math.sin(Math.PI * u), .55) * .95).toFixed(3);
+            resDots[i].style.opacity = (Math.pow(Math.sin(Math.PI * frac(u + .5)), .55) * .95).toFixed(3);
+          }
+          /* 服务端呼吸光环 */
+          halos.forEach((h, k) => {
+            const on = eo(l, 1.0, .5);
+            const ph = frac(l / 2.2 + k * .5);
+            h.style.opacity = (on * .42 * (1 - ph)).toFixed(3);
+            h.setAttribute('transform', `translate(800 310) scale(${(1 + ph * .06).toFixed(3)}) translate(-800 -310)`);
+          });
+          /* 机架 LED 轮流闪 */
+          leds.forEach((d, i) => {
+            const on = (Math.floor(l * 4.2 + i * .63) % 3) !== 0;
+            d.style.opacity = (eo(l, .9 + i * .03, .4) * (on ? 1 : .22)).toFixed(3);
+            d.setAttribute('r', on ? '5' : '3.6');
+          });
+          live.setAttribute('r', (5 + 1.8 * Math.sin(l * 4.6)).toFixed(2));
+          live.style.opacity = eo(l, .9, .4).toFixed(3);
+          tags.forEach((t, i) => { t.style.opacity = (eo(l, 1.05 + i * .15, .5) * .8).toFixed(3); });
+          foot.style.opacity = eo(l, 2.3, .7).toFixed(3);
+        }
+      };
+    },
+
+    /* 32 实时转码（AlphaPi 第 6 期）：44.1k 原始波形 → ffmpeg → 8bit 量化阶梯波形
+       SVG 原生动画：左侧波形竖条高度随播放头扫亮 + 中间转码环持续旋转 + 三行规格逐项点亮
+       + 右侧量化竖条按 1/7 台阶跳动 + 面板间数据方块循环流动
+       props: head / foot */
+    transcode(p_) {
+      const NB = 44, NX0 = 56, NSTEP = 8.9;
+      const lbars = Array.from({ length: NB }, (_, i) =>
+        `<rect class="tc-lbar" x="${(NX0 + i * NSTEP).toFixed(1)}" y="312" width="5.6" height="10" rx="2.8"/>`).join('');
+      const NQ = 36, QX0 = 1128, QSTEP = 11.8;
+      const qbars = Array.from({ length: NQ }, (_, i) =>
+        `<rect class="tc-qbar" x="${(QX0 + i * QSTEP).toFixed(1)}" y="312" width="7" height="10" rx="2.2"/>`).join('');
+      const qgrid = Array.from({ length: 8 }, (_, k) =>
+        `<line class="tc-qgrid" x1="1120" y1="${(264 + k * 13.714).toFixed(1)}" x2="1552" y2="${(264 + k * 13.714).toFixed(1)}"/>`).join('');
+      const specs = [
+        { l: '采样率', o: '44100', n: '24000', u: 'Hz' },
+        { l: '位深', o: '16bit', n: '8bit', u: '' },
+        { l: '声道', o: '2', n: '1', u: '单声道' }
+      ];
+      const el = mk('div', 'tc', `
+        <div class="tc-head">${p_.head || ''}</div>
+        <svg class="tc-svg" viewBox="0 0 1600 604">
+          <g class="tc-panel tc-p1">
+            <rect class="tc-bg" x="24" y="64" width="476" height="456" rx="24"/>
+            <text class="tc-pt" x="56" y="114">原始音频 · MP3 / M4A</text>
+            <text class="tc-ps" x="56" y="148">44.1 kHz · 立体声 · 16-bit</text>
+            <line class="tc-div" x1="56" y1="170" x2="468" y2="170"/>
+            <line class="tc-mid" x1="56" y1="312" x2="468" y2="312"/>
+            ${lbars}
+            <line class="tc-play" x1="56" y1="196" x2="56" y2="428" opacity="0"/>
+            <circle class="tc-playd" cx="56" cy="188" r="6" opacity="0"/>
+            <rect class="tc-chip" x="56" y="452" width="412" height="40" rx="20"/>
+            <text class="tc-chipt" x="262" y="479" text-anchor="middle">sample.mp3 · 44.1kHz / 16bit / stereo</text>
+          </g>
+          <path class="tc-flow" d="M508 292 H554" pathLength="1"/>
+          <path class="tc-flow tc-flow2" d="M1040 292 H1092" pathLength="1"/>
+          <circle class="tc-pk" cx="0" cy="292" r="6" fill="#E8604C"/>
+          <circle class="tc-pk tc-pk2" cx="0" cy="292" r="6" fill="#2E6B63"/>
+          <g class="tc-panel tc-p2">
+            <rect class="tc-dark" x="560" y="64" width="480" height="456" rx="24"/>
+            <text class="tc-dt" x="800" y="114" text-anchor="middle">MyXiaoZhi_MediaServer</text>
+            <text class="tc-ds" x="800" y="146" text-anchor="middle">NAS 服务端 · ffmpeg 实时转码</text>
+            <circle class="tc-ringb" cx="800" cy="212" r="36"/>
+            <circle class="tc-ring tc-ring-a" cx="800" cy="212" r="36"/>
+            <circle class="tc-ring tc-ring-b" cx="800" cy="212" r="36"/>
+            <text class="tc-ff" x="800" y="219" text-anchor="middle">ffmpeg</text>
+            ${specs.map((s, i) => `
+              <g class="tc-spec" data-i="${i}">
+                <rect class="tc-specbg" x="584" y="${268 + i * 52}" width="432" height="42" rx="10"/>
+                <text class="tc-sl" x="602" y="${296 + i * 52}">${s.l}</text>
+                <text class="tc-so" x="722" y="${296 + i * 52}">${s.o}</text>
+                <text class="tc-sa" x="812" y="${296 + i * 52}">→</text>
+                <text class="tc-sn" x="852" y="${296 + i * 52}">${s.n}</text>
+                <text class="tc-su" x="940" y="${296 + i * 52}">${s.u}</text>
+              </g>`).join('')}
+            <text class="tc-p2f" x="800" y="470" text-anchor="middle">8bit · 24000Hz · 单声道 → /ap/play</text>
+          </g>
+          <g class="tc-panel tc-p3">
+            <rect class="tc-bg tc-bg3" x="1096" y="64" width="480" height="456" rx="24"/>
+            <text class="tc-pt" x="1128" y="114">AlphaPi 拿到的 PCM</text>
+            <text class="tc-ps" x="1128" y="148">8-bit · 24000 Hz · 单声道</text>
+            <line class="tc-div" x1="1128" y1="170" x2="1544" y2="170"/>
+            ${qgrid}
+            ${qbars}
+            <text class="tc-qnote" x="1128" y="432">量化到 8 个台阶：看着粗，板子却正合适</text>
+            <rect class="tc-pill" x="1128" y="448" width="416" height="42" rx="21"/>
+            <text class="tc-pillt" x="1336" y="476" text-anchor="middle">24 kHz · 8-bit · 单声道 PCM</text>
+          </g>
+        </svg>
+        <div class="tc-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.tc-head'), foot = q('.tc-foot');
+      const panels = qa('.tc-panel'), lb = qa('.tc-lbar'), qb = qa('.tc-qbar');
+      const play = q('.tc-play'), playd = q('.tc-playd');
+      const ringA = q('.tc-ring-a'), ringB = q('.tc-ring-b');
+      const specsEl = qa('.tc-spec'), flows = qa('.tc-flow'), pk = q('.tc-pk'), pk2 = q('.tc-pk2');
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          panels.forEach((g, i) => {
+            const pr = eo(l, .22 + i * .16, .6);
+            g.style.opacity = pr.toFixed(3);
+            g.setAttribute('transform', `translate(0 ${((1 - pr) * 18).toFixed(1)})`);
+          });
+          /* 左侧原始波形：播放头往返扫亮，波形竖条平滑起伏 */
+          const T0 = 1.0, SW = 2.8;
+          const ts = l - T0;
+          const ph = ts <= 0 ? 0 : frac(ts / SW);
+          const px = NX0 + ph * (NB - 1) * NSTEP;
+          if (ts > 0) {
+            play.setAttribute('x1', px.toFixed(1)); play.setAttribute('x2', px.toFixed(1));
+            playd.setAttribute('cx', px.toFixed(1));
+            play.style.opacity = '.7'; playd.style.opacity = '1';
+          } else { play.style.opacity = '0'; playd.style.opacity = '0'; }
+          lb.forEach((b, i) => {
+            const amp = Math.min(1, .22 + .5 * Math.abs(Math.sin(i * .42 + .3)) + .28 * Math.abs(Math.sin(i * .93 + 1.7)));
+            const breathe = .9 + .1 * Math.sin(l * 3.4 + i * .45);
+            const h = 12 + 88 * amp * breathe;
+            b.setAttribute('y', (312 - h / 2).toFixed(1));
+            b.setAttribute('height', h.toFixed(1));
+            b.classList.toggle('on', ts > 0 && b.getAttribute('x') * 1 <= px);
+          });
+          /* 中间转码环持续旋转 */
+          const spin = l * 150;
+          ringA.setAttribute('transform', `rotate(${(spin % 360).toFixed(1)} 800 212)`);
+          ringB.setAttribute('transform', `rotate(${(-(spin * 1.35) % 360).toFixed(1)} 800 212)`);
+          ringA.style.opacity = eo(l, .55, .5).toFixed(3);
+          ringB.style.opacity = eo(l, .7, .5).toFixed(3);
+          /* 三行规格逐个点亮 */
+          specsEl.forEach((g, i) => {
+            const pr = eo(l, .95 + i * .28, .55);
+            g.style.opacity = pr.toFixed(3);
+            g.classList.toggle('on', l >= 1.1 + i * .28);
+          });
+          /* 中间短链路 + 数据方块 */
+          flows.forEach((f, i) => {
+            f.style.strokeDashoffset = (1 - ei(l, .85 + i * .15, .5)).toFixed(3);
+            f.style.opacity = eo(l, .75, .4).toFixed(3);
+          });
+          if (ts > 0) {
+            const f1 = frac(ts / 1.35), f2 = frac(ts / 1.35 + .5);
+            pk.setAttribute('cx', (512 + 40 * f1).toFixed(1));
+            pk.style.opacity = (.35 + .65 * Math.sin(Math.PI * f1)).toFixed(3);
+            pk2.setAttribute('cx', (1044 + 44 * f2).toFixed(1));
+            pk2.style.opacity = (.35 + .65 * Math.sin(Math.PI * f2)).toFixed(3);
+          } else { pk.style.opacity = '0'; pk2.style.opacity = '0'; }
+          /* 右侧 8bit 量化阶梯波：幅度只落在 8 个台阶上 */
+          qb.forEach((b, i) => {
+            const raw = .5 + .5 * Math.sin(i * .53 + l * 3.1) * Math.cos(i * .17 - l * 1.4);
+            const lv = Math.round(clamp01(Math.abs(raw)) * 7) / 7;
+            const h = 8 + 88 * lv;
+            b.setAttribute('y', (312 - h / 2).toFixed(1));
+            b.setAttribute('height', h.toFixed(1));
+            b.style.opacity = (eo(l, .8 + i * .015, .4) * (.5 + .5 * (.35 + .65 * lv))).toFixed(3);
+          });
+          foot.style.opacity = eo(l, 2.5, .7).toFixed(3);
+        }
+      };
+    },
+
+    /* 33 有声书生产线（AlphaPi 第 6 期）：六站流水线 找书→分析→转写稿→配音→章节 MP3→发布
+       SVG 原生动画：轨道描边推进 + 数据包逐站传递 + 当前站高亮放大 + 完成站打勾
+       + 书页轻摆 / 声波起伏 / 唱片旋转 / 上传箭头上下浮动
+       props: head / foot */
+    bookforge(p_) {
+      const ST = [
+        { t: '找书', s1: 'NAS / Kavita', s2: 'epub · pdf 扫描入库', c: '#2E6B63', status: '找书：从 NAS / Kavita 扫描书目' },
+        { t: '分析', s1: 'Ollama', s2: 'qwen2.5:7b · 抽人物情节', c: '#7C5CD6', status: '分析：本地 LLM 抽人物、情节、分段' },
+        { t: '转写稿', s1: 'role · voice', s2: 'speed · text', c: '#2E8BF0', status: '转写稿：每行 role / voice / speed / text' },
+        { t: '配音', s1: 'TTS Gateway', s2: '30 个音色 · 逐行试听', c: '#D9772B', status: '配音：TTS 逐行生成，整章复用旧片段' },
+        { t: '章节 MP3', s1: '24kHz · 单声道', s2: '64k MP3', c: '#A93226', status: '章节 MP3：24kHz 单声道 64k 合并完成' },
+        { t: '发布 NAS', s1: '/volume1/web/', s2: 'audiobooks/<书名>/', c: '#1D8A6B', status: '发布：写入 /volume1/web/audiobooks/<书名>/' }
+      ];
+      const W = 238, GAP = 18, X0 = 41, CY = 108, CH = 300;
+      const cx = i => X0 + i * (W + GAP) + W / 2;
+      const ICO = {
+        book: `<path d="M-30 -22 Q-15 -30 0 -22 Q15 -30 30 -22 V24 Q15 16 0 24 Q-15 16 -30 24 Z"/><line x1="0" y1="-22" x2="0" y2="24"/><line x1="-20" y1="-8" x2="-8" y2="-10"/><line x1="-20" y1="2" x2="-8" y2="0"/><line x1="8" y1="-10" x2="20" y2="-8"/><line x1="8" y1="0" x2="20" y2="2"/>`,
+        spark: `<path d="M0 -30 L8 -8 L30 0 L8 8 L0 30 L-8 8 L-30 0 L-8 -8 Z"/>`,
+        lines: `<rect x="-30" y="-27" width="60" height="54" rx="9"/><line x1="-18" y1="-12" x2="18" y2="-12"/><line x1="-18" y1="0" x2="18" y2="0"/><line x1="-18" y1="12" x2="6" y2="12"/>`,
+        wave: `<line x1="-27" y1="0" x2="-27" y2="0"/><line x1="-18" y1="0" x2="-18" y2="0"/><line x1="-9" y1="0" x2="-9" y2="0"/><line x1="0" y1="0" x2="0" y2="0"/><line x1="9" y1="0" x2="9" y2="0"/><line x1="18" y1="0" x2="18" y2="0"/><line x1="27" y1="0" x2="27" y2="0"/>`,
+        disc: `<circle r="29"/><circle r="8"/><path d="M-16 -24 A29 29 0 0 1 22 -19"/>`,
+        upload: `<path d="M-30 -24 H-12 L-4 -16 H30 V26 H-30 Z"/><path d="M0 16 V-8 M-10 -2 L0 -12 L10 -2"/>`
+      };
+      const el = mk('div', 'bf', `
+        <div class="bf-head">${p_.head || ''}</div>
+        <svg class="bf-svg" viewBox="0 0 1600 600">
+          <text class="bf-sub" x="800" y="48" text-anchor="middle">Mac Mini · Audio MediaServer :8765 → NAS Web 目录</text>
+          <line class="bf-track" x1="70" y1="436" x2="1530" y2="436"/>
+          <path class="bf-rail" d="M70 436 H1530" pathLength="1"/>
+          ${ST.map((s, i) => `
+            <g class="bf-card" data-i="${i}">
+              <rect class="bf-bg" x="${X0 + i * (W + GAP)}" y="${CY}" width="${W}" height="${CH}" rx="20"/>
+              <text class="bf-no" x="${cx(i) + 96}" y="${CY + 34}" text-anchor="end">0${i + 1}</text>
+              <g class="bf-check" data-i="${i}">
+                <circle cx="${cx(i) - 96}" cy="${CY + 28}" r="12"/>
+                <path d="M${cx(i) - 102} ${CY + 28} l4.5 5.5 l8 -10" pathLength="1"/>
+              </g>
+              <g class="bf-ico" data-i="${i}" transform="translate(${cx(i)} 190)" fill="none" stroke="${s.c}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">${ICO[Object.keys(ICO)[i]]}</g>
+              <text class="bf-t" x="${cx(i)}" y="${CY + 168}" text-anchor="middle">${s.t}</text>
+              <text class="bf-s1" x="${cx(i)}" y="${CY + 204}" text-anchor="middle">${s.s1}</text>
+              <text class="bf-s2" x="${cx(i)}" y="${CY + 232}" text-anchor="middle">${s.s2}</text>
+            </g>`).join('')}
+          <circle class="bf-pk" cx="70" cy="436" r="8" opacity="0"/>
+          <text class="bf-status" x="800" y="472" text-anchor="middle"></text>
+          <text class="bf-hint" x="800" y="506" text-anchor="middle">每站都有输入、输出和参数；当前站高亮，完成站打勾</text>
+        </svg>
+        <div class="bf-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.bf-head'), foot = q('.bf-foot'), sub = q('.bf-sub');
+      const cards = qa('.bf-card'), checks = qa('.bf-check'), ticks = qa('.bf-check path');
+      const icos = qa('.bf-ico'), rail = q('.bf-rail'), pk = q('.bf-pk');
+      const status = q('.bf-status'), hint = q('.bf-hint');
+      const waveLines = icos[3] ? [...icos[3].querySelectorAll('line')] : [];
+      const T0 = .7, STEP = .56, N = ST.length;
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          sub.style.opacity = eo(l, .15, .5).toFixed(3);
+          const raw = (l - T0) / STEP;
+          const fin = raw >= N;
+          const cur = raw < 0 ? -1 : (fin ? -1 : Math.floor(raw));
+          const prog = clamp01(raw / N);
+          rail.style.strokeDashoffset = (1 - prog).toFixed(3);
+          cards.forEach((g, i) => {
+            const app = eo(l, .25 + i * .08, .55);
+            const done = raw >= i + 1;
+            const active = i === cur;
+            const s = active ? 1.04 : 1;
+            g.style.opacity = app.toFixed(3);
+            g.setAttribute('transform', `translate(${cx(i)} 258) scale(${s.toFixed(3)}) translate(${-cx(i)} -258)`);
+            g.classList.toggle('on', active);
+            g.classList.toggle('done', done);
+          });
+          checks.forEach((c, i) => {
+            const dp = raw >= i + 1 ? eo(l, T0 + (i + 1) * STEP, .28) : 0;
+            c.style.opacity = dp.toFixed(3);
+            ticks[i].style.strokeDashoffset = (1 - clamp01(dp * 1.2)).toFixed(3);
+          });
+          /* 图标小动作：书页轻摆 / 声波竖条起伏 / 唱片旋转 / 上传箭头上下浮动 */
+          if (icos[0]) {
+            const a = (raw >= 0 ? Math.sin(l * 7.5) * 5 : 0);
+            icos[0].setAttribute('transform', `translate(${cx(0)} 190) rotate(${a.toFixed(2)})`);
+          }
+          if (icos[3]) {
+            waveLines.forEach((ln, k) => {
+              const live = raw >= 2;
+              const amp = live ? 10 + 12 * Math.abs(Math.sin(l * 9 + k * .9)) : 5;
+              ln.setAttribute('y1', (-amp).toFixed(1));
+              ln.setAttribute('y2', amp.toFixed(1));
+            });
+          }
+          if (icos[4]) {
+            const ang = (raw >= 3 ? (l - (T0 + 3 * STEP)) * 190 : 0) % 360;
+            icos[4].setAttribute('transform', `translate(${cx(4)} 190) rotate(${ang.toFixed(1)})`);
+          }
+          if (icos[5]) {
+            const dy = (raw >= 4 ? Math.sin(l * 5.2) * 4 : 0);
+            icos[5].setAttribute('transform', `translate(${cx(5)} ${(190 + dy).toFixed(1)})`);
+          }
+          if (raw < 0) {
+            pk.style.opacity = '0';
+            status.textContent = '等待开始…';
+          } else {
+            const px = 70 + (1530 - 70) * prog;
+            pk.setAttribute('cx', px.toFixed(1));
+            pk.style.opacity = fin ? (.45 * Math.max(0, 1 - (l - (T0 + N * STEP)) * .5)).toFixed(3) : '1';
+            pk.style.fill = fin ? '#1D8A6B' : ST[Math.max(0, Math.min(N - 1, cur))].c;
+            status.textContent = fin ? '流水线完成：板子打开列表，就能看到这本书' : ST[Math.max(0, cur)].status;
+          }
+          status.style.opacity = eo(l, .35, .5).toFixed(3);
+          hint.style.opacity = (eo(l, 4.1, .6) * .8).toFixed(3);
+          foot.style.opacity = eo(l, 4.2, .7).toFixed(3);
+        }
+      };
+    },
+
     /* 10 结尾 */
     outro(p_) {
       const lines = p_.lines || [];

@@ -34,10 +34,23 @@ def main(slug: str) -> None:
 
     out = []
     out.append(f"# 《{meta.get('short_title') or meta['title']}》{meta.get('series', '')} · 对话稿\n")
-    out.append(f"> 成片（横版 16:9 / B站 + 抖音竖版）的逐屏台词，供 review 用。")
+    out.append(f"> 成片的逐屏台词，供 review 用。")
     out.append(f"> 源文件：`content/{slug}.json`（由 `tools/gen_{slug}.py` 生成）；改台词请改生成脚本，别只手改 JSON。")
     v = cfg.get("voices") or {}
-    out.append(f"> 配音：妹妹 = `{v.get('girl', {}).get('name', '')}`，哥哥 = `{v.get('boy', {}).get('name', '')}`（Index TTS，speed 1.0）。")
+    parts = []
+    for who, label in sp.items():
+        vv = v.get(who) or {}
+        if not vv:
+            continue
+        eng = {"edge": "Edge TTS", "indextts": "Index TTS", "qwen": "Qwen TTS"}.get(vv.get("engine"), vv.get("engine") or "")
+        extra = []
+        if vv.get("rate"):
+            extra.append(f"rate {vv['rate']}")
+        if vv.get("speed") is not None:
+            extra.append(f"speed {vv['speed']}")
+        parts.append(f"{label or who} = `{vv.get('name', '')}`（{eng}{('，' + '，'.join(extra)) if extra else ''}）")
+    if parts:
+        out.append("> 配音：" + "；".join(parts) + "。")
     if meta.get("doc_ref"):
         out.append(f"> 文档依据：{meta['doc_ref']}。")
     out.append("")
@@ -49,7 +62,11 @@ def main(slug: str) -> None:
     out.append(f"- 屏数：{len(scenes)}")
     out.append(f"- 句数：{n_lines}")
     out.append(f"- 字数：{n_chars}")
-    out.append(f"- 妹妹 {by_who.get('girl', 0)} 句 / 哥哥 {by_who.get('boy', 0)} 句")
+    def label(k):
+        return sp.get(k) or ("旁白" if k == "narr" else k)
+    used = [f"{label(k)} {n} 句" for k, n in by_who.items() if n]
+    if used:
+        out.append("- 说话人：" + " / ".join(used))
     if tl:
         out.append(f"- 成片时长：{tl['total']:.1f} 秒（{fmt_sec(tl['total'])}）")
     out.append("")
@@ -62,7 +79,7 @@ def main(slug: str) -> None:
         out.append(f"### {i:02d}｜{name}")
         out.append(f"`{s['template']}` · {len(s.get('lines') or [])} 句{dur}\n")
         for l in s.get("lines") or []:
-            who = sp.get(l["who"], l["who"])
+            who = sp.get(l["who"]) or ("旁白" if l["who"] == "narr" else l["who"])
             say = (l.get("say") or "").strip()
             note = f"（念：{say}）" if say and say != l["text"] else ""
             out.append(f"- **{who}**：{l['text']}{note}")

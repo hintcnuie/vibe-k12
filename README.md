@@ -180,6 +180,7 @@ vibe-k12/
 | `out/alphapi4/douyin/S01-alphapi4-douyin.mp4` | 同上的抖音竖版（1080×1920 · 9:16 · 25 屏小标题 · 音轨取横版 S01-alphapi4.mp4 · 栏目名 `vibe-k12 · AlphaPi 第 3 课` · 投稿清单 `docs/alphapi4-douyin-publish.md`） | 500.9s | `content/alphapi4.json` |
 | `out/alphapi5/S01-alphapi5.mp4` | 给 Zero 刷上小智 AI：AlphaPi Zero 第 4 课（第五期 · 横版 16:9 · B站 · 26 屏 118 句 1945 字 · 刷机前三件准备 → 先认门牌号（AlphaPi2 vs ONES2）→ esptool 备份 read-flash → Failed to connect 查串口 → 网页刷机 `AlphaPi_Xiaozhi_Flasher_V2.4.16.html` 分文件烧录 → 串口看到 V2.4.16 → 配网四跳（热点 → 手机 → 192.168.4.1 → 家里 2.4GHz Wi-Fi）→ xiaozhi.me 绑定 6 位号码，旧号码不作数 → 按住 C 键说话 → write-flash 写回备份 → 给大人的五条小规矩 → 步骤太多请 AI 帮手 + Skill 是给 AI 的说明书（8 件事）· 新增两个 SVG 动画模板 `flash` / `wifi` · girl_ertong_mengmengbaobei + boy_hero · 2026-12-21 版：01 封面配图换小智问答实拍合成图 `cover-art.png`、第 18 屏改 `figure` 双实拍 `qa-pair.png`（台词不变）） | 513.4s | `content/alphapi5.json` |
 | `out/alphapi5/douyin/S01-alphapi5-douyin.mp4` | 同上的抖音竖版（1080×1920 · 9:16 · 26 屏小标题 · 音轨取横版 S01-alphapi5.mp4 · 栏目名 `vibe-k12 · AlphaPi 第 4 课` · 投稿清单 `docs/alphapi5-douyin-publish.md`） | 513.4s | `content/alphapi5.json` |
+| `out/alphapi6/S01-alphapi6.mp4` | 给小智 AI 接一座 NAS 媒体库：AlphaPi 第 6 期（横版 16:9 · B站 · 技术向单人口播 · 17 屏 44 句 827 字 · 架构：AlphaPi → NAS MyXiaoZhi_MediaServer :8100 → 曲库/书库 · 8bit/24kHz/单声道 PCM 实时转码 · compose 三处挂载 + `/api/health` + `/api/selftest` 36000 字节 · 地址区别：R1 `:8100` / AlphaPi `:8100/ap/play` · ffmpeg 抽 58 MKV + 44 MP4 音轨 → 102 MP3 · 72 歌手 / 98 专辑 + ID3 + 封面 · MKV 归 `/volume1/music_video` 留给 Jellyfin · Audio MediaServer :8765 六站做有声书（Kavita / Ollama qwen2.5:7b single slot / 转写稿 role·voice·speed·text / TTS 30 音色 / 24kHz 64k MP3 / 发布 `/volume1/web/audiobooks/<书名>/`）· 新增 3 个 SVG 动画模板 `arch` / `transcode` / `bookforge` · Edge TTS `zh-CN-YunyangNeural` rate +5% · 完整演讲稿 `docs/alphapi6-transcript.md`） | 179.2s | `content/alphapi6.json` |
 | `out/python4/S03-python4.mp4` | 两行代码，就能打招呼：四年级 Python 第 1–2 课（横版 16:9 · B站 · 23 屏 92 句 1350 字 · 纯软件无实物 · C++ vs Python 对照（`#include <iostream>`/main/分号 vs 两行）· print 三个秘密 · 文字乘法 · input 拿回文字 → int 拆箱 · 变量不写类型 · 命名规矩 · f-string 自我介绍 · 打招呼机器人 · 第 1 课三句话卡 · 五个符号（`/` 得 3.5、`//` 得 3、`%` 取余、`**` 乘方）· 2.0 与奇偶 · 没有 i++ 只有 `+= 1` · 类型转换三兄弟（int(3.9)=3、int("3.5") 报错先 float）· 注释 · 猜数字计算器 + 时间换算器 · 小结卡 · 预告 if · girl_ertong_mengmengbaobei + boy_hero，`compare` 模板 items 不转义需手写 `&lt;`） | 374.7s | `content/python4.json` |
 | `out/py34/S03-py34.mp4` | 会挑路，也会绕圈：四年级 Python 第 3–4 课（横版 16:9 · B站 · 23 屏 92 句 1255 字 · True/False 首字母大写 · 比较答真或假 · `=` 装箱 `==` 比较 · 连续比较三明治 · and/or/not 对照 · 冒号+四格缩进 · IndentationError 与 else 不带条件 · elif 五档 · while 三要素 · 死循环与 Ctrl+C · while True+break 密码锁 · continue 与更新顺序 · 密码是文字要带引号 · 倒计时火箭 · 累加器计数器 · break/continue 对照 · 折纸比珠峰 · girl_ertong_mengmengbaobei + boy_hero） | 360.0s | `content/py34.json` |
 | `out/py56/S03-py56.mp4` | 它自己会数数：四年级 Python 第 5–6 课（横版 16:9 · B站 · 23 屏 92 句 1206 字 · while 自己数 / for 像发牌机 · range(5) 与包头不包尾 · C++ 三段式 vs 一个 range · 步长与倒序 · 终点要加一 · for 遍历字符串 · for/while 什么时候用谁 · 星星塔 · 1 加到 100 · 第 5 课四句话卡 · break 与 continue · 九九乘法表嵌套循环 · 内层 break 只跳内层 · 计数与标记两个罐子 · 幸运数字 · 鸡兔同笼 · 三个罐子对照 · 第 6 课四句话卡 · 预告列表 · 封面插图沿用 `assets/py56/images/py-art.png` → 剧本里写 `assets/images/py-art.png`，girl_ertong_mengmengbaobei + boy_hero） | 358.0s | `content/py56.json` |
@@ -198,6 +199,7 @@ vibe-k12/
 | `第3期-按一下按钮它就说话/` | 横版 · 封面 · 抖音竖版 · 抖音封面 9:16 / 3:4（第三期没做头条版） |
 | `第4期-三步做出迎宾小机器人/` | 横版 · 封面 · 头条版 · 头条封面 · 抖音竖版 · 抖音封面 9:16 / 3:4 |
 | `第5期-给Zero刷上小智AI/` | 横版 · 封面 · 头条版 · 头条封面 · 抖音竖版 · 抖音封面 9:16 / 3:4 |
+| `第6期-给小智AI接一座NAS媒体库/` | 横版 · B 站封面 · 头条封面（试点期未做抖音竖版） |
 
 视频文件以 `<编号>-<中文标题>-<类型>.<ext>` 命名（封面仍沿用 `<中文标题>-<类型>.<ext>`）。备份顺序固定：先 `md5` 核对本地 `out/`、`covers/` 与 NAS 同名文件 → 覆盖同名文件 → 再删旧版，别让旧版本留在 NAS 上（第二、三期换过封面板子实拍，曾出现 NAS 里还是旧片的情况）。
 
@@ -328,6 +330,9 @@ cd vibe-k12
 | `relay` | 一次欢迎的「接力赛」（第四期）：屏幕/喇叭/彩灯三路 0→2.6 秒同时跑；走马灯 `x` 平移滚出 Welcome（滚到窗口正中停）、声波竖线随播放头起伏、彩灯每 180ms 翻转、方波 `clipPath` 画亮 | `head` `dur` `flip` `lanes[{t,s,note}]` `foot` |
 | `flash` | 网页刷机（第五期）：左侧 HTML 文件卡，右侧 4 块固件（引导程序/分区表/资源文件/主程序）依次写入，进度条 `width` 推进，烧录日志逐行出现，对勾描边 + 完成圈脉冲 | `head` `html{name,meta,bullets}` `blocks[]` `log[]` `done` `foot` |
 | `wifi` | 配网四跳（第五期）：热点 → 手机 → 浏览器 192.168.4.1 → 家里 Wi-Fi；三道弧线描边生长 + 数据包圆点沿线跑（`getPointAtLength`），到站节点高亮，热点雷达圈 `r/opacity` 循环 | `head` `nodes[{icon,t,s}]` `chips[]` `foot` |
+| `arch` | 板子 → NAS 架构（第六期）：AlphaPi / R1 与在线音乐 / 本地音乐 / 有声书分列两侧，服务端呼吸 + 双圈光环 + 机架 LED 闪烁，五条路径描边生长，橙/青数据包往返跑 | `head` `foot` |
+| `transcode` | 服务端实时转码（第六期）：播放头扫亮 44.1k 波形 → ffmpeg 双环旋转 + 三行规格点亮 → 8 台阶量化 PCM 波形，数据方块在面板间穿梭 | `head` `foot` |
+| `bookforge` | 有声书六站生产线（第六期）：找书 → 分析 → 转写稿 → 配音 → 章节 MP3 → 发布 NAS，轨道推进 + 数据包接力 + 当前站放大 + 完成打勾 + 图标小动作 | `head` `foot` |
 
 
 要加新模板：在 `templates/scenes.js` 里加一个函数，返回 `{el, update(local,dur)}`，
@@ -991,7 +996,7 @@ tools/commit-with-issue.sh "feat(scope): 做了什么"   # 不装钩子时的替
 
 | 系列编号 | 系列 | 内容 id 示例 | 视频编号示例 |
 | --- | --- | --- | --- |
-| `S01` | AlphaPi 单片机 | `alphapi` … `alphapi5` | `S01-alphapi` … `S01-alphapi5` |
+| `S01` | AlphaPi 单片机 | `alphapi` … `alphapi6` | `S01-alphapi` … `S01-alphapi6` |
 | `S02` | 二十四节气 | `lidong` / `dongzhi` / `dongzhi-dy` / `jieqi` … | `S02-lidong` / `S02-dongzhi` / `S02-dongzhi-dy` |
 | `S03` | 四年级 Python | `python4` / `py34` … `py1112` | `S03-python4` / `S03-py34` … |
 | `S04` | 英语 · 课本跟读 | `unit5-weather` | `S04-unit5-weather` |
@@ -1014,7 +1019,7 @@ tools/commit-with-issue.sh "feat(scope): 做了什么"   # 不装钩子时的替
 动画不再是模板里的隐式代码：全部规则、设计要点、代码落点与每期逐屏档案集中在 **`studio/animations.py`**，由管线台（Web / 桌面 / DMG）的「动画规范」页与每期抽屉「动态动画规则」直接展示；数据库 `animation_rules` / `animation_templates` / `series_animation_rules` / `video_animation_profiles` 与之同步（`tools/gen_db_seed.py` 生成）。
 
 - **全局 10 条硬规则（AR-01…AR-10）**：纯函数 `update(local, dur)`、统一入场节奏、每期至少 1 个 SVG 原生动画、运动学匀速不许缓动、循环 sin/frac（≥0.3s 不频闪）、长过程按整屏时长归一化、圆盘几何/线宽一致、竖版原生重排与 200px 字幕安全区、性能与配色红线、以冬至为动画标杆。
-- **模板动画库（36 个模板）**：`cover / statement / terms_circle / compare / quote / food / figure / plum / card / code / flow / table / formula / motion / ratio / race / meet / glyph / magnet / ritual / timeline / bigchar / seasons_pie / growth / tickclock / helpers / loopmap / pinmap / irsense / rgbring / relay / flash / wifi / tilt / outro / seasons`，每条记录设计要点、实现函数与关键变量；新增模板若未登记，管线台会显示「未登记模板」。
+- **模板动画库（39 个模板）**：`cover / statement / terms_circle / compare / quote / food / figure / plum / card / code / flow / table / formula / motion / ratio / race / meet / glyph / magnet / ritual / timeline / bigchar / seasons_pie / growth / tickclock / helpers / loopmap / pinmap / irsense / rgbring / relay / flash / wifi / arch / transcode / bookforge / tilt / outro / seasons`，每条记录设计要点、实现函数与关键变量；新增模板若未登记，管线台会显示「未登记模板」。
 - **逐期规则**：每期自动生成 `<编号>-ANIM`（如 `S02-dongzhi-ANIM`），列出本期必须遵守的规则（通用 + 分系列附加）与每一屏的模板、标签、设计要点、实现位置及标杆标记；`S04-unit5-weather` 记录镜头跟随 / 字幕条 / 停顿节奏三套动画系统。
 - **冬至 = 动画标杆**：`S02-dongzhi` 与 `S02-dongzhi-dy` 20 屏全部标记为标杆，重点三处：
   1. 第 4 屏 `terms_circle`：立春置顶 24 格披萨，4.5s 聚焦冬至扇形（`eBack` 长出 + `.84+.16*sin((l-F0)*2.2)` 呼吸 + 光环 `sin((l-F0)*3.0)`，其余 23 格压暗 50%）；四等分/十二等分线统一 `var(--ink-2)` 1.6px。

@@ -377,6 +377,39 @@ TEMPLATE_ANIMATIONS: dict[str, dict[str, Any]] = {
         ],
         "implementation": "templates/scenes.js wifi(): T0=1.3, HOP=1.0；arcs strokeDashoffset=1-pr，dot getPointAtLength，nodes class on；rips r=92+ph*52。",
     },
+    "arch": {
+        "name": "板子 → NAS 架构（第六期）",
+        "key": True,
+        "design": [
+            "左列两块设备卡（AlphaPi STEM / R1）与右列三个数据源错峰落位，中间 NAS 服务卡先浮起并轻微呼吸",
+            "五条链路用 pathLength=1 描边依次生长（请求线暖橙、返回线青绿），沿线橙/青两颗数据包按 2.2s 周期往返",
+            "NAS 服务卡外两圈光环按 frac(l/2.2) 扩散，机架 LED 每 0.24s 轮换闪烁，实时圆点 sin 呼吸",
+            "底部脚注延后出现，给旁白留出读图时间",
+        ],
+        "implementation": "templates/scenes.js arch(): T0=.55, T1=1.35, LOOP=2.2；bas strokeDashoffset=1-ei(.72+i*.11,.62)；数据包 getPointAtLength(frac(on/LOOP))；halos frac(l/2.2+k*.5)；leds floor(l*4.2+i*.63)%3。",
+    },
+    "transcode": {
+        "name": "服务端实时转码（第六期）",
+        "key": True,
+        "design": [
+            "左 44 根原始波形竖条随播放头往返扫亮（2.8s 一圈），已扫过的竖条变色，表现 44.1k 立体声输入",
+            "中间 ffmpeg 双层转码环反向持续旋转，三行规格（采样率 / 位深 / 声道）按 0.28s 错峰点亮",
+            "右侧 36 根量化竖条幅度只落在 8 个台阶（round(abs*7)/7），视觉上明确「8bit 量化」",
+            "两段短链路描边生长，橙/青数据方块循环穿过，脚注最后淡入",
+        ],
+        "implementation": "templates/scenes.js transcode(): T0=1.0, SW=2.8；play x=56+ph*43*8.9；ringA/B rotate(l*150 / -l*202.5)；spec on at 1.1+i*.28；qbars raw→round(clamp01(raw)*7)/7；pk/pk2 frac(ts/1.35)。",
+    },
+    "bookforge": {
+        "name": "有声书六站生产线（第六期）",
+        "key": True,
+        "design": [
+            "六张工序卡（找书 → 分析 → 转写稿 → 配音 → 章节 MP3 → 发布 NAS）0.08s 错峰入场，底部轨道随进度描边推进",
+            "数据包沿轨道逐站移动，当前站放大 1.04 并高亮，完成站描出圆形对勾，状态行同步播报该站输入输出",
+            "图标小动作区分站点：书页轻摆、配音声波竖条起伏、章节唱片旋转、发布上传箭头上下浮动",
+            "整条产线按 6 站 × 0.56s 固定节奏跑完，完成后数据包变绿淡出，状态改为「板子打开列表就能看到这本书」",
+        ],
+        "implementation": "templates/scenes.js bookforge(): T0=.7, STEP=.56, N=6；raw=(l-T0)/STEP；rail strokeDashoffset=1-raw/N；cards active scale(1.04)/done；checks strokeDashoffset；icos[3] line y1/y2 随 sin(l*9)；icos[4] rotate((l-T0-3*STEP)*190)。",
+    },
     "outro": {
         "name": "结尾预告",
         "key": False,
@@ -390,6 +423,7 @@ SERIES_ANIMATION_RULES: dict[str, list[str]] = {
         "每课至少保留 2 个硬件/流程 SVG 原生动画（点灯、时序、主循环、插口、红外、配网等），不能退化成静态幻灯片。",
         "代码屏沿用 code 模板 0.11s 逐行节奏；新增硬件动画优先使用 SVG 属性（pathLength / getPointAtLength / r / y1-y2）。",
         "竖版抖音由 out/<id>/douyin/ 单独渲染，横版与竖版共用同一时间轴与配音，不重配 TTS。",
+        "技术向单人口播（第六期起）：每个知识点配 1 个 SVG 原生动画（arch / transcode / bookforge 等），字幕按 `say` 读法朗读、屏幕保留原文，动画终态必须能独立看懂。",
     ],
     "solar": [
         "圆盘必须立春置顶顺时针 24 格、四季四色；四等分与十二等分线同为 ink-2 / 1.6px，24 细线 1.35px / 28% 且无虚线。",

@@ -1138,3 +1138,119 @@ body.douyin .card-row{gap:20px;margin:22px 0;}
 body.douyin .card-n{width:52px;height:52px;font-size:25px;}
 body.douyin .card-t{font-size:40px;line-height:1.46;}
 body.douyin .card-foot{font-size:28px;margin-top:30px;padding-top:24px;}
+
+/* ============================================================
+   AlphaPi 第 6 期 · 媒体中心技术向动画模板
+   31 arch / 32 transcode / 33 bookforge
+   ============================================================ */
+
+/* ---------- 31 媒体中心架构 ---------- */
+.ar{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding-bottom:66px;}
+.ar-head{font-family:var(--serif);font-size:44px;letter-spacing:.08em;color:var(--ink);
+  margin-bottom:8px;opacity:0;}
+.ar-svg{width:1600px;height:620px;overflow:visible;}
+.ar-foot{font-family:var(--sans);font-size:25px;color:var(--mute);letter-spacing:.04em;
+  margin-top:8px;opacity:0;}
+.ar-link{fill:none;stroke:rgba(27,26,23,.20);stroke-width:3;stroke-dasharray:6 7;stroke-linecap:round;}
+.ar-link-on{fill:none;stroke:#2E6B63;stroke-width:3.6;stroke-linecap:round;
+  stroke-dasharray:1;stroke-dashoffset:1;}
+.ar-card{fill:rgba(255,255,255,.84);stroke:rgba(27,26,23,.16);stroke-width:2.4;}
+.ar-ct{font-family:var(--sans);font-size:28px;font-weight:700;fill:var(--ink);letter-spacing:.02em;}
+.ar-cs{font-family:var(--sans);font-size:21px;fill:var(--ink-2);}
+.ar-lb{font-family:Menlo,"SF Mono",monospace;font-size:17px;fill:#2E6B63;font-weight:600;}
+.ar-tag{font-family:var(--sans);font-size:16px;fill:var(--mute);letter-spacing:.14em;}
+.ar-halo{fill:none;stroke:#2E6B63;stroke-width:3.2;opacity:0;}
+.ar-srv-bg{fill:#123A5A;}
+.ar-srv-tag{font-family:var(--sans);font-size:19px;fill:var(--ink-2);letter-spacing:.06em;font-weight:600;}
+.ar-srv-t{font-family:Menlo,"SF Mono",monospace;font-size:30px;font-weight:700;fill:#FFFFFF;}
+.ar-srv-s{font-family:var(--sans);font-size:19px;fill:#9BD6C2;}
+.ar-live{fill:#4FD1B0;opacity:0;}
+.ar-rack rect{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.14);stroke-width:1.4;}
+.ar-rack line{stroke:rgba(255,255,255,.24);stroke-width:3;stroke-linecap:round;}
+.ar-led{opacity:0;}
+.ar-div{stroke:rgba(255,255,255,.14);stroke-width:1.5;}
+.ar-pill{fill:rgba(79,209,176,.13);stroke:#4FD1B0;stroke-width:1.8;}
+.ar-pillt{font-family:var(--sans);font-size:21px;font-weight:600;fill:#EAF7F2;}
+.ar-srv-f{font-family:var(--sans);font-size:18px;fill:#B9CEDB;}
+.ar-src-bg{fill:rgba(255,255,255,.82);stroke:rgba(27,26,23,.15);stroke-width:2.2;}
+.ar-sc-t{font-family:var(--sans);font-size:24px;font-weight:700;fill:var(--ink);}
+.ar-sc-p{font-family:Menlo,"SF Mono",monospace;font-size:20px;fill:#2E6B63;font-weight:600;}
+.ar-sc-s{font-family:var(--sans);font-size:18px;fill:var(--mute);}
+.ar-req{fill:#E8604C;}
+.ar-res{fill:#2E6B63;}
+
+/* ---------- 32 实时转码 ---------- */
+.tc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding-bottom:66px;}
+.tc-head{font-family:var(--serif);font-size:44px;letter-spacing:.05em;color:var(--ink);
+  margin-bottom:8px;opacity:0;}
+.tc-svg{width:1600px;height:604px;overflow:visible;}
+.tc-foot{font-family:var(--sans);font-size:24px;color:var(--mute);letter-spacing:.04em;
+  margin-top:10px;opacity:0;}
+.tc-bg{fill:rgba(255,255,255,.82);stroke:rgba(27,26,23,.15);stroke-width:2.2;}
+.tc-bg3{stroke:#2E6B63;stroke-width:2.6;}
+.tc-dark{fill:#123A5A;}
+.tc-pt{font-family:var(--sans);font-size:25px;font-weight:700;fill:var(--ink);}
+.tc-ps{font-family:var(--sans);font-size:20px;fill:var(--ink-2);}
+.tc-div{stroke:rgba(27,26,23,.14);stroke-width:1.4;}
+.tc-mid{stroke:rgba(27,26,23,.14);stroke-width:1.2;stroke-dasharray:4 5;}
+.tc-lbar{fill:rgba(46,107,99,.22);}
+.tc-lbar.on{fill:#2E6B63;}
+.tc-play{stroke:#A93226;stroke-width:2.4;}
+.tc-playd{fill:#A93226;}
+.tc-chip{fill:#F1EDE2;stroke:rgba(27,26,23,.10);}
+.tc-chipt{font-family:Menlo,"SF Mono",monospace;font-size:18px;fill:var(--ink-2);}
+.tc-flow{fill:none;stroke:#2E6B63;stroke-width:2.8;stroke-linecap:round;
+  stroke-dasharray:1;stroke-dashoffset:1;}
+.tc-dt{font-family:Menlo,"SF Mono",monospace;font-size:26px;font-weight:700;fill:#FFFFFF;}
+.tc-ds{font-family:var(--sans);font-size:19px;fill:#9BD6C2;}
+.tc-ringb{fill:none;stroke:rgba(255,255,255,.16);stroke-width:8;}
+.tc-ring{fill:none;stroke-width:8;stroke-linecap:round;stroke-dasharray:70 160;}
+.tc-ring-a{stroke:#4FD1B0;}
+.tc-ring-b{stroke:#FFC53D;stroke-dasharray:40 190;}
+.tc-ff{font-family:Menlo,"SF Mono",monospace;font-size:18px;font-weight:700;fill:#FFFFFF;}
+.tc-spec{opacity:0;}
+.tc-specbg{fill:rgba(255,255,255,.045);stroke:rgba(255,255,255,.08);stroke-width:1.2;}
+.tc-spec.on .tc-specbg{fill:rgba(79,209,176,.12);stroke:#4FD1B0;}
+.tc-sl{font-family:var(--sans);font-size:21px;fill:#B9CEDB;}
+.tc-so{font-family:Menlo,"SF Mono",monospace;font-size:22px;fill:#8FA9BA;}
+.tc-sa{font-family:var(--sans);font-size:21px;fill:#6F8A9C;}
+.tc-sn{font-family:Menlo,"SF Mono",monospace;font-size:24px;font-weight:700;fill:#FFFFFF;}
+.tc-spec.on .tc-sn{fill:#FFC53D;}
+.tc-su{font-family:var(--sans);font-size:19px;fill:#9BD6C2;}
+.tc-p2f{font-family:Menlo,"SF Mono",monospace;font-size:18px;fill:#B9CEDB;}
+.tc-qgrid{stroke:rgba(46,107,99,.14);stroke-width:1;}
+.tc-qbar{fill:#2E6B63;}
+.tc-qnote{font-family:var(--sans);font-size:18px;fill:var(--mute);}
+.tc-pill{fill:#E7F7EF;stroke:#BFE7D6;stroke-width:1.6;}
+.tc-pillt{font-family:var(--sans);font-size:21px;font-weight:700;fill:#1D8A6B;}
+.tc-pk{opacity:0;}
+
+/* ---------- 33 有声书生产线 ---------- */
+.bf{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding-bottom:64px;}
+.bf-head{font-family:var(--serif);font-size:46px;letter-spacing:.06em;color:var(--ink);
+  margin-bottom:2px;opacity:0;}
+.bf-svg{width:1600px;height:600px;overflow:visible;}
+.bf-foot{font-family:var(--sans);font-size:24px;color:var(--mute);letter-spacing:.03em;
+  margin-top:2px;opacity:0;}
+.bf-sub{font-family:Menlo,"SF Mono",monospace;font-size:19px;fill:var(--mute);}
+.bf-track{stroke:rgba(27,26,23,.16);stroke-width:4;stroke-dasharray:6 8;stroke-linecap:round;}
+.bf-rail{fill:none;stroke:#2E6B63;stroke-width:4;stroke-linecap:round;
+  stroke-dasharray:1;stroke-dashoffset:1;}
+.bf-bg{fill:#FFFDF8;stroke:rgba(27,26,23,.16);stroke-width:2.4;}
+.bf-card.on .bf-bg{fill:#FFFDF8;stroke:#2E6B63;stroke-width:4.5;}
+.bf-card.done .bf-bg{fill:rgba(231,247,239,.78);stroke:rgba(46,107,99,.5);stroke-width:2.4;}
+.bf-no{font-family:var(--serif);font-size:22px;fill:var(--mute);font-weight:600;}
+.bf-t{font-family:var(--serif);font-size:31px;font-weight:700;fill:var(--ink);}
+.bf-card.on .bf-t{fill:#123A5A;}
+.bf-s1{font-family:Menlo,"SF Mono",monospace;font-size:17.5px;fill:#2E6B63;font-weight:600;}
+.bf-s2{font-family:var(--sans);font-size:18px;fill:var(--ink-2);}
+.bf-check{opacity:0;}
+.bf-check circle{fill:#1D8A6B;}
+.bf-check path{fill:none;stroke:#FFFFFF;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;}
+.bf-pk{fill:#E8604C;}
+.bf-status{font-family:var(--sans);font-size:23px;font-weight:600;fill:var(--ink-2);}
+.bf-hint{font-family:var(--sans);font-size:19px;fill:var(--mute);}

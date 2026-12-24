@@ -60,7 +60,7 @@
           for (const ln of s.lines) {
             if (local + 0.12 >= ln.start) cur = ln; else break;
           }
-          who = cur.who ? (sp[cur.who] || cur.who) : '';
+          who = cur.who ? (Object.prototype.hasOwnProperty.call(sp, cur.who) ? sp[cur.who] : cur.who) : '';
           txt = cur.text;
         }
         sub.textContent = (who ? who + '：' : '') + txt;

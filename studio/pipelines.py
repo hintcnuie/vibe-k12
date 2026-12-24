@@ -443,11 +443,11 @@ SERIES: list[dict] = [
         "code": "S01",
         "name": "AlphaPi 单片机",
         "short": "单片机",
-        "description": "AlphaPi Zero 项目课：从认识开发板、点灯、按键到迎宾小机器人与刷小智 AI。",
+        "description": "AlphaPi STEM 项目课：从认识开发板、点灯、按键到迎宾小机器人、刷小智 AI 与接 NAS 媒体库。",
         "color": "#2b6ef0",
         "pipeline": "main",
-        "order": ["alphapi", "alphapi2", "alphapi3", "alphapi4", "alphapi5"],
-        "ordinal_labels": ["第 1 期", "第 2 期", "第 3 期", "第 4 期", "第 5 期"],
+        "order": ["alphapi", "alphapi2", "alphapi3", "alphapi4", "alphapi5", "alphapi6"],
+        "ordinal_labels": ["第 1 期", "第 2 期", "第 3 期", "第 4 期", "第 5 期", "第 6 期"],
         "nas_dir": "单片机",
         "nas_match": {
             "alphapi": "第1期",
@@ -455,6 +455,7 @@ SERIES: list[dict] = [
             "alphapi3": "第3期",
             "alphapi4": "第4期",
             "alphapi5": "第5期",
+            "alphapi6": "第6期",
         },
     },
     {
