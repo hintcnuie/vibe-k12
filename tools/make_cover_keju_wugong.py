@@ -88,18 +88,10 @@ body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;c
     radial-gradient(360px 360px at 99% 12%, rgba(22,199,154,.34) 0%, rgba(22,199,154,0) 72%),
     radial-gradient(380px 380px at -2% 98%, rgba(46,139,240,.28) 0%, rgba(46,139,240,0) 72%),
     radial-gradient(320px 320px at 98% 96%, rgba(139,92,246,.20) 0%, rgba(139,92,246,0) 72%),
-    linear-gradient(90deg, rgba(46,139,240,0) 0%, rgba(46,139,240,.62) 30%, rgba(46,139,240,.62) 70%, rgba(46,139,240,0) 100%),
-    linear-gradient(90deg, rgba(233,162,28,0) 0%, rgba(233,162,28,.72) 35%, rgba(233,162,28,.72) 65%, rgba(233,162,28,0) 100%),
-    linear-gradient(90deg, rgba(20,143,134,0) 0%, rgba(20,143,134,.58) 32%, rgba(20,143,134,.58) 68%, rgba(20,143,134,0) 100%),
-    linear-gradient(90deg, rgba(192,57,43,0) 0%, rgba(192,57,43,.46) 35%, rgba(192,57,43,.46) 65%, rgba(192,57,43,0) 100%),
-    linear-gradient(90deg, rgba(124,92,224,0) 0%, rgba(124,92,224,.50) 32%, rgba(124,92,224,.50) 68%, rgba(124,92,224,0) 100%),
-    linear-gradient(90deg, rgba(46,139,240,0) 0%, rgba(46,139,240,.22) 18%, rgba(46,139,240,.22) 82%, rgba(46,139,240,0) 100%),
-    linear-gradient(90deg, rgba(20,143,134,0) 0%, rgba(20,143,134,.20) 18%, rgba(20,143,134,.20) 82%, rgba(20,143,134,0) 100%),
-    linear-gradient(90deg, rgba(233,162,28,0) 0%, rgba(233,162,28,.22) 18%, rgba(233,162,28,.22) 82%, rgba(233,162,28,0) 100%),
     linear-gradient(180deg,#F5FBFF 0%,#E3F2FF 44%,#DBF4F0 100%);
   background-repeat:no-repeat;
-  background-size:280px 280px,360px 360px,380px 380px,320px 320px,52% 4px,17% 3px,41% 3px,20% 3px,24% 3px,100% 2px,100% 2px,100% 2px,100% 100%;
-  background-position:0 0,100% 0,0 100%,100% 100%,4% 7%,72% 12.5%,50% 18%,6% 76%,72% 82%,0 37%,0 62%,0 91%,0 0;
+  background-size:280px 280px,360px 360px,380px 380px,320px 320px,100% 100%;
+  background-position:0 0,100% 0,0 100%,100% 100%,0 0;
 }
 #stage::after{content:"";position:absolute;inset:0;pointer-events:none;
   background-image:radial-gradient(rgba(18,58,90,.055) 1.6px, transparent 1.9px);

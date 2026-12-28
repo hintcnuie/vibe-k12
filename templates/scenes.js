@@ -2839,21 +2839,20 @@
        SVG 原生动画：阶梯自下而上落位 + 上升路径描边/光点 + 分支描边 + 卡片轮转高亮
        props: head / foot
        ============================================================ */
-    shengyuan(p_) {
+    /* 40a shengyuan_base：生员是科举基础（单独一屏） */
+    shengyuan_base(p_) {
       const UP = [
         { x: 150, y: 92, w: 130, h: 46, label: '进士' },
         { x: 120, y: 150, w: 190, h: 46, label: '贡士' },
         { x: 90, y: 208, w: 250, h: 46, label: '举人' }
       ];
-      const TYPES = [
-        { seal: '廪', name: '廪膳生', chip: '食廪', l1: '食廪米，享廪饩', l2: '廪、增均有定额，岁科两试优等者补入' },
-        { seal: '增', name: '增广生', chip: '增额', l1: '在廪膳生之外增广', l2: '同样有定额，按岁科两试等第补充' },
-        { seal: '附', name: '附学生', chip: '初入学', l1: '初入学者，称附学生', l2: '附于廪膳生、增广生之后' }
+      const PTS = [
+        { seal: '底', name: '最低一层', l1: '科举四层里的第一级', l2: '不是官，是功名身份' },
+        { seal: '考', name: '往上考的起点', l1: '有生员资格才能应乡试', l2: '中举，才升到下一层' },
+        { seal: '贡', name: '五贡从这里选', l1: '岁、恩、拔、副、优都从生员里挑', l2: '例贡也主要出自生员' }
       ];
-      const BR = [
-        'M990 194 V250 H608 V330',
-        'M990 250 V330',
-        'M990 250 H1372 V330'
+      const STUBS = [
+        'M608 254 V322', 'M989 254 V322', 'M1370 254 V322'
       ];
       const el = mk('div', 'kj-wrap', `
         <div class="kj-head">${p_.head || ''}</div>
@@ -2878,31 +2877,30 @@
             <text class="sy-lad-base-m" x="82" y="408">不是官，却是功名起点</text>
           </g>
           <g class="sy-def-g">
-            <rect class="sy-def" x="430" y="58" width="1120" height="136" rx="18"/>
-            <text class="sy-def-k" x="464" y="98">科举最低一层功名</text>
-            <text class="sy-def-t" x="464" y="154">生员 = 秀才</text>
-            <line class="xl-rule" x1="742" y1="84" x2="742" y2="168"/>
-            <text class="sy-def-s" x="772" y="110">童试录取 · 进入府、州、县学读书</text>
-            <text class="sy-def-s" x="772" y="148">不是官，却是继续应考的起点</text>
-            <rect class="sy-def-tag" x="1396" y="80" width="122" height="38" rx="19"/>
-            <text class="sy-def-tagt" x="1457" y="105" text-anchor="middle">最低一层</text>
+            <rect class="sy-def" x="430" y="48" width="1120" height="136" rx="18"/>
+            <text class="sy-def-k" x="464" y="88">科举最低一层功名</text>
+            <text class="sy-def-t" x="464" y="144">生员 = 秀才</text>
+            <line class="xl-rule" x1="742" y1="74" x2="742" y2="158"/>
+            <text class="sy-def-s" x="772" y="100">童试三级：县试 → 府试 → 院试</text>
+            <text class="sy-def-s" x="772" y="138">录取后入府、州、县学读书</text>
+            <rect class="sy-def-tag" x="1396" y="70" width="122" height="38" rx="19"/>
+            <text class="sy-def-tagt" x="1457" y="95" text-anchor="middle">最低一层</text>
           </g>
-          ${BR.map(d => `<path class="sy-branch-base" d="${d}"/>`).join('')}
-          ${BR.map(d => `<path class="sy-branch" d="${d}" pathLength="1"/>`).join('')}
-          ${TYPES.map((s, i) => {
-            const x = 430 + i * 382, y = 330, w = 356, h = 190;
+          <path class="sy-branch-base" d="M608 254 H1370"/>
+          ${STUBS.map(d => `<path class="sy-branch-base" d="${d}"/>`).join('')}
+          ${STUBS.map(d => `<path class="sy-branch" d="${d}" pathLength="1"/>`).join('')}
+          ${PTS.map((s, i) => {
+            const x = 430 + i * 381, y = 322, w = 357, h = 204;
             return `
             <g class="sy-card" data-i="${i}">
               <rect class="sy-card-bg" x="${x}" y="${y}" width="${w}" height="${h}" rx="16"/>
               <rect class="sy-card-hi" x="${x + 2}" y="${y + 2}" width="${w - 4}" height="${h - 4}" rx="14"/>
-              <circle class="sy-seal" cx="${x + 48}" cy="${y + 46}" r="24"/>
-              <text class="sy-seal-t" x="${x + 48}" y="${y + 55}" text-anchor="middle">${s.seal}</text>
-              <text class="sy-name" x="${x + 86}" y="${y + 57}">${s.name}</text>
-              <rect class="sy-chip" x="${x + w - 108}" y="${y + 22}" width="86" height="30" rx="15"/>
-              <text class="sy-chip-t" x="${x + w - 65}" y="${y + 42}" text-anchor="middle">${s.chip}</text>
-              <line class="xl-rule" x1="${x + 28}" y1="${y + 84}" x2="${x + w - 28}" y2="${y + 84}"/>
-              <text class="sy-l1" x="${x + 28}" y="${y + 120}">${s.l1}</text>
-              <text class="sy-l2" x="${x + 28}" y="${y + 156}">${s.l2}</text>
+              <circle class="sy-seal" cx="${x + 48}" cy="${y + 48}" r="25"/>
+              <text class="sy-seal-t" x="${x + 48}" y="${y + 57}" text-anchor="middle">${s.seal}</text>
+              <text class="sy-pt-t" x="${x + 86}" y="${y + 58}">${s.name}</text>
+              <line class="xl-rule" x1="${x + 26}" y1="${y + 88}" x2="${x + w - 26}" y2="${y + 88}"/>
+              <text class="sy-pt-l1" x="${x + 26}" y="${y + 124}">${s.l1}</text>
+              <text class="sy-pt-l2" x="${x + 26}" y="${y + 160}">${s.l2}</text>
             </g>`;
           }).join('')}
         </svg>
@@ -2919,11 +2917,11 @@
       return {
         el, update(l) {
           rise(head, eo(l, 0, .55), 16);
-          const sp = ei(l, .55, 1.0);
+          const sp = ei(l, .45, .95);
           spineOn.style.strokeDashoffset = (1 - sp).toFixed(3);
-          arrow.style.opacity = eo(l, 1.45, .3).toFixed(3);
-          const sf = ((l - .55) / 2.4) % 1;
-          const sOn = l >= .55 && sf >= 0;
+          arrow.style.opacity = eo(l, 1.3, .3).toFixed(3);
+          const sf = ((l - .45) / 2.4) % 1;
+          const sOn = l >= .45;
           spark.style.opacity = sOn ? (.55 + .45 * Math.sin(l * 5.2)).toFixed(3) : '0';
           if (sOn) {
             const pt = spineOn.getPointAtLength(spineLen * Math.max(0, Math.min(1, sf)));
@@ -2931,35 +2929,111 @@
             spark.setAttribute('cy', pt.y.toFixed(1));
           }
           ups.forEach((g, i) => {
-            const pr = eo(l, .30 + (2 - i) * .18, .55);
+            const pr = eo(l, .25 + (2 - i) * .16, .5);
             g.style.opacity = (pr * .66).toFixed(3);
             g.setAttribute('transform', `translate(0 ${((1 - pr) * 18).toFixed(1)})`);
           });
-          const bp = eo(l, .10, .55);
+          const bp = eo(l, .1, .55);
           baseLad.style.opacity = bp.toFixed(3);
           baseLad.setAttribute('transform', `translate(0 ${((1 - bp) * 22).toFixed(1)})`);
-          const hp = eo(l, .95, .6);
+          const hp = eo(l, .85, .6);
           baseHi.style.opacity = (hp * (.58 + .42 * Math.sin(l * 3.2))).toFixed(3);
-          const dp = eo(l, .35, .6);
+          const dp = eo(l, .4, .6);
           defG.style.opacity = dp.toFixed(3);
           defG.setAttribute('transform', `translate(0 ${((1 - dp) * 16).toFixed(1)})`);
           branches.forEach((p, i) => {
-            const pr = ei(l, 1.15 + i * .18, .55);
+            const pr = ei(l, .95 + i * .14, .45);
             p.style.strokeDashoffset = (1 - pr).toFixed(3);
             p.style.opacity = (.15 + .85 * pr).toFixed(3);
           });
-          const rawAct = l >= 4.1 ? Math.floor((l - 4.1) / 1.35) % 3 : -1;
+          const rawAct = l >= 3.2 ? Math.floor((l - 3.2) / 1.25) % 3 : -1;
           cards.forEach((g, i) => {
-            const x = 430 + i * 382, y = 330, w = 356, h = 190;
-            const cx = x + w / 2, cy = y + h / 2;
-            const pr = eo(l, 1.55 + i * .36, .55);
+            const cx = 430 + i * 381 + 178.5, cy = 322 + 102;
+            const pr = eo(l, 1.25 + i * .28, .55);
             const act = i === rawAct;
             g.style.opacity = pr.toFixed(3);
             const sc = .90 + .10 * pr + (act ? .028 + .008 * Math.sin(l * 4.0) : 0);
             g.setAttribute('transform', `translate(${cx} ${cy}) scale(${sc.toFixed(4)}) translate(${-cx} ${-cy})`);
             his[i].style.opacity = act ? (.72 + .28 * Math.sin(l * 4.0)).toFixed(3) : '0';
           });
-          foot.style.opacity = eo(l, 3.3, .8).toFixed(3);
+          foot.style.opacity = eo(l, 2.7, .8).toFixed(3);
+        }
+      };
+    },
+
+    /* 40b shengyuan：生员三等（附学生初入学→增广生→廪膳生） */
+    shengyuan(p_) {
+      const TYPES = [
+        { seal: '附', name: '附学生', chip: '初入学', l1: '初入学者，附于廪、增之后', l2: '人数最多，是最常见的生员' },
+        { seal: '增', name: '增广生', chip: '增额', l1: '在廪膳生定额之外增广', l2: '同样有定额，按岁科两试等第补入' },
+        { seal: '廪', name: '廪膳生', chip: '食廪', l1: '食廪米，享廪饩', l2: '廪、增均有定额，岁科两试优等者补入' }
+      ];
+      const BR = [
+        'M800 194 V246 H307 V330',
+        'M800 246 V330',
+        'M800 246 H1329 V330'
+      ];
+      const el = mk('div', 'kj-wrap', `
+        <div class="kj-head">${p_.head || ''}</div>
+        <svg class="kj-svg" viewBox="0 0 1600 604">
+          <g class="sy-def-g">
+            <rect class="sy-def" x="150" y="48" width="1300" height="136" rx="18"/>
+            <text class="sy-def-k" x="184" y="88">生员三等 · 按入学先后与岁科等第递补</text>
+            <text class="sy-def-t sy-def-t3" x="184" y="144">附学生 → 增广生 → 廪膳生</text>
+            <line class="xl-rule" x1="1020" y1="74" x2="1020" y2="158"/>
+            <text class="sy-def-s" x="1050" y="100">初入学 · 附于廪、增之后</text>
+            <text class="sy-def-s" x="1050" y="138">廪膳、增广各有定额，依次补充</text>
+            <rect class="sy-def-tag" x="1300" y="70" width="118" height="38" rx="19"/>
+            <text class="sy-def-tagt" x="1359" y="95" text-anchor="middle">三等</text>
+          </g>
+          ${BR.map(d => `<path class="sy-branch-base" d="${d}"/>`).join('')}
+          ${BR.map(d => `<path class="sy-branch" d="${d}" pathLength="1"/>`).join('')}
+          ${TYPES.map((s, i) => {
+            const x = 70 + i * 510, y = 330, w = 474, h = 212;
+            return `
+            <g class="sy-card" data-i="${i}">
+              <rect class="sy-card-bg" x="${x}" y="${y}" width="${w}" height="${h}" rx="16"/>
+              <rect class="sy-card-hi" x="${x + 2}" y="${y + 2}" width="${w - 4}" height="${h - 4}" rx="14"/>
+              <circle class="sy-seal" cx="${x + 52}" cy="${y + 50}" r="26"/>
+              <text class="sy-seal-t" x="${x + 52}" y="${y + 59}" text-anchor="middle">${s.seal}</text>
+              <text class="sy-name" x="${x + 94}" y="${y + 61}">${s.name}</text>
+              <rect class="sy-chip" x="${x + w - 128}" y="${y + 24}" width="104" height="32" rx="16"/>
+              <text class="sy-chip-t" x="${x + w - 76}" y="${y + 45}" text-anchor="middle">${s.chip}</text>
+              <line class="xl-rule" x1="${x + 28}" y1="${y + 92}" x2="${x + w - 28}" y2="${y + 92}"/>
+              <text class="sy-l1" x="${x + 28}" y="${y + 130}">${s.l1}</text>
+              <text class="sy-l2" x="${x + 28}" y="${y + 168}">${s.l2}</text>
+            </g>`;
+          }).join('')}
+        </svg>
+        <div class="kj-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.kj-head'), foot = q('.kj-foot');
+      const defG = q('.sy-def-g');
+      const branches = qa('.sy-branch');
+      const cards = qa('.sy-card'), his = qa('.sy-card-hi');
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          const dp = eo(l, .2, .55);
+          defG.style.opacity = dp.toFixed(3);
+          defG.setAttribute('transform', `translate(0 ${((1 - dp) * 16).toFixed(1)})`);
+          branches.forEach((p, i) => {
+            const pr = ei(l, .8 + i * .15, .5);
+            p.style.strokeDashoffset = (1 - pr).toFixed(3);
+            p.style.opacity = (.15 + .85 * pr).toFixed(3);
+          });
+          const rawAct = l >= 2.8 ? Math.floor((l - 2.8) / 1.4) % 3 : -1;
+          cards.forEach((g, i) => {
+            const x = 70 + i * 510, y = 330, w = 474, h = 212;
+            const cx = x + w / 2, cy = y + h / 2;
+            const pr = eo(l, 1.1 + i * .3, .55);
+            const act = i === rawAct;
+            g.style.opacity = pr.toFixed(3);
+            const sc = .90 + .10 * pr + (act ? .028 + .008 * Math.sin(l * 4.0) : 0);
+            g.setAttribute('transform', `translate(${cx} ${cy}) scale(${sc.toFixed(4)}) translate(${-cx} ${-cy})`);
+            his[i].style.opacity = act ? (.72 + .28 * Math.sin(l * 4.0)).toFixed(3) : '0';
+          });
+          foot.style.opacity = eo(l, 2.4, .8).toFixed(3);
         }
       };
     },
@@ -3174,6 +3248,203 @@
        36 五贡细目表（S07 第 1 期）：五行四列，按讲述顺序逐行高亮
        props: head / cols[4] / rows[{cells[4], hot, star}] / order / foot
        ============================================================ */
+    /* 42 gongyuan：为什么会有贡生（国子监要人 + 生员找出路 + 岁贡最老） */
+    gongyuan(p_) {
+      const OUT = [
+        { k: '读', t: '入监读书', l1: '读经、习吏事', l2: '等候拨历选用' },
+        { k: '教', t: '就职任教', l1: '可授教谕、训导', l2: '补充地方教职' },
+        { k: '考', t: '继续应考', l1: '仍可回籍应乡试', l2: '中了照样做举人' }
+      ];
+      const el = mk('div', 'kj-wrap', `
+        <div class="kj-head">${p_.head || ''}</div>
+        <svg class="kj-svg" viewBox="0 0 1600 604">
+          <g class="gy-left">
+            <rect class="gy-bg" x="40" y="140" width="390" height="300" rx="18"/>
+            <text class="gy-k" x="68" y="180">地方 · 府、州、县学</text>
+            <text class="gy-t" x="68" y="228">生员越积越多</text>
+            <g class="gy-chips">
+              <rect class="gy-chip" x="68" y="250" width="102" height="34" rx="17"/>
+              <text class="gy-chipt" x="119" y="273" text-anchor="middle">廪膳生</text>
+              <rect class="gy-chip" x="180" y="250" width="102" height="34" rx="17"/>
+              <text class="gy-chipt" x="231" y="273" text-anchor="middle">增广生</text>
+              <rect class="gy-chip" x="292" y="250" width="102" height="34" rx="17"/>
+              <text class="gy-chipt" x="343" y="273" text-anchor="middle">附学生</text>
+            </g>
+            <line class="xl-rule" x1="68" y1="310" x2="402" y2="310"/>
+            <text class="gy-s" x="68" y="348">中举名额有限，能中的人少</text>
+            <text class="gy-s" x="68" y="382">考到白头，总得有一条出路</text>
+          </g>
+          <path class="gy-arrow" d="M444 292 H512" pathLength="1"/>
+          <polygon class="gy-arrowhead" points="520,292 504,284 504,300"/>
+          <g class="gy-core">
+            <circle class="gy-ring" cx="596" cy="286" r="62"/>
+            <circle class="gy-ring2" cx="596" cy="286" r="72"/>
+            <text class="gy-big" x="596" y="309" text-anchor="middle">贡</text>
+            <text class="gy-core-t" x="596" y="384" text-anchor="middle">贡士于京师</text>
+            <text class="gy-core-s" x="596" y="410" text-anchor="middle">把生员选送国子监</text>
+          </g>
+          <path class="gy-arrow" d="M662 292 H730" pathLength="1"/>
+          <polygon class="gy-arrowhead" points="738,292 722,284 722,300"/>
+          <g class="gy-right">
+            <rect class="gy-bg" x="744" y="64" width="816" height="376" rx="18"/>
+            <text class="gy-k" x="774" y="104">去处 · 国子监</text>
+            <text class="gy-t" x="774" y="150">最高学府，也是候选用人的储才处</text>
+            ${OUT.map((o, i) => {
+              const x = 774 + i * 256, y = 184, w = 240, h = 222;
+              return `
+              <g class="gy-out" data-i="${i}">
+                <rect class="gy-out-bg" x="${x}" y="${y}" width="${w}" height="${h}" rx="14"/>
+                <circle class="gy-out-k" cx="${x + 38}" cy="${y + 42}" r="22"/>
+                <text class="gy-out-kt" x="${x + 38}" y="${y + 50}" text-anchor="middle">${o.k}</text>
+                <text class="gy-out-t" x="${x + 70}" y="${y + 51}">${o.t}</text>
+                <line class="xl-rule" x1="${x + 20}" y1="${y + 82}" x2="${x + w - 20}" y2="${y + 82}"/>
+                <text class="gy-out-s" x="${x + 20}" y="${y + 122}">${o.l1}</text>
+                <text class="gy-out-s" x="${x + 20}" y="${y + 158}">${o.l2}</text>
+              </g>`;
+            }).join('')}
+          </g>
+          <g class="gy-old">
+            <rect class="gy-old-bg" x="40" y="462" width="1520" height="112" rx="16"/>
+            <rect class="gy-old-tag" x="64" y="484" width="92" height="34" rx="17"/>
+            <text class="gy-old-tagt" x="110" y="507" text-anchor="middle">最早</text>
+            <text class="gy-old-t" x="176" y="504">岁贡：五贡里最老的一支</text>
+            <text class="gy-old-s" x="176" y="538">明洪武年间，府、州、县学按年送生员入监；清顺治二年沿明制重定岁贡名额</text>
+          </g>
+        </svg>
+        <div class="kj-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.kj-head'), foot = q('.kj-foot');
+      const left = q('.gy-left'), core = q('.gy-core'), ring2 = q('.gy-ring2');
+      const right = q('.gy-right'), outs = qa('.gy-out'), old = q('.gy-old');
+      const arrs = qa('.gy-arrow'), heads = qa('.gy-arrowhead');
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          const lp = eo(l, .15, .6);
+          left.style.opacity = lp.toFixed(3);
+          left.setAttribute('transform', `translate(0 ${((1 - lp) * 18).toFixed(1)})`);
+          const a1 = ei(l, .55, .45), a2 = ei(l, 1.55, .45);
+          arrs.forEach((p, i) => { const pr = i === 0 ? a1 : a2; p.style.strokeDashoffset = (1 - pr).toFixed(3); });
+          heads.forEach((p, i) => { p.style.opacity = (i === 0 ? a1 : a2).toFixed(3); });
+          const cp = eo(l, .85, .55);
+          core.style.opacity = cp.toFixed(3);
+          core.setAttribute('transform', `translate(596 286) scale(${(.72 + .28 * cp + .02 * Math.sin(l * 3.6)).toFixed(4)}) translate(-596 -286)`);
+          ring2.style.opacity = (.28 + .22 * Math.sin(l * 3.0)).toFixed(3);
+          const rp = eo(l, 1.75, .6);
+          right.style.opacity = rp.toFixed(3);
+          right.setAttribute('transform', `translate(0 ${((1 - rp) * 18).toFixed(1)})`);
+          outs.forEach((g, i) => {
+            const pr = eo(l, 1.95 + i * .24, .5);
+            g.style.opacity = pr.toFixed(3);
+            g.setAttribute('transform', `translate(0 ${((1 - pr) * 16).toFixed(1)})`);
+          });
+          const op = eo(l, 2.75, .6);
+          old.style.opacity = op.toFixed(3);
+          old.setAttribute('transform', `translate(0 ${((1 - op) * 18).toFixed(1)})`);
+          foot.style.opacity = eo(l, 3.3, .8).toFixed(3);
+        }
+      };
+    },
+
+    /* 43 wugong_timeline：五贡来历与演变（岁→恩→拔→副→优） */
+    wugong_timeline(p_) {
+      const W = [
+        { n: '岁', name: '岁贡', era: '明初', tag: '主干 · 最老',
+          o1: '明洪武年间定各学岁贡', o2: '生员按年选送国子监', o3: '清顺治二年重定名额',
+          r1: '按食廪年资挨次升贡', r2: '给久考生员一条出路' },
+        { n: '恩', name: '恩贡', era: '明·恩诏', tag: '恩典 · 加额',
+          o1: '明制：遇登极、庆典加贡', o2: '以当年正贡充恩贡', o3: '清顺治元年沿明制',
+          r1: '在岁贡之外多贡一次', r2: '普施皇恩，增加名额' },
+        { n: '拔', name: '拔贡', era: '明选贡', tag: '择优 · 不熬年资',
+          o1: '明弘治、嘉靖行选贡', o2: '清顺治元年行拔贡', o3: '乾隆七年定十二年一次',
+          r1: '考选年轻、文行兼优者', r2: '补岁贡挨次而升的不足' },
+        { n: '副', name: '副贡', era: '明末·副榜', tag: '副榜 · 准贡',
+          o1: '乡试正榜之外取副榜', o2: '明末已有副榜准贡', o3: '康熙元年停，十一年复',
+          r1: '给差一点中举的人出路', r2: '可入监、继续考、就职' },
+        { n: '优', name: '优贡', era: '清·新增', tag: '清代新设 · 最晚定型',
+          o1: '清顺治二年选文行兼优', o2: '雍正定名，乾隆四年定额', o3: '同治二年始廷试授官',
+          r1: '学政考选，与拔贡并重', r2: '五贡里最晚补齐的一路' }
+      ];
+      const CX = [180, 490, 800, 1110, 1420];
+      const el = mk('div', 'kj-wrap', `
+        <div class="kj-head">${p_.head || ''}</div>
+        <svg class="kj-svg" viewBox="0 0 1600 604">
+          <path class="wt-axis" d="M70 76 H1534"/>
+          <path class="wt-axis-on" d="M70 76 H1534" pathLength="1"/>
+          ${W.map((w, i) => `<text class="wt-era" x="${CX[i]}" y="30" text-anchor="middle">${w.era}</text>`).join('')}
+          ${W.map((w, i) => `
+            <g class="wt-node" data-i="${i}">
+              <circle class="wt-node-bg" cx="${CX[i]}" cy="76" r="27"/>
+              <circle class="wt-node-hi" cx="${CX[i]}" cy="76" r="31"/>
+              <text class="wt-node-t" x="${CX[i]}" y="86" text-anchor="middle">${w.n}</text>
+            </g>`).join('')}
+          ${W.map((w, i) => {
+            const x = CX[i] - 148, y = 120, cw = 296, ch = 318;
+            return `
+            <g class="wt-card" data-i="${i}">
+              <rect class="wt-card-bg" x="${x}" y="${y}" width="${cw}" height="${ch}" rx="15"/>
+              <rect class="wt-card-hi" x="${x + 2}" y="${y + 2}" width="${cw - 4}" height="${ch - 4}" rx="13"/>
+              <text class="wt-name" x="${x + 24}" y="${y + 43}">${w.name}</text>
+              <text class="wt-tag" x="${x + cw - 20}" y="${y + 41}" text-anchor="end">${w.tag}</text>
+              <line class="xl-rule" x1="${x + 22}" y1="${y + 60}" x2="${x + cw - 22}" y2="${y + 60}"/>
+              <text class="wt-lab" x="${x + 24}" y="${y + 86}">来历</text>
+              <text class="wt-o" x="${x + 24}" y="${y + 112}">${w.o1}</text>
+              <text class="wt-o" x="${x + 24}" y="${y + 137}">${w.o2}</text>
+              <text class="wt-o" x="${x + 24}" y="${y + 162}">${w.o3}</text>
+              <text class="wt-lab" x="${x + 24}" y="${y + 194}">作用</text>
+              <text class="wt-r" x="${x + 24}" y="${y + 220}">${w.r1}</text>
+              <text class="wt-r" x="${x + 24}" y="${y + 245}">${w.r2}</text>
+            </g>`;
+          }).join('')}
+          <g class="wt-quote">
+            <rect class="wt-quote-bg" x="40" y="458" width="1520" height="118" rx="16"/>
+            <rect class="wt-quote-tag" x="64" y="486" width="92" height="34" rx="17"/>
+            <text class="wt-quote-tagt" x="110" y="509" text-anchor="middle">定名</text>
+            <text class="wt-quote-t" x="176" y="510">“恩、拔、副、岁、优，时称五贡。科目之外，由此者谓之正途。”</text>
+            <text class="wt-quote-s" x="176" y="548">——《清史稿·选举志一》　｜　图中按出现先后排；通常顺序是恩、拔、副、岁、优</text>
+          </g>
+        </svg>
+        <div class="kj-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.kj-head'), foot = q('.kj-foot');
+      const axis = q('.wt-axis-on');
+      const nodes = qa('.wt-node'), nodeHis = qa('.wt-node-hi');
+      const cards = qa('.wt-card'), cardHis = qa('.wt-card-hi');
+      const quote = q('.wt-quote');
+      const axisLen = axis.getTotalLength();
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          const ap = ei(l, .15, .9);
+          axis.style.strokeDashoffset = (1 - ap).toFixed(3);
+          nodes.forEach((g, i) => {
+            const pr = eo(l, .55 + i * .34, .42);
+            g.style.opacity = pr.toFixed(3);
+            const cx = CX[i], cy = 76;
+            g.setAttribute('transform', `translate(${cx} ${cy}) scale(${(.6 + .4 * pr).toFixed(3)}) translate(${-cx} ${-cy})`);
+          });
+          const rawAct = l >= 4.6 ? Math.floor((l - 4.6) / 2.0) % 5 : -1;
+          nodes.forEach((g, i) => {
+            const act = i === rawAct;
+            nodeHis[i].style.opacity = act ? (0.35 + 0.25 * Math.sin(l * 4.2)).toFixed(3) : '0';
+          });
+          cards.forEach((g, i) => {
+            const pr = eo(l, .8 + i * .38, .55);
+            const act = i === rawAct;
+            const cx = CX[i], cy = 120 + 159;
+            g.style.opacity = pr.toFixed(3);
+            const sc = .94 + .06 * pr + (act ? .018 + .004 * Math.sin(l * 4.0) : 0);
+            g.setAttribute('transform', `translate(${cx} ${cy}) scale(${sc.toFixed(4)}) translate(${-cx} ${-cy})`);
+            cardHis[i].style.opacity = act ? (.75 + .25 * Math.sin(l * 4.0)).toFixed(3) : '0';
+          });
+          const qp = eo(l, 3.0, .6);
+          quote.style.opacity = qp.toFixed(3);
+          quote.setAttribute('transform', `translate(0 ${((1 - qp) * 14).toFixed(1)})`);
+          foot.style.opacity = eo(l, 3.5, .8).toFixed(3);
+        }
+      };
+    },
+
     wugong_table(p_) {
       const rows = p_.rows || [];
       const order = p_.order || rows.map((_, i) => i);
@@ -3259,7 +3530,7 @@
           </g>
           <g class="zt-ceil-g">
             <rect class="zt-bg zt-red zt-ceil" x="1020" y="28" width="556" height="130" rx="18"/>
-            <text class="zt-title" x="1044" y="64">清要职位 · 天花板</text>
+            <text class="zt-title" x="1044" y="64">清朝重要职位 · 天花板</text>
             <text class="zt-card-t" x="1044" y="100">翰林院 · 詹事府 · 吏部 · 礼部</text>
             <text class="zt-quote" x="1044" y="133">非科甲正途，不为翰、詹及吏、礼二部官。</text>
             <text class="zt-flag" x="1044" y="152">原文续：“惟旗员不拘此例”</text>

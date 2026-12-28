@@ -1460,9 +1460,60 @@ body.portrait .cite-bar{bottom:94px;font-size:22px;}
 .sy-chip{fill:rgba(169,50,38,.06);stroke:rgba(169,50,38,.35);stroke-width:1.6;}
 .sy-chip-t{font-family:var(--sans);font-size:14.5px;font-weight:700;fill:#A93226;letter-spacing:.06em;}
 
+/* 生员三等（拆分版）与贡生缘起 / 五贡时间轴补充样式 */
+.sy-def-t3{font-size:38px;}
+.sy-pt-t{font-family:var(--serif);font-size:26px;font-weight:700;fill:var(--ink);letter-spacing:.02em;}
+.sy-pt-l1{font-family:var(--sans);font-size:19px;font-weight:600;fill:var(--ink-2);}
+.sy-pt-l2{font-family:var(--sans);font-size:16.5px;fill:var(--mute);}
+.gy-left,.gy-right,.gy-out,.gy-old{opacity:0;}
+.gy-bg{fill:rgba(255,253,248,.94);stroke:rgba(27,26,23,.17);stroke-width:2.2;}
+.gy-k{font-family:var(--sans);font-size:18px;font-weight:700;fill:var(--red);letter-spacing:.12em;}
+.gy-t{font-family:var(--serif);font-size:30px;font-weight:700;fill:var(--ink);}
+.gy-s{font-family:var(--sans);font-size:18px;fill:var(--ink-2);}
+.gy-chip{fill:#EDF7FF;stroke:rgba(46,139,240,.35);stroke-width:1.5;}
+.gy-chipt{font-family:var(--sans);font-size:16px;font-weight:600;fill:#1D6FA5;}
+.gy-arrow{fill:none;stroke:#148F86;stroke-width:4.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;}
+.gy-arrowhead{fill:#148F86;opacity:0;}
+.gy-ring{fill:#FFFDF8;stroke:#A93226;stroke-width:3.4;}
+.gy-ring2{fill:none;stroke:rgba(169,50,38,.55);stroke-width:2.2;stroke-dasharray:6 7;opacity:0;}
+.gy-big{font-family:var(--serif);font-size:64px;font-weight:700;fill:#A93226;}
+.gy-core-t{font-family:var(--serif);font-size:23px;font-weight:700;fill:var(--ink);letter-spacing:.06em;}
+.gy-core-s{font-family:var(--sans);font-size:16.5px;fill:var(--mute);}
+.gy-out-bg{fill:#F8FCFF;stroke:rgba(46,139,240,.28);stroke-width:2;stroke-dasharray:6 6;}
+.gy-out-k{fill:#E8F3FF;stroke:#2E8BF0;stroke-width:2;}
+.gy-out-kt{font-family:var(--serif);font-size:21px;font-weight:700;fill:#1D6FA5;}
+.gy-out-t{font-family:var(--serif);font-size:25px;font-weight:700;fill:var(--ink);}
+.gy-out-s{font-family:var(--sans);font-size:16.5px;fill:var(--ink-2);}
+.gy-old-bg{fill:rgba(255,253,248,.96);stroke:#A93226;stroke-width:2.4;}
+.gy-old-tag{fill:#A93226;}
+.gy-old-tagt{font-family:var(--sans);font-size:16px;font-weight:700;fill:#FFF7EC;letter-spacing:.08em;}
+.gy-old-t{font-family:var(--serif);font-size:26px;font-weight:700;fill:var(--ink);}
+.gy-old-s{font-family:var(--sans);font-size:18px;fill:var(--ink-2);}
+.wt-axis{stroke:rgba(18,58,90,.16);stroke-width:4;stroke-linecap:round;}
+.wt-axis-on{fill:none;stroke:#2E8BF0;stroke-width:4.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;}
+.wt-era{font-family:var(--sans);font-size:17px;font-weight:700;fill:var(--red);letter-spacing:.06em;}
+.wt-node{opacity:0;}
+.wt-node-bg{fill:#FFFDF8;stroke:#2E8BF0;stroke-width:3;}
+.wt-node-hi{fill:none;stroke:#A93226;stroke-width:2.6;opacity:0;}
+.wt-node-t{font-family:var(--serif);font-size:25px;font-weight:700;fill:#123A5A;}
+.wt-card{opacity:0;}
+.wt-card-bg{fill:rgba(255,253,248,.96);stroke:rgba(27,26,23,.17);stroke-width:2.2;}
+.wt-card-hi{fill:none;stroke:#A93226;stroke-width:3;opacity:0;}
+.wt-name{font-family:var(--serif);font-size:28px;font-weight:700;fill:var(--ink);}
+.wt-tag{font-family:var(--sans);font-size:15px;font-weight:700;fill:#A93226;}
+.wt-lab{font-family:var(--sans);font-size:13px;font-weight:700;fill:var(--mute);letter-spacing:.18em;}
+.wt-o{font-family:var(--sans);font-size:16.2px;fill:var(--ink-2);}
+.wt-r{font-family:var(--sans);font-size:16.2px;font-weight:600;fill:#123A5A;}
+.wt-quote{opacity:0;}
+.wt-quote-bg{fill:rgba(255,253,248,.96);stroke:rgba(27,26,23,.17);stroke-width:2;}
+.wt-quote-tag{fill:#148F86;}
+.wt-quote-tagt{font-family:var(--sans);font-size:16px;font-weight:700;fill:#fff;letter-spacing:.08em;}
+.wt-quote-t{font-family:var(--serif);font-size:23px;font-weight:600;fill:var(--ink);}
+.wt-quote-s{font-family:var(--sans);font-size:15.5px;fill:var(--mute);}
+
 /* ============================================================
    41 tech：淡蓝科技风主题（S07 科举期改版）
-   —— 底色沿用二十四节气系列的淡蓝天空；横向彩线点缀
+   —— 底色沿用二十四节气系列的淡蓝天空与四角彩色光斑
    ============================================================ */
 body.theme-tech{
   --paper:#EDF7FF;
@@ -1482,27 +1533,10 @@ body.theme-tech #stage{
     radial-gradient(360px 360px at 99% 12%, rgba(22,199,154,.34) 0%, rgba(22,199,154,0) 72%),
     radial-gradient(380px 380px at -2% 98%, rgba(46,139,240,.28) 0%, rgba(46,139,240,0) 72%),
     radial-gradient(320px 320px at 98% 96%, rgba(139,92,246,.20) 0%, rgba(139,92,246,0) 72%),
-    /* 点缀：不同颜色的横向线条（上、中、下错落） */
-    linear-gradient(90deg, rgba(46,139,240,0) 0%, rgba(46,139,240,.62) 30%, rgba(46,139,240,.62) 70%, rgba(46,139,240,0) 100%),
-    linear-gradient(90deg, rgba(233,162,28,0) 0%, rgba(233,162,28,.72) 35%, rgba(233,162,28,.72) 65%, rgba(233,162,28,0) 100%),
-    linear-gradient(90deg, rgba(20,143,134,0) 0%, rgba(20,143,134,.58) 32%, rgba(20,143,134,.58) 68%, rgba(20,143,134,0) 100%),
-    linear-gradient(90deg, rgba(192,57,43,0) 0%, rgba(192,57,43,.46) 35%, rgba(192,57,43,.46) 65%, rgba(192,57,43,0) 100%),
-    linear-gradient(90deg, rgba(124,92,224,0) 0%, rgba(124,92,224,.50) 32%, rgba(124,92,224,.50) 68%, rgba(124,92,224,0) 100%),
-    linear-gradient(90deg, rgba(46,139,240,0) 0%, rgba(46,139,240,.26) 18%, rgba(46,139,240,.26) 82%, rgba(46,139,240,0) 100%),
-    linear-gradient(90deg, rgba(20,143,134,0) 0%, rgba(20,143,134,.24) 18%, rgba(20,143,134,.24) 82%, rgba(20,143,134,0) 100%),
-    linear-gradient(90deg, rgba(233,162,28,0) 0%, rgba(233,162,28,.26) 18%, rgba(233,162,28,.26) 82%, rgba(233,162,28,0) 100%),
     linear-gradient(180deg,#F5FBFF 0%,#E3F2FF 44%,#DBF4F0 100%);
-  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;
-  background-size:
-    280px 280px, 360px 360px, 380px 380px, 320px 320px,
-    52% 4px, 17% 3px, 41% 3px, 20% 3px, 24% 3px,
-    100% 2px, 100% 2px, 100% 2px,
-    100% 100%;
-  background-position:
-    0 0, 100% 0, 0 100%, 100% 100%,
-    4% 4.1%, 72% 12.5%, 50% 18%, 6% 76%, 72% 82%,
-    0 37%, 0 62%, 0 91%,
-    0 0;
+  background-repeat:no-repeat;
+  background-size:280px 280px, 360px 360px, 380px 380px, 320px 320px, 100% 100%;
+  background-position:0 0, 100% 0, 0 100%, 100% 100%, 0 0;
 }
 body.theme-tech #stage::after{
   background:
@@ -1525,9 +1559,16 @@ body.theme-tech .cite-tag{border-right-color:rgba(192,57,43,.34);}
 
 /* tech 主题下科举模板的冷白卡片与蓝调线条 */
 body.theme-tech .sy-def,
+body.theme-tech .sy-card-bg,
+body.theme-tech .sy-lad-bg,
 body.theme-tech .sy-bg,
 body.theme-tech .xl-bg,
-body.theme-tech .xl-panel{fill:rgba(250,253,255,.94);}
+body.theme-tech .xl-panel,
+body.theme-tech .gy-bg,
+body.theme-tech .gy-out-bg,
+body.theme-tech .gy-old-bg,
+body.theme-tech .wt-card-bg,
+body.theme-tech .wt-quote-bg{fill:rgba(250,253,255,.94);}
 body.theme-tech .sy-def{border-color:var(--red);}
 body.theme-tech .sy-card-bg,
 body.theme-tech .sy-lad-bg,
