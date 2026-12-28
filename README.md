@@ -116,7 +116,7 @@ vibe-k12/
 │   ├── jieqi.json     # 二十四节气的由来（横版 16:9 · B站，192.7s，黄道圆盘 24 格动画，Index 童音 boy_hero；2026-12-21 圆盘重排）
 │   ├── dianci.json    # 电磁铁与电磁起重机（横版 16:9 · B站，~224s，通电吸起/断电掉落演示 + 拼装步骤，Index 童音 boy_hero）
 │   ├── dongzhi.json   # 冬至的故事（横版 16:9 · B站，219.9s，圆盘聚焦冬至 + 九九消寒图 81 瓣染色，Index 童音 boy_hero）
-│   ├── keju-wugong.json # 贡生有五种，也是科举正途，你知道吗？——科举与五贡（S07 第 1 期 · 横版 16:9 · B站，22 屏，淡蓝科技风（无横线）/ 生员基础与生员三等两屏 / 阶梯 / 举人 + 进士 + 科举家族金字塔 / 五贡组成图 / 贡生缘起 + 五贡演变时间轴 / 正途异途 + 古文来源栏 + 片尾资料来源屏，IndexTTS news_f 新闻主播女声 + 人声通透滤镜）
+│   ├── keju-wugong.json # 贡生有五种，也是科举正途，你知道吗？——科举与五贡（S07 第 1 期 · 横版 16:9 · B站，22 屏，淡蓝科技风（无横线）/ 生员基础与生员三等两屏 / 生员注册·县学与太学 / 阶梯 / 举人（左宗棠像）+ 进士 + 科举功名金字塔 / 五贡组成图 / 贡生缘起 + 五贡演变时间轴 / 正途异途 + 古文来源栏 + 片尾资料来源屏，IndexTTS news_f 新闻主播女声 + 人声通透滤镜）
 │   ├── dongzhi-dy.json # 冬至的故事抖音竖版（1080×1920 · 9:16，219.9s，复用原音原时间轴 + body.douyin 原生重排，发布清单 `docs/dongzhi-douyin-publish.md`）
 │   ├── alphapi.json   # 给小学生介绍 AlphaPi，顺便普及一点单片机知识（横版 16:9 · B站，童趣主题，17 屏 63 句双人对话，girl_jie + boy_hero）
 │   └── xiangyu.json    # 相遇问题（竖版 3:4，超出课本，练习用）
@@ -182,7 +182,7 @@ vibe-k12/
 | `out/alphapi5/S01-alphapi5.mp4` | 给 Zero 刷上小智 AI：AlphaPi Zero 第 4 课（第五期 · 横版 16:9 · B站 · 26 屏 118 句 1945 字 · 刷机前三件准备 → 先认门牌号（AlphaPi2 vs ONES2）→ esptool 备份 read-flash → Failed to connect 查串口 → 网页刷机 `AlphaPi_Xiaozhi_Flasher_V2.4.16.html` 分文件烧录 → 串口看到 V2.4.16 → 配网四跳（热点 → 手机 → 192.168.4.1 → 家里 2.4GHz Wi-Fi）→ xiaozhi.me 绑定 6 位号码，旧号码不作数 → 按住 C 键说话 → write-flash 写回备份 → 给大人的五条小规矩 → 步骤太多请 AI 帮手 + Skill 是给 AI 的说明书（8 件事）· 新增两个 SVG 动画模板 `flash` / `wifi` · girl_ertong_mengmengbaobei + boy_hero · 2026-12-21 版：01 封面配图换小智问答实拍合成图 `cover-art.png`、第 18 屏改 `figure` 双实拍 `qa-pair.png`（台词不变）） | 513.4s | `content/alphapi5.json` |
 | `out/alphapi5/douyin/S01-alphapi5-douyin.mp4` | 同上的抖音竖版（1080×1920 · 9:16 · 26 屏小标题 · 音轨取横版 S01-alphapi5.mp4 · 栏目名 `vibe-k12 · AlphaPi 第 4 课` · 投稿清单 `docs/alphapi5-douyin-publish.md`） | 513.4s | `content/alphapi5.json` |
 | `out/alphapi6/S01-alphapi6.mp4` | 给小智 AI 接一座 NAS 媒体库：AlphaPi 第 6 期（横版 16:9 · B站 · 技术向单人口播 · 17 屏 44 句 827 字 · 架构：AlphaPi → NAS MyXiaoZhi_MediaServer :8100 → 曲库/书库 · 8bit/24kHz/单声道 PCM 实时转码 · compose 三处挂载 + `/api/health` + `/api/selftest` 36000 字节 · 地址区别：R1 `:8100` / AlphaPi `:8100/ap/play` · ffmpeg 抽 58 MKV + 44 MP4 音轨 → 102 MP3 · 72 歌手 / 98 专辑 + ID3 + 封面 · MKV 归 `/volume1/music_video` 留给 Jellyfin · Audio MediaServer :8765 六站做有声书（Kavita / Ollama qwen2.5:7b single slot / 转写稿 role·voice·speed·text / TTS 30 音色 / 24kHz 64k MP3 / 发布 `/volume1/web/audiobooks/<书名>/`）· 新增 3 个 SVG 动画模板 `arch` / `transcode` / `bookforge` · Edge TTS `zh-CN-YunyangNeural` rate +5% · 完整演讲稿 `docs/alphapi6-transcript.md`） | 179.2s | `content/alphapi6.json` |
-| `out/keju-wugong/S07-keju-wugong.mp4` | 贡生有五种，也是科举正途，你知道吗？清代科举里的科甲与五贡（S07 科举与制度 第 1 期 · 横版 16:9 · B站 · 22 屏 67 句 1862 字 · 淡蓝科技风 `theme=tech`（四角光斑+圆点网格，无横向彩线）· 开宗明义直接讲五贡 · 生员拆两屏（基础 / 三等）· 科举阶梯上/下/科甲三态（引文提前）· v4 新增举人（1290 名/科、144480 人、不许捐纳、大挑截取、左宗棠/94 人）+ 进士（112 科 26391 人、甲科授官、倪惟诚家族、三鼎甲 14/119）+ 科举家族金字塔（无功名族人→生员→五贡→举人→进士→鼎甲）· 五贡组成图 + 贡生缘起 + 五贡演变时间轴 + 细目表 · 正途/异途/天花板（“清朝重要职位”）· 凡古文画面下方常驻来源条 + 片尾独立资料来源屏（第 10 项张杰《清代科举家族》）· IndexTTS `news_f` 新闻主播女声 speed 1.06 + 通透度滤镜 · 剧本 `content/keju-wugong.json` · transcript `docs/keju-wugong-transcript.md` · 封面 `covers/keju-wugong/cover-bili-16x9.png`（五贡构成图）） | 446.5s | `content/keju-wugong.json` |
+| `out/keju-wugong/S07-keju-wugong.mp4` | 贡生有五种，也是科举正途，你知道吗？清代科举里的科甲与五贡（S07 科举与制度 第 1 期 · 横版 16:9 · B站 · 22 屏 64 句 1900 字 · 淡蓝科技风 `theme=tech`（四角光斑+圆点网格，无横向彩线）· 开宗明义直接讲五贡 · 生员拆两屏（基础 / 三等）· v5 新增生员注册屏（地方府/州/县学→学政岁科两试→五贡考选→贡生入国子监为太学生，重点辨析“贡生≠贡士”）· 科举阶梯上/下/科甲三态（引文提前；殿试页更正为“殿试本身不淘汰，但新贡士须先复试，不合格/试卷有弊/丁忧患病可能除名、罚停或错过殿试”）· 举人（1290 名/科、144480 人、不许捐纳、大挑截取、左宗棠肖像/94 人）+ 进士（112 科 26391 人、甲科授官、会试地域、三鼎甲 14/119）+ 科举功名金字塔（童生→生员→五贡→举人→进士→鼎甲，已去家族视角）· 五贡组成图 + 贡生缘起 + 五贡演变时间轴 + 细目表 · 正途/异途/天花板（“清朝重要职位”）· 凡古文画面下方常驻来源条 + 片尾独立资料来源屏（第 10 项张杰《清代科举家族》）· IndexTTS `news_f` 新闻主播女声 speed 1.06 + 通透度滤镜 · 剧本 `content/keju-wugong.json` · transcript `docs/keju-wugong-transcript.md` · 封面 `covers/keju-wugong/cover-bili-16x9.png`（五贡构成图）） | 453.4s | `content/keju-wugong.json` |
 | `out/python4/S03-python4.mp4` | 两行代码，就能打招呼：四年级 Python 第 1–2 课（横版 16:9 · B站 · 23 屏 92 句 1350 字 · 纯软件无实物 · C++ vs Python 对照（`#include <iostream>`/main/分号 vs 两行）· print 三个秘密 · 文字乘法 · input 拿回文字 → int 拆箱 · 变量不写类型 · 命名规矩 · f-string 自我介绍 · 打招呼机器人 · 第 1 课三句话卡 · 五个符号（`/` 得 3.5、`//` 得 3、`%` 取余、`**` 乘方）· 2.0 与奇偶 · 没有 i++ 只有 `+= 1` · 类型转换三兄弟（int(3.9)=3、int("3.5") 报错先 float）· 注释 · 猜数字计算器 + 时间换算器 · 小结卡 · 预告 if · girl_ertong_mengmengbaobei + boy_hero，`compare` 模板 items 不转义需手写 `&lt;`） | 374.7s | `content/python4.json` |
 | `out/py34/S03-py34.mp4` | 会挑路，也会绕圈：四年级 Python 第 3–4 课（横版 16:9 · B站 · 23 屏 92 句 1255 字 · True/False 首字母大写 · 比较答真或假 · `=` 装箱 `==` 比较 · 连续比较三明治 · and/or/not 对照 · 冒号+四格缩进 · IndentationError 与 else 不带条件 · elif 五档 · while 三要素 · 死循环与 Ctrl+C · while True+break 密码锁 · continue 与更新顺序 · 密码是文字要带引号 · 倒计时火箭 · 累加器计数器 · break/continue 对照 · 折纸比珠峰 · girl_ertong_mengmengbaobei + boy_hero） | 360.0s | `content/py34.json` |
 | `out/py56/S03-py56.mp4` | 它自己会数数：四年级 Python 第 5–6 课（横版 16:9 · B站 · 23 屏 92 句 1206 字 · while 自己数 / for 像发牌机 · range(5) 与包头不包尾 · C++ 三段式 vs 一个 range · 步长与倒序 · 终点要加一 · for 遍历字符串 · for/while 什么时候用谁 · 星星塔 · 1 加到 100 · 第 5 课四句话卡 · break 与 continue · 九九乘法表嵌套循环 · 内层 break 只跳内层 · 计数与标记两个罐子 · 幸运数字 · 鸡兔同笼 · 三个罐子对照 · 第 6 课四句话卡 · 预告列表 · 封面插图沿用 `assets/py56/images/py-art.png` → 剧本里写 `assets/images/py-art.png`，girl_ertong_mengmengbaobei + boy_hero） | 358.0s | `content/py56.json` |
@@ -224,7 +224,7 @@ vibe-k12/
 
 | 目录 | 放什么 |
 | --- | --- |
-| `/Volumes/video/2026/科举/第1期-贡生有五种也是科举正途/` | 横版 16:9 成片 `S07-keju-wugong-贡生有五种也是科举正途.mp4` · B站封面（五贡构成图）· 头条封面 · 4:3 封面预览（2026-12-28 改版归档，md5 已核对） |
+| `/Volumes/video/2026/科举/第1期-贡生有五种也是科举正途/` | 横版 16:9 成片 `S07-keju-wugong-贡生有五种也是科举正途.mp4` · B站封面（五贡构成图）· 头条封面 · 4:3 封面预览（2026-12-29 v5 改版归档，md5 已核对） |
 
 ## 跑一条片子
 
@@ -347,12 +347,13 @@ cd vibe-k12
 | `wugong_hub` | 五贡组成图（S07）：中央“五贡·正途出身”印章 + 恩/拔/副/岁/优五卡绕心翻入、轮转高亮，底部虚线框“例贡（捐纳）不算五贡” | `head` `foot` |
 | `gongyuan` | 贡生缘起（S07）：地方府州县学 → “贡”字圆章 → 国子监（入监读书 / 就职任教 / 继续应考），底部“最早：岁贡”红卡；箭头描边、圆章呼吸 | `head` `foot` |
 | `wugong_timeline` | 五贡演变时间轴（S07）：岁→恩→拔→副→优五节点，每卡分“来历 / 作用”，节点与卡片错峰出现后按序轮转高亮，底部《清史稿》原文卡 | `head` `foot` |
-| `juren` | 举人（S07 v4）：三列卡片（规模 1290/144480 / 科甲身份、不许捐纳 / 出路壅滞、大挑截取、左宗棠 94 人），数字滚动 + 进度条 + 徽章弹入 + 胶囊轮转 | `head` `foot` |
-| `jinshi` | 进士（S07 v4）：四格数据条（112 科 / 26391 人 / ≈100% 出仕 / 300+ 鼎甲）+ 三卡（甲科授官 / 倪惟诚家族 11 进士 / 三鼎甲与翰林 14/119），数字滚动、要点轮转 | `head` `foot` |
-| `family_pyramid` | 科举家族金字塔（S07 v4）：六层 SVG（无功名族人→生员→五贡→举人→进士→鼎甲），自底向上落位 + 右侧三卡滑入 + 逐层白边轮转高亮，左侧“越往上，人越少”虚线箭头 | `head` `foot` |
+| `juren` | 举人（S07 v4，v5 加左宗棠像）：三列卡片（规模 1290/144480 / 科甲身份、不许捐纳 / 出路壅滞、大挑截取、左宗棠 94 人），右卡右上角嵌入 `assets/images/zuo-zongtang.png` 并配“左宗棠·举人出身”，数字滚动 + 进度条 + 徽章弹入 + 胶囊轮转 + 肖像淡入 | `head` `foot` |
+| `jinshi` | 进士（S07 v5）：四格数据条（112 科 / 26391 人 / ≈100% 出仕 / 300+ 鼎甲）+ 三卡（甲科授官 / 会试地域·分省取中 / 三鼎甲与翰林 14/119），数字滚动、要点轮转；原家族样本卡已去掉 | `head` `foot` |
+| `keju_pyramid` | 科举功名金字塔（S07 v5，替代原 family_pyramid）：六层 SVG（童生→生员→五贡→举人→进士→鼎甲），自底向上落位 + 右侧三卡滑入 + 逐层白边轮转高亮，左侧“越往上，人越少”虚线箭头；已去掉家族/族人视角 | `head` `foot` |
+| `school_system` | 生员注册与五贡选拔（S07 v5）：三栏 SVG（地方府/州/县学 → 五贡考选→贡生 → 国子监太学），底部橙色辨析框“贡生 ≠ 贡士”；生员色目胶囊、五贡印章卡依次弹出，箭头描线推进 | `head` `foot` |
 | `wugong_table` | 五贡细目表（S07）：5 行 × 4 列，按讲述顺序 岁→恩→副→拔→优 逐行高亮，拔贡/优贡红色强调 | `head` `cols[]` `rows[{cells,hot,star}]` `order[]` `foot` |
 | `zheng_tu` | 正途/异途分流 + 天花板（S07）：`focus=both` 分流图，`focus=ceiling` 锁扣落下拦停五贡上行，天花板内嵌《清史稿》原文 | `head` `focus` `foot` |
-| `record_board` | 榜、录、碑档案板（S07）：乡试录 / 会试录 / 登科录·题名录 / 朱卷四卡落位，右侧进士题名碑刻字逐行显现 | `head` `foot` |
+| `record_board` | 榜、录、碑档案板（S07 v4；v5 起按用户要求从成片删除，模板保留备用）：乡试录 / 会试录 / 登科录·题名录 / 朱卷四卡落位，右侧进士题名碑刻字逐行显现 | `head` `foot` |
 | `references` | 片尾资料来源屏（S07）：两栏十项古籍与论文铺满版面，逐项错峰上浮，右上角“考”印章，底部核对说明 | `kicker` `title` `seal` `left_title` `right_title` `left[]` `right[]` `foot` |
 
 

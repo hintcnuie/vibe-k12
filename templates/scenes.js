@@ -3048,7 +3048,7 @@
         { x: 554, y: 245, w: 248, h: 315, no: '03', exam: '会试', title: '贡士',
           lines: ['次年春天 · 京师', '礼部主持'], c: '#2E6B63' },
         { x: 816, y: 150, w: 268, h: 410, no: '04', exam: '殿试', title: '进士',
-          lines: ['皇帝主持 · 不淘汰'], c: '#A93226' }
+          lines: ['皇帝主持 · 只排等级'], c: '#A93226' }
       ];
       const block = (s, i) => `
         <g class="xl-b" data-i="${i}">
@@ -3070,7 +3070,7 @@
             <rect class="xl-tier" x="${s.x + 16}" y="${s.y + 264}" width="${s.w - 32}" height="40" rx="10"/>
             <text class="xl-tier-b" x="${s.x + 28}" y="${s.y + 290}">三甲</text>
             <text class="xl-tier-t" x="${s.x + 126}" y="${s.y + 290}">赐同进士出身</text>
-            <text class="xl-m" x="${s.x + 24}" y="${s.y + 342}">殿试不淘汰，只排等级</text>` : ''}
+            <text class="xl-m" x="${s.x + 24}" y="${s.y + 342}">殿试本身不淘汰，只排等级</text>` : ''}
         </g>`;
       const chips = ['恩', '拔', '副', '岁', '优'];
       const el = mk('div', 'kj-wrap', `
@@ -3673,7 +3673,8 @@
           </div>
           <div class="jr-card jr-c3">
             <div class="jr-k">出路 · 拥挤的窄门</div>
-            <div class="jr-line">乾隆时举人候补知县，动辄要等 <b>三十年</b></div>
+            <div class="jr-zuo"><img src="assets/images/zuo-zongtang.png" alt="左宗棠像"><span>左宗棠<br>举人出身</span></div>
+            <div class="jr-line">候补知县，往往要等 <b>三十年</b></div>
             <div class="jr-chips"><span>大挑</span><span>截取</span><span>教职</span></div>
             <ul class="jr-list">
               <li>左宗棠：清代唯一举人出身的大学士</li>
@@ -3686,7 +3687,7 @@
       const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
       const head = q('.kj-head'), foot = q('.kj-foot');
       const cards = qa('.jr-card'), nums = qa('.jr-n'), badge = q('.jr-badge');
-      const chips = qa('.jr-chips span'), bar = q('.jr-bar-in');
+      const chips = qa('.jr-chips span'), bar = q('.jr-bar-in'), zuo = q('.jr-zuo');
       return {
         el, update(l) {
           rise(head, eo(l, 0, .55), 16);
@@ -3705,6 +3706,9 @@
             const on = l > 1.5 && i === now;
             c.classList.toggle('on', on);
           });
+          const zp = eo(l, 2.05, .55);
+          zuo.style.opacity = zp.toFixed(3);
+          zuo.style.transform = `scale(${(.9 + .1 * zp).toFixed(3)})`;
           foot.style.opacity = eo(l, 2.45, .75).toFixed(3);
         }
       };
@@ -3730,11 +3734,11 @@
             <div class="js-note">进士有“甲科”“甲榜”之称；清代文官万余人，进士出仕机会几乎百分之百</div>
           </div>
           <div class="js-card">
-            <div class="js-k">一个家族的样本</div>
-            <div class="js-big">云南昆明 · 倪惟诚家族</div>
-            <div class="js-row"><span class="js-tag">11 名</span>进士（乾隆至光绪六朝）</div>
-            <div class="js-row"><span class="js-tag">100%</span>出仕，全在知县以上，无一人任教职</div>
-            <div class="js-note">进士相对集中于科举家族，形成一个特有的阶层</div>
+            <div class="js-k">会试 · 地域</div>
+            <div class="js-big">会试在北京 · 分省取中</div>
+            <div class="js-row"><span class="js-tag">1713</span>康熙五十二年前，各省无固定名额</div>
+            <div class="js-row"><span class="js-tag">江浙</span>举人基数大，取中进士最多</div>
+            <div class="js-note">文化水平之外，也有举人基数的“以量取胜”因素</div>
           </div>
           <div class="js-card">
             <div class="js-k">三鼎甲 · 翰林</div>
@@ -3764,11 +3768,11 @@
     },
 
     /* ============================================================
-       46 family_pyramid：科举家族金字塔（S07 增补）
-       六层：无功名族人→生员→五贡→举人→进士→鼎甲；自底向上描出 + 轮转高亮
+       46 keju_pyramid：科举功名金字塔（S07 v5，去掉家族视角）
+       六层：童生→生员→五贡→举人→进士→鼎甲；自底向上描出 + 轮转高亮
        props: head / foot
        ============================================================ */
-    family_pyramid(p_) {
+    keju_pyramid(p_) {
       const CX = 600, Y0 = 56, Y1 = 560, H0 = 84, HW0 = 386;
       const hw = y => H0 + (y - Y0) / (Y1 - Y0) * HW0;
       const LV = [
@@ -3777,7 +3781,7 @@
         { t: '举人', s: '乡试中式', y1: 224, y2: 308, cls: 'jp-c' },
         { t: '五贡', s: '恩 · 拔 · 副 · 岁 · 优', y1: 308, y2: 392, cls: 'jp-d' },
         { t: '生员', s: '秀才 · 最低一层', y1: 392, y2: 476, cls: 'jp-e' },
-        { t: '无功名族人', s: '业儒 · 广大族人', y1: 476, y2: 560, cls: 'jp-f' }
+        { t: '童生', s: '童试未中 · 未进学', y1: 476, y2: 560, cls: 'jp-f' }
       ];
       const layers = LV.map((v, i) => {
         const a = hw(v.y1), b = hw(v.y2);
@@ -3790,9 +3794,9 @@
         </g>`;
       }).join('');
       const CARDS = [
-        { y: 78, k: '一个家族的样本', t: '云南昆明 · 倪惟诚家族', l1: '五代 11 名进士（乾隆至光绪六朝）', l2: '出仕率 100%，全在知县以上' },
-        { y: 268, k: '五贡也是一层', t: '《清代硃卷集成》五贡朱卷 1549 份', l1: '许多家族的最高科名，就是贡生', l2: '五贡不必经乡会试即可就职、就教' },
-        { y: 458, k: '大多数家族', t: '并非都能爬到塔顶', l1: '科举家族的金字塔依次递减', l2: '往往停在中下层：生员、五贡' }
+        { y: 78, k: '五贡也是一层', t: '五贡是正途，也是一条侧梯', l1: '岁、恩、拔、副、优，从生员里选', l2: '五贡不必经乡会试，也可就职、就教' },
+        { y: 268, k: '多数人停在中下层', t: '并非人人都能考到塔顶', l1: '越往上，名额越少，竞争越烈', l2: '生员、五贡，是多数读书人的功名' },
+        { y: 458, k: '越往上，人越少', t: '名额一层比一层少', l1: '举人每科约 1290 名，进士更少', l2: '三鼎甲 112 科合计不过 300 多人' }
       ];
       const cards = CARDS.map((c, i) => `<g class="jp-card" data-i="${i}">
           <rect class="jp-cbg" x="1100" y="${c.y}" width="470" height="158" rx="16"/>
@@ -3839,6 +3843,103 @@
             g.setAttribute('transform', `translate(${((1 - pr) * 26).toFixed(1)} 0)`);
           });
           foot.style.opacity = eo(l, 2.75, .75).toFixed(3);
+        }
+      };
+    },
+
+    /* ============================================================
+       47 school_system：生员在哪注册、如何选拔；县学与太学的关系（S07 v5）
+       左：地方府/州/县学（生员名籍、岁科两试）；中：五贡考选→贡生；右：国子监（太学）
+       底：重点辨析 贡生 ≠ 贡士
+       props: head / foot
+       ============================================================ */
+    school_system(p_) {
+      const CH = ['岁贡', '恩贡', '拔贡', '副贡', '优贡'];
+      const el = mk('div', 'kj-wrap sc', `
+        <div class="kj-head">${p_.head || ''}</div>
+        <svg class="kj-svg" viewBox="0 0 1600 604">
+          <g class="sc-left">
+            <rect class="sc-bg" x="24" y="54" width="474" height="330" rx="18"/>
+            <rect class="sc-bar" x="24" y="54" width="8" height="330" rx="4"/>
+            <text class="sc-k" x="56" y="102">注册 · 管理</text>
+            <text class="sc-t" x="56" y="152">地方学：府学 · 州学 · 县学</text>
+            <text class="sc-s" x="56" y="194">生员名籍挂在各学，归学官管理</text>
+            <g class="sc-chips">
+              ${['廪膳生', '增广生', '附学生'].map((c, i) => `<g class="sc-chip" data-i="${i}">
+                <rect x="${56 + i * 142}" y="218" width="128" height="42" rx="21"/>
+                <text x="${56 + i * 142 + 64}" y="246" text-anchor="middle">${c}</text></g>`).join('')}
+            </g>
+            <text class="sc-s" x="56" y="302">在学读书，应岁试、科试</text>
+            <text class="sc-s" x="56" y="338">学政按等第考核，择优选拔</text>
+          </g>
+          <path class="sc-arr" pathLength="1" d="M506 220 H600"/>
+          <path class="sc-head" d="M600 208 L618 220 L600 232 Z"/>
+          <g class="sc-mid">
+            <rect class="sc-mbg" x="624" y="70" width="310" height="300" rx="18"/>
+            <text class="sc-k" x="650" y="108" text-anchor="middle" style="text-anchor:middle">选贡 · 五贡</text>
+            ${CH.map((c, i) => `<g class="sc-g" data-i="${i}">
+              <rect x="${648 + i * 56}" y="132" width="48" height="58" rx="10"/>
+              <text x="${672 + i * 56}" y="170" text-anchor="middle">${c[0]}</text></g>`).join('')}
+            <text class="sc-mt" x="779" y="252" text-anchor="middle">选中者称「贡生」</text>
+            <text class="sc-s" x="779" y="292" text-anchor="middle">由学政考选 / 按年资挨序</text>
+            <text class="sc-red" x="779" y="338" text-anchor="middle">贡生 = 生员出身</text>
+          </g>
+          <path class="sc-arr2" pathLength="1" d="M940 220 H1034"/>
+          <path class="sc-head2" d="M1034 208 L1052 220 L1034 232 Z"/>
+          <g class="sc-right">
+            <rect class="sc-bg" x="1060" y="54" width="516" height="330" rx="18"/>
+            <rect class="sc-bar2" x="1060" y="54" width="8" height="330" rx="4"/>
+            <text class="sc-k" x="1092" y="102">出路 · 入监</text>
+            <text class="sc-t" x="1092" y="152">国子监，也就是太学</text>
+            <text class="sc-s" x="1092" y="194">朝廷最高学府，也是候选用人的储才处</text>
+            <g class="sc-out">
+              <rect x="1092" y="218" width="452" height="52" rx="12"/>
+              <text x="1114" y="252">入监读书：成为太学生 · 贡监</text>
+              <rect x="1092" y="282" width="452" height="52" rx="12"/>
+              <text x="1114" y="316">就职任教：教谕、训导等地方教职</text>
+            </g>
+          </g>
+          <g class="sc-warn">
+            <rect class="sc-wbg" x="24" y="430" width="1552" height="146" rx="18"/>
+            <rect class="sc-wtag" x="48" y="456" width="92" height="40" rx="20"/>
+            <text class="sc-wtagt" x="94" y="484" text-anchor="middle">辨析</text>
+            <text class="sc-wbig" x="164" y="512">贡生 ≠ 贡士</text>
+            <line x1="610" y1="458" x2="610" y2="550" stroke="rgba(27,26,23,.16)" stroke-width="2"/>
+            <text class="sc-wl" x="648" y="486">贡生</text>
+            <text class="sc-ws" x="744" y="486">生员里选出来，入国子监（五贡）</text>
+            <text class="sc-wl2" x="648" y="536">贡士</text>
+            <text class="sc-ws" x="744" y="536">会试中式，殿试之前的称呼</text>
+          </g>
+        </svg>
+        <div class="kj-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.kj-head'), foot = q('.kj-foot');
+      const left = q('.sc-left'), right = q('.sc-right'), mid = q('.sc-mid');
+      const arr = q('.sc-arr'), arr2 = q('.sc-arr2'), h1 = q('.sc-head'), h2 = q('.sc-head2');
+      const chips = qa('.sc-chip'), gs = qa('.sc-g'), outs = qa('.sc-out'), warn = q('.sc-warn');
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          rise(left, eo(l, .18, .55), 22);
+          chips.forEach((g, i) => {
+            const pr = eo(l, .35 + i * .12, .4);
+            g.style.opacity = pr.toFixed(3);
+            g.setAttribute('transform', `translate(0 ${((1 - pr) * 10).toFixed(1)})`);
+          });
+          arr.style.strokeDashoffset = (1 - ei(l, .85, .55)).toFixed(3);
+          h1.style.opacity = ei(l, 1.28, .25).toFixed(3);
+          rise(mid, eo(l, 1.05, .5), 18);
+          gs.forEach((g, i) => {
+            const pr = eo(l, 1.25 + i * .1, .36);
+            g.style.opacity = pr.toFixed(3);
+            g.setAttribute('transform', `translate(0 ${((1 - pr) * 10).toFixed(1)})`);
+          });
+          arr2.style.strokeDashoffset = (1 - ei(l, 1.75, .55)).toFixed(3);
+          h2.style.opacity = ei(l, 2.18, .25).toFixed(3);
+          rise(right, eo(l, 1.95, .55), 18);
+          outs.forEach((g, i) => rise(g, eo(l, 2.25 + i * .14, .45), 12));
+          rise(warn, eo(l, 2.55, .6), 22);
+          foot.style.opacity = eo(l, 3.0, .75).toFixed(3);
         }
       };
     },

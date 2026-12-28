@@ -1519,6 +1519,10 @@ body.portrait .cite-bar{bottom:94px;font-size:22px;}
   border-radius:18px;padding:24px 26px 22px;min-height:436px;opacity:0;
   box-shadow:0 12px 30px rgba(27,26,23,.07);}
 .jr-c2{border-color:rgba(169,50,38,.5);}
+.jr-zuo{position:absolute;right:22px;top:18px;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transform-origin:center top;}
+.jr-zuo img{width:94px;height:100px;object-fit:cover;border-radius:8px;border:2px solid rgba(18,58,90,.25);box-shadow:0 6px 16px rgba(18,58,90,.16);filter:sepia(.16) contrast(1.03);}
+.jr-zuo span{font-family:var(--sans);font-size:13.5px;line-height:1.34;font-weight:700;color:#2E5C7E;text-align:center;}
+.jr-c3 .jr-k{padding-right:112px;} .jr-c3 .jr-line{padding-right:112px;}
 .jr-k{font-family:var(--sans);font-size:19px;font-weight:700;letter-spacing:.14em;color:var(--red);}
 .jr-big{display:flex;align-items:baseline;gap:12px;margin-top:18px;}
 .jr-big b{font-family:var(--serif);font-size:84px;line-height:1;color:#A93226;letter-spacing:.01em;}
@@ -1598,6 +1602,36 @@ body.portrait .cite-bar{bottom:94px;font-size:22px;}
 .jp-ck{font-family:var(--sans);font-size:16px;font-weight:700;letter-spacing:.14em;fill:#A93226;}
 .jp-ct{font-family:var(--serif);font-size:25px;font-weight:700;fill:#123A5A;}
 .jp-cl{font-family:var(--sans);font-size:17.5px;fill:#2E5C7E;}
+
+/* school_system：地方学 → 五贡 → 国子监（太学），贡生≠贡士 */
+.sc-bg,.sc-mbg{fill:rgba(250,253,255,.95);stroke:rgba(18,58,90,.18);stroke-width:2.2;}
+.sc-left,.sc-right,.sc-mid,.sc-warn{opacity:0;}
+.sc-bar{fill:#2E8BF0;} .sc-bar2{fill:#148F86;} .sc-mbg{fill:rgba(234,246,253,.92);}
+.sc-k{font-family:var(--sans);font-size:17px;font-weight:700;letter-spacing:.16em;fill:#2E8BF0;}
+.sc-left .sc-k{fill:#2E8BF0;} .sc-mid .sc-k{fill:#148F86;} .sc-right .sc-k{fill:#148F86;}
+.sc-t{font-family:var(--serif);font-size:30px;font-weight:700;fill:#123A5A;}
+.sc-s{font-family:var(--sans);font-size:20px;fill:#2E5C7E;}
+.sc-chip{opacity:0;} .sc-chip rect{fill:#EAF6FA;stroke:rgba(20,143,134,.42);stroke-width:1.8;}
+.sc-chip text{font-family:var(--sans);font-size:19px;font-weight:700;fill:#0F6B64;text-anchor:middle;}
+.sc-arr,.sc-arr2{fill:none;stroke:#4B8CC9;stroke-width:3.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;}
+.sc-arr2{stroke:#148F86;}
+.sc-head{fill:#4B8CC9;opacity:0;} .sc-head2{fill:#148F86;opacity:0;}
+.sc-g{opacity:0;} .sc-g rect{fill:#FFFFFF;stroke:#6FA9D8;stroke-width:2;}
+.sc-g text{font-family:var(--serif);font-size:27px;font-weight:700;fill:#123A5A;text-anchor:middle;}
+.sc-mt{font-family:var(--serif);font-size:24px;font-weight:700;fill:#123A5A;text-anchor:middle;}
+.sc-mid .sc-s{font-size:18px;text-anchor:middle;}
+.sc-red{font-family:var(--sans);font-size:20px;font-weight:700;fill:#B45309;text-anchor:middle;}
+.sc-out rect{fill:#EAF6FA;stroke:rgba(20,143,134,.40);stroke-width:1.8;}
+.sc-out text{font-family:var(--sans);font-size:22px;font-weight:600;fill:#0F4E4A;}
+.sc-wbg{fill:#FFF6EC;stroke:#E59B52;stroke-width:2.4;}
+.sc-wtag{fill:#C2410C;}
+.sc-wtagt{font-family:var(--sans);font-size:20px;font-weight:700;fill:#FFFFFF;text-anchor:middle;}
+.sc-wbig{font-family:var(--serif);font-size:42px;font-weight:800;fill:#B91C1C;}
+.sc-wl{font-family:var(--serif);font-size:25px;font-weight:700;fill:#1F4E79;}
+.sc-wl2{font-family:var(--serif);font-size:25px;font-weight:700;fill:#B45309;}
+.sc-ws{font-family:var(--sans);font-size:21px;fill:#374151;}
+body.theme-tech .sc-bg,body.theme-tech .sc-mbg{fill:rgba(250,253,255,.94);stroke:rgba(18,58,90,.17);}
+body.theme-tech .sc-t{fill:var(--ink);} body.theme-tech .sc-s{fill:var(--ink-2);}
 
 /* ============================================================
    41 tech：淡蓝科技风主题（S07 科举期改版）
