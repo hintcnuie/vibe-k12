@@ -410,6 +410,17 @@ TEMPLATE_ANIMATIONS: dict[str, dict[str, Any]] = {
         ],
         "implementation": "templates/scenes.js bookforge(): T0=.7, STEP=.56, N=6；raw=(l-T0)/STEP；rail strokeDashoffset=1-raw/N；cards active scale(1.04)/done；checks strokeDashoffset；icos[3] line y1/y2 随 sin(l*9)；icos[4] rotate((l-T0-3*STEP)*190)。",
     },
+    "shengyuan": {
+        "name": "生员：科举最低一层（S07 第一期）",
+        "key": True,
+        "design": [
+            "左侧四层小阶梯自下而上落位：生员（红框高亮、呼吸描边）→ 举人 → 贡士 → 进士，上方三层压暗为背景",
+            "阶梯中轴一条路径从生员描边向上生长，光点持续上移，箭头落位强调“从生员往上考”",
+            "右侧定义卡落位（生员 = 秀才 · 童试录取 · 府州县学），三条分支分别描边接到廪膳生 / 增广生 / 附学生三张卡",
+            "三张卡错峰翻入后按 1.35s 轮转高亮；附学生卡标注“初入学”，廪膳生卡标注“食廪”",
+        ],
+        "implementation": "templates/scenes.js shengyuan(): base eo(.10)；ups eo(.30+(2-i)*.18)；spine ei(.55,1.0) + spark getPointAtLength(frac((l-.55)/2.4))；branches ei(1.15+i*.18)；cards eo(1.55+i*.36)；hi 轮转 rawAct=floor((l-4.1)/1.35)%3。",
+    },
     "exam_ladder": {
         "name": "科举阶梯三态（S07 第一期）",
         "key": True,
@@ -505,8 +516,9 @@ SERIES_ANIMATION_RULES: dict[str, list[str]] = {
         "凡画面出现古文、史料统计、制度条文，场景顶层必须带 `cite`，由播放器在字幕上方常驻来源条。",
         "古文引文必须逐字核对原文：科甲定义出光绪《大清会典》卷一〇五；正途/天花板出《清史稿·选举志五·任官之法》（原文续“惟旗员不拘此例”，口播要补“旗员除外”）。",
         "成片最后一屏必须是独立 `references` 资料来源屏，列全古籍与论文，停留 5 秒以上，不能淡出跳过。",
-        "科举制度与五贡必须使用层级/组成图（exam_ladder / wugong_hub / zheng_tu），五贡另配独立直观动画图与细目表，不能退化成纯静态表格。",
-        "生僻字与多音字走 say：婺源→务源、荫生→印生、佐贰→佐二、廪生→凛生；屏幕与字幕保留原文。",
+        "科举制度与五贡必须使用层级/组成图（shengyuan / exam_ladder / wugong_hub / zheng_tu），五贡另配独立直观动画图与细目表，不能退化成纯静态表格。",
+        "生员必须作为科举最低一层出现：shengyuan 独立屏展示廪膳生 / 增广生 / 附学生，exam_ladder 首块标题为生员并标“最低一层”。",
+        "生僻字与多音字走 say：婺源→务源、荫生→印生、佐贰→佐二、廪生→凛生、廪膳生→凛膳生；屏幕与字幕保留原文。",
     ],
     "english": [
         "课本页镜头跟随：每句从上一句中心线移到当前句中心，0.55s 内到位后保持稳定，不做持续抖动或反复缩放。",

@@ -1426,3 +1426,36 @@ body.portrait .cite-bar{bottom:94px;font-size:22px;}
 .zt-block-base{fill:none;stroke:rgba(169,50,38,.30);stroke-width:3;stroke-dasharray:6 7;stroke-linecap:round;}
 .zt-block-on{fill:none;stroke:#A93226;stroke-width:3.4;stroke-linecap:round;
   stroke-dasharray:1;stroke-dashoffset:1;}
+
+/* ---------- 40 shengyuan：生员——科举的最低一层（S07 第 1 期） ---------- */
+.sy-lad-bg{fill:#FFFDF8;stroke:rgba(27,26,23,.16);stroke-width:2.2;}
+.sy-lad-on{fill:rgba(169,50,38,.07);stroke:#A93226;stroke-width:3.2;opacity:0;}
+.sy-lad-t{font-family:var(--serif);font-size:22px;font-weight:700;fill:var(--ink);letter-spacing:.06em;}
+.sy-lad-s{font-family:var(--sans);font-size:14px;fill:var(--mute);letter-spacing:.04em;}
+.sy-lad-k{font-family:var(--sans);font-size:16px;font-weight:700;fill:var(--mute);letter-spacing:.16em;}
+.sy-lad-base-t{font-family:var(--serif);font-size:42px;font-weight:700;fill:#A93226;letter-spacing:.08em;}
+.sy-lad-base-s{font-family:var(--serif);font-size:24px;font-weight:700;fill:var(--ink-2);letter-spacing:.06em;}
+.sy-lad-base-m{font-family:var(--sans);font-size:15.5px;fill:var(--ink-2);letter-spacing:.02em;}
+.sy-lad-tag{font-family:var(--sans);font-size:14.5px;font-weight:700;fill:#A93226;letter-spacing:.08em;}
+.sy-spine{fill:none;stroke:rgba(46,107,99,.30);stroke-width:2.4;stroke-dasharray:5 6;stroke-linecap:round;}
+.sy-spine-on{fill:none;stroke:#2E6B63;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;}
+.sy-arrow{fill:#2E6B63;opacity:0;}
+.sy-spark{fill:#A93226;}
+.sy-def{fill:rgba(255,253,248,.96);stroke:#A93226;stroke-width:2.6;}
+.sy-def-k{font-family:var(--sans);font-size:16.5px;font-weight:700;fill:var(--red);letter-spacing:.14em;}
+.sy-def-t{font-family:var(--serif);font-size:42px;font-weight:700;fill:var(--ink);letter-spacing:.04em;}
+.sy-def-s{font-family:var(--sans);font-size:19px;fill:var(--ink-2);letter-spacing:.01em;}
+.sy-def-tag{fill:#A93226;}
+.sy-def-tagt{font-family:var(--sans);font-size:16.5px;font-weight:700;fill:#FFF7EC;letter-spacing:.08em;}
+.sy-branch-base{fill:none;stroke:rgba(27,26,23,.12);stroke-width:2;stroke-dasharray:5 7;}
+.sy-branch{fill:none;stroke:rgba(46,107,99,.75);stroke-width:3.2;stroke-linecap:round;
+  stroke-dasharray:1;stroke-dashoffset:1;}
+.sy-card-bg{fill:#FFFDF8;stroke:rgba(27,26,23,.17);stroke-width:2.4;}
+.sy-card-hi{fill:none;stroke:#A93226;stroke-width:3.2;opacity:0;}
+.sy-seal{fill:#A93226;}
+.sy-seal-t{font-family:var(--serif);font-size:23px;font-weight:700;fill:#FFF7EC;}
+.sy-name{font-family:var(--serif);font-size:31px;font-weight:700;fill:var(--ink);letter-spacing:.04em;}
+.sy-l1{font-family:var(--sans);font-size:19px;font-weight:600;fill:var(--ink-2);}
+.sy-l2{font-family:var(--sans);font-size:16px;fill:var(--mute);}
+.sy-chip{fill:rgba(169,50,38,.06);stroke:rgba(169,50,38,.35);stroke-width:1.6;}
+.sy-chip-t{font-family:var(--sans);font-size:14.5px;font-weight:700;fill:#A93226;letter-spacing:.06em;}

@@ -2832,11 +2832,142 @@
        SVG 原生动画：阶梯逐级升起 + 科甲双阶描红呼吸 + 公式卡翻入 +
        生员侧梯沿底边描边生长；全部由 local 纯函数驱动
        ============================================================ */
+    /* ============================================================
+       33b/40 生员：科举的最低一层（S07 第 1 期）
+       左侧四层小阶梯（生员高亮为底），右侧定义卡 + 廪膳/增广/附学生三类
+       SVG 原生动画：阶梯自下而上落位 + 上升路径描边/光点 + 分支描边 + 卡片轮转高亮
+       props: head / foot
+       ============================================================ */
+    shengyuan(p_) {
+      const UP = [
+        { x: 150, y: 92, w: 130, h: 46, label: '进士' },
+        { x: 120, y: 150, w: 190, h: 46, label: '贡士' },
+        { x: 90, y: 208, w: 250, h: 46, label: '举人' }
+      ];
+      const TYPES = [
+        { seal: '廪', name: '廪膳生', chip: '食廪', l1: '食廪米，享廪饩', l2: '廪、增均有定额，岁科两试优等者补入' },
+        { seal: '增', name: '增广生', chip: '增额', l1: '在廪膳生之外增广', l2: '同样有定额，按岁科两试等第补充' },
+        { seal: '附', name: '附学生', chip: '初入学', l1: '初入学者，称附学生', l2: '附于廪膳生、增广生之后' }
+      ];
+      const BR = [
+        'M990 194 V250 H608 V330',
+        'M990 250 V330',
+        'M990 250 H1372 V330'
+      ];
+      const el = mk('div', 'kj-wrap', `
+        <div class="kj-head">${p_.head || ''}</div>
+        <svg class="kj-svg" viewBox="0 0 1600 604">
+          <path class="sy-spine" d="M215 278 V96"/>
+          <path class="sy-spine-on" d="M215 278 V96" pathLength="1"/>
+          <polygon class="sy-arrow" points="215,78 208,92 222,92"/>
+          <circle class="sy-spark" cx="215" cy="278" r="5.4"/>
+          <text class="sy-lad-k" x="215" y="62" text-anchor="middle">科举四层 · 生员是最低一层</text>
+          ${UP.map((s, i) => `
+            <g class="sy-lad-u" data-i="${i}">
+              <rect class="sy-lad-bg" x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="12"/>
+              <text class="sy-lad-t" x="215" y="${s.y + 30}" text-anchor="middle">${s.label}</text>
+            </g>`).join('')}
+          <g class="sy-lad-base">
+            <rect class="sy-lad-bg" x="52" y="278" width="326" height="142" rx="18"/>
+            <rect class="sy-lad-on" x="54" y="280" width="322" height="138" rx="16"/>
+            <text class="sy-lad-tag" x="356" y="304" text-anchor="end">最低一层</text>
+            <text class="sy-lad-base-t" x="82" y="352">生员</text>
+            <text class="sy-lad-base-s" x="184" y="348">秀才</text>
+            <text class="sy-lad-base-m" x="82" y="382">童试录取 · 入府、州、县学</text>
+            <text class="sy-lad-base-m" x="82" y="408">不是官，却是功名起点</text>
+          </g>
+          <g class="sy-def-g">
+            <rect class="sy-def" x="430" y="58" width="1120" height="136" rx="18"/>
+            <text class="sy-def-k" x="464" y="98">科举最低一层功名</text>
+            <text class="sy-def-t" x="464" y="154">生员 = 秀才</text>
+            <line class="xl-rule" x1="742" y1="84" x2="742" y2="168"/>
+            <text class="sy-def-s" x="772" y="110">童试录取 · 进入府、州、县学读书</text>
+            <text class="sy-def-s" x="772" y="148">不是官，却是继续应考的起点</text>
+            <rect class="sy-def-tag" x="1396" y="80" width="122" height="38" rx="19"/>
+            <text class="sy-def-tagt" x="1457" y="105" text-anchor="middle">最低一层</text>
+          </g>
+          ${BR.map(d => `<path class="sy-branch-base" d="${d}"/>`).join('')}
+          ${BR.map(d => `<path class="sy-branch" d="${d}" pathLength="1"/>`).join('')}
+          ${TYPES.map((s, i) => {
+            const x = 430 + i * 382, y = 330, w = 356, h = 190;
+            return `
+            <g class="sy-card" data-i="${i}">
+              <rect class="sy-card-bg" x="${x}" y="${y}" width="${w}" height="${h}" rx="16"/>
+              <rect class="sy-card-hi" x="${x + 2}" y="${y + 2}" width="${w - 4}" height="${h - 4}" rx="14"/>
+              <circle class="sy-seal" cx="${x + 48}" cy="${y + 46}" r="24"/>
+              <text class="sy-seal-t" x="${x + 48}" y="${y + 55}" text-anchor="middle">${s.seal}</text>
+              <text class="sy-name" x="${x + 86}" y="${y + 57}">${s.name}</text>
+              <rect class="sy-chip" x="${x + w - 108}" y="${y + 22}" width="86" height="30" rx="15"/>
+              <text class="sy-chip-t" x="${x + w - 65}" y="${y + 42}" text-anchor="middle">${s.chip}</text>
+              <line class="xl-rule" x1="${x + 28}" y1="${y + 84}" x2="${x + w - 28}" y2="${y + 84}"/>
+              <text class="sy-l1" x="${x + 28}" y="${y + 120}">${s.l1}</text>
+              <text class="sy-l2" x="${x + 28}" y="${y + 156}">${s.l2}</text>
+            </g>`;
+          }).join('')}
+        </svg>
+        <div class="kj-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.kj-head'), foot = q('.kj-foot');
+      const ups = qa('.sy-lad-u');
+      const baseLad = q('.sy-lad-base'), baseHi = q('.sy-lad-on');
+      const spineOn = q('.sy-spine-on'), arrow = q('.sy-arrow'), spark = q('.sy-spark');
+      const spineLen = spineOn.getTotalLength();
+      const defG = q('.sy-def-g');
+      const branches = qa('.sy-branch');
+      const cards = qa('.sy-card'), his = qa('.sy-card-hi');
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          const sp = ei(l, .55, 1.0);
+          spineOn.style.strokeDashoffset = (1 - sp).toFixed(3);
+          arrow.style.opacity = eo(l, 1.45, .3).toFixed(3);
+          const sf = ((l - .55) / 2.4) % 1;
+          const sOn = l >= .55 && sf >= 0;
+          spark.style.opacity = sOn ? (.55 + .45 * Math.sin(l * 5.2)).toFixed(3) : '0';
+          if (sOn) {
+            const pt = spineOn.getPointAtLength(spineLen * Math.max(0, Math.min(1, sf)));
+            spark.setAttribute('cx', pt.x.toFixed(1));
+            spark.setAttribute('cy', pt.y.toFixed(1));
+          }
+          ups.forEach((g, i) => {
+            const pr = eo(l, .30 + (2 - i) * .18, .55);
+            g.style.opacity = (pr * .66).toFixed(3);
+            g.setAttribute('transform', `translate(0 ${((1 - pr) * 18).toFixed(1)})`);
+          });
+          const bp = eo(l, .10, .55);
+          baseLad.style.opacity = bp.toFixed(3);
+          baseLad.setAttribute('transform', `translate(0 ${((1 - bp) * 22).toFixed(1)})`);
+          const hp = eo(l, .95, .6);
+          baseHi.style.opacity = (hp * (.58 + .42 * Math.sin(l * 3.2))).toFixed(3);
+          const dp = eo(l, .35, .6);
+          defG.style.opacity = dp.toFixed(3);
+          defG.setAttribute('transform', `translate(0 ${((1 - dp) * 16).toFixed(1)})`);
+          branches.forEach((p, i) => {
+            const pr = ei(l, 1.15 + i * .18, .55);
+            p.style.strokeDashoffset = (1 - pr).toFixed(3);
+            p.style.opacity = (.15 + .85 * pr).toFixed(3);
+          });
+          const rawAct = l >= 4.1 ? Math.floor((l - 4.1) / 1.35) % 3 : -1;
+          cards.forEach((g, i) => {
+            const x = 430 + i * 382, y = 330, w = 356, h = 190;
+            const cx = x + w / 2, cy = y + h / 2;
+            const pr = eo(l, 1.55 + i * .36, .55);
+            const act = i === rawAct;
+            g.style.opacity = pr.toFixed(3);
+            const sc = .90 + .10 * pr + (act ? .028 + .008 * Math.sin(l * 4.0) : 0);
+            g.setAttribute('transform', `translate(${cx} ${cy}) scale(${sc.toFixed(4)}) translate(${-cx} ${-cy})`);
+            his[i].style.opacity = act ? (.72 + .28 * Math.sin(l * 4.0)).toFixed(3) : '0';
+          });
+          foot.style.opacity = eo(l, 3.3, .8).toFixed(3);
+        }
+      };
+    },
+
     exam_ladder(p_) {
       const focus = p_.focus || 'all';
       const ST = [
-        { x: 30, y: 420, w: 248, h: 140, no: '01', exam: '童试', title: '生员 · 秀才',
-          lines: ['县试 · 府试 · 院试', '廪生 · 增生 · 附生'], c: '#2E6B63' },
+        { x: 30, y: 420, w: 248, h: 140, no: '01', exam: '童试', title: '生员',
+          lines: ['最低一层 · 俗称秀才', '廪生 · 增生 · 附生'], c: '#2E6B63' },
         { x: 292, y: 335, w: 248, h: 225, no: '02', exam: '乡试', title: '举人',
           lines: ['三年一科 · 秋闱', '子、午、卯、酉年', '第一名称解元'], c: '#2E6B63' },
         { x: 554, y: 245, w: 248, h: 315, no: '03', exam: '会试', title: '贡士',

@@ -37,13 +37,13 @@ META = {
     "dialogue_note": (
         "本期是 **S07 科举与制度** 第 1 期，面向中学生/大学生的知识向单人口播。"
         "配音改用 IndexTTS Gateway（`engine: index`，音色 `adult_male_narrator`，`speed 1.04`），不再使用 Edge TTS。\n\n"
-        "全片 19 屏 / 48 句，约 5 分钟；逐屏旁白、画面要点、来源栏与考据说明见 `docs/keju-wugong-transcript.md`。\n\n"
+        "全片 20 屏 / 52 句 1320 字，约 5 分钟；逐屏旁白、画面要点、来源栏与考据说明见 `docs/keju-wugong-transcript.md`。\n\n"
         "硬要求：\n\n"
-        "1. **古文必带来源栏**：凡画面出现古文/引文（第 9、10、15、16、17 屏），场景带 `cite`，播放器在画面下方字幕上方常驻来源条。\n"
+        "1. **古文必带来源栏**：凡画面出现古文/引文（第 10、11、16、17、18 屏），场景带 `cite`，播放器在画面下方字幕上方常驻来源条。\n"
         "2. **片尾资料来源屏**：最后一屏为独立 `references` 模板，两栏十项古籍与论文，停留 5 秒以上。\n"
-        "3. **层级图**：`exam_ladder`（科举阶梯三态）+ `zheng_tu`（正途/异途分流与天花板）。\n"
+        "3. **层级图**：`shengyuan`（生员＝最低一层，廪膳/增广/附学生三类）+ `exam_ladder`（科举阶梯三态）+ `zheng_tu`（正途/异途分流与天花板）。\n"
         "4. **五贡独立图**：`wugong_hub` 组成图 + `wugong_table` 细目表，均为 SVG 原生动画。\n"
-        "5. **考据**：科甲引文出光绪《大清会典》卷一〇五（不归《清史稿》）；正途/天花板引文出《清史稿·选举志五·任官之法》，口播补出“旗员除外”。"
+        "5. **考据**：生员色目（廪膳、增广、附学生）出《清史稿·选举志一》；科甲引文出光绪《大清会典》卷一〇五（不归《清史稿》）；正途/天花板引文出《清史稿·选举志五·任官之法》，口播补出“旗员除外”。"
     ),
 }
 
@@ -157,11 +157,29 @@ scenes = [
     },
     # 07
     {
+        "name": "生员：科举的最低一层", "template": "shengyuan", "pad": 1.5,
+        "lines": [
+            L("科举的最低一层，是生员，民间俗称秀才。"),
+            L("读书人通过童试，进入府、州、县学读书，就取得生员资格。",
+              say="读书人通过童试，进入府州县学读书，就取得生员资格。"),
+            L("生员分为廪膳生、增广生、附学生三种。",
+              say="生员分为凛膳生、增广生、附学生三种。"),
+            L("五贡从生员里选，举人、贡士、进士，也都从这一层往上考。"),
+        ],
+        "props": {
+            "head": "生员：科举的最低一层",
+            "foot": "童试录取 → 入府、州、县学 → 俗称秀才；生员不是官，却是科举的起点层",
+        },
+        "cite": "《清史稿·选举志一》· 识典古籍「选举志一」",
+    },
+    # 08
+    {
         "name": "科举阶梯（上）：童试到举人", "template": "exam_ladder", "pad": 1.3,
         "lines": [
             L("先看科举的台阶。"),
             L("读书人先参加童试，包括县试、府试、院试。"),
-            L("考中者叫生员，俗称秀才；生员里还有廪生、增生、附生。", say="考中者叫生员，俗称秀才；生员里还有凛生、增生、附生。"),
+            L("考中者叫生员，也就是秀才；生员是科举的最低一层，分为廪生、增生、附生。",
+              say="考中者叫生员，也就是秀才；生员是科举的最低一层，分为凛生、增生、附生。"),
             L("有了生员资格，才能继续参加乡试，考中就是举人。"),
         ],
         "props": {
@@ -384,7 +402,7 @@ d = {"meta": META, "voices": VOICES, "scenes": scenes}
 def validate():
     errs = []
     ok_tpl = {"cover", "statement", "compare", "figure", "quote",
-              "exam_ladder", "wugong_hub", "wugong_table", "zheng_tu",
+              "shengyuan", "exam_ladder", "wugong_hub", "wugong_table", "zheng_tu",
               "record_board", "references"}
     for i, sc in enumerate(scenes, 1):
         tpl = sc["template"]
@@ -398,7 +416,7 @@ def validate():
             if len(ln["text"]) > 60:
                 errs.append(f"{i:02d}-{j} 句子过长({len(ln['text'])})：{ln['text']}")
         # 古文/引文场景必须有来源栏
-        if tpl in ("quote", "exam_ladder", "wugong_hub", "wugong_table", "zheng_tu",
+        if tpl in ("quote", "shengyuan", "exam_ladder", "wugong_hub", "wugong_table", "zheng_tu",
                    "record_board") and not sc.get("cite"):
             errs.append(f"{i:02d} {tpl} 缺少 cite")
     if scenes[-1]["template"] != "references":
