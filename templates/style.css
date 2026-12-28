@@ -1459,3 +1459,128 @@ body.portrait .cite-bar{bottom:94px;font-size:22px;}
 .sy-l2{font-family:var(--sans);font-size:16px;fill:var(--mute);}
 .sy-chip{fill:rgba(169,50,38,.06);stroke:rgba(169,50,38,.35);stroke-width:1.6;}
 .sy-chip-t{font-family:var(--sans);font-size:14.5px;font-weight:700;fill:#A93226;letter-spacing:.06em;}
+
+/* ============================================================
+   41 tech：淡蓝科技风主题（S07 科举期改版）
+   —— 底色沿用二十四节气系列的淡蓝天空；横向彩线点缀
+   ============================================================ */
+body.theme-tech{
+  --paper:#EDF7FF;
+  --paper-2:#DFF0FF;
+  --ink:#123A5A;
+  --ink-2:#2E5C7E;
+  --mute:#6689A6;
+  --red:#C0392B;
+  --teal:#148F86;
+  --blue:#2E8BF0;
+  --yellow:#E9A21C;
+  --line:rgba(18,58,90,.15);
+}
+body.theme-tech #stage{
+  background:
+    radial-gradient(280px 280px at 4% 2%, rgba(255,197,61,.48) 0%, rgba(255,197,61,0) 70%),
+    radial-gradient(360px 360px at 99% 12%, rgba(22,199,154,.34) 0%, rgba(22,199,154,0) 72%),
+    radial-gradient(380px 380px at -2% 98%, rgba(46,139,240,.28) 0%, rgba(46,139,240,0) 72%),
+    radial-gradient(320px 320px at 98% 96%, rgba(139,92,246,.20) 0%, rgba(139,92,246,0) 72%),
+    /* 点缀：不同颜色的横向线条（上、中、下错落） */
+    linear-gradient(90deg, rgba(46,139,240,0) 0%, rgba(46,139,240,.62) 30%, rgba(46,139,240,.62) 70%, rgba(46,139,240,0) 100%),
+    linear-gradient(90deg, rgba(233,162,28,0) 0%, rgba(233,162,28,.72) 35%, rgba(233,162,28,.72) 65%, rgba(233,162,28,0) 100%),
+    linear-gradient(90deg, rgba(20,143,134,0) 0%, rgba(20,143,134,.58) 32%, rgba(20,143,134,.58) 68%, rgba(20,143,134,0) 100%),
+    linear-gradient(90deg, rgba(192,57,43,0) 0%, rgba(192,57,43,.46) 35%, rgba(192,57,43,.46) 65%, rgba(192,57,43,0) 100%),
+    linear-gradient(90deg, rgba(124,92,224,0) 0%, rgba(124,92,224,.50) 32%, rgba(124,92,224,.50) 68%, rgba(124,92,224,0) 100%),
+    linear-gradient(90deg, rgba(46,139,240,0) 0%, rgba(46,139,240,.26) 18%, rgba(46,139,240,.26) 82%, rgba(46,139,240,0) 100%),
+    linear-gradient(90deg, rgba(20,143,134,0) 0%, rgba(20,143,134,.24) 18%, rgba(20,143,134,.24) 82%, rgba(20,143,134,0) 100%),
+    linear-gradient(90deg, rgba(233,162,28,0) 0%, rgba(233,162,28,.26) 18%, rgba(233,162,28,.26) 82%, rgba(233,162,28,0) 100%),
+    linear-gradient(180deg,#F5FBFF 0%,#E3F2FF 44%,#DBF4F0 100%);
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;
+  background-size:
+    280px 280px, 360px 360px, 380px 380px, 320px 320px,
+    52% 4px, 17% 3px, 41% 3px, 20% 3px, 24% 3px,
+    100% 2px, 100% 2px, 100% 2px,
+    100% 100%;
+  background-position:
+    0 0, 100% 0, 0 100%, 100% 100%,
+    4% 4.1%, 72% 12.5%, 50% 18%, 6% 76%, 72% 82%,
+    0 37%, 0 62%, 0 91%,
+    0 0;
+}
+body.theme-tech #stage::after{
+  background:
+    radial-gradient(rgba(18,58,90,.05) 1.6px, transparent 1.9px);
+  background-size:44px 44px;
+  mix-blend-mode:normal;
+  opacity:.55;
+}
+body.theme-tech .cite-bar{
+  background:rgba(248,252,255,.95);
+  border-color:rgba(18,58,90,.20);
+  box-shadow:0 6px 18px rgba(18,58,90,.12);
+}
+body.theme-tech .cite-tag{border-right-color:rgba(192,57,43,.34);}
+
+/* 长标题封面：允许两行、加粗层级 */
+.cv-title.cv-multi{line-height:1.18;letter-spacing:.04em;text-indent:0;}
+.cv-title .cv-em{color:var(--red);}
+.cv-title .cv-subline{display:inline-block;font-size:.80em;letter-spacing:.03em;}
+
+/* tech 主题下科举模板的冷白卡片与蓝调线条 */
+body.theme-tech .sy-def,
+body.theme-tech .sy-bg,
+body.theme-tech .xl-bg,
+body.theme-tech .xl-panel{fill:rgba(250,253,255,.94);}
+body.theme-tech .sy-def{border-color:var(--red);}
+body.theme-tech .sy-card-bg,
+body.theme-tech .sy-lad-bg,
+body.theme-tech .wg-bg,
+body.theme-tech .zt-bg,
+body.theme-tech .zt-card,
+body.theme-tech .rb-bg{fill:rgba(250,253,255,.94);stroke:rgba(18,58,90,.17);}
+body.theme-tech .sy-lad-on{fill:rgba(192,57,43,.075);stroke:var(--red);}
+body.theme-tech .sy-def{stroke:var(--red);}
+body.theme-tech .sy-def-tag,
+body.theme-tech .sy-seal,
+body.theme-tech .wg-seal,
+body.theme-tech .wg-hub{fill:var(--red);}
+body.theme-tech .sy-spine-on,
+body.theme-tech .sy-arrow,
+body.theme-tech .sy-branch,
+body.theme-tech .wg-path,
+body.theme-tech .rb-ico{stroke:var(--teal);}
+body.theme-tech .sy-arrow{fill:var(--teal);}
+body.theme-tech .sy-spine,
+body.theme-tech .sy-branch-base{stroke:rgba(20,143,134,.28);}
+body.theme-tech .sy-chip{fill:rgba(192,57,43,.06);stroke:rgba(192,57,43,.36);}
+body.theme-tech .wg-hub-t{fill:#FFFFFF;}
+body.theme-tech .wg-hub-s{fill:#E4F3FA;}
+body.theme-tech .wg-hi{stroke:var(--red);}
+body.theme-tech .wg-eg{fill:rgba(102,137,166,.08);stroke:rgba(102,137,166,.55);}
+body.theme-tech .wg-eg-t,
+body.theme-tech .wg-eg-s{fill:var(--ink-2);}
+body.theme-tech .wg-eg-x{fill:var(--red);}
+body.theme-tech .wt-grid{background:rgba(250,253,255,.92);border-color:rgba(18,58,90,.16);}
+body.theme-tech .wt-cell{border-bottom-color:rgba(18,58,90,.10);border-right-color:rgba(18,58,90,.07);}
+body.theme-tech .wt-h{background:rgba(18,58,90,.055);}
+body.theme-tech .wt-cell.on{background:rgba(192,57,43,.09);}
+body.theme-tech .zt-teal,
+body.theme-tech .zt-red{stroke-width:2.6;}
+body.theme-tech .zt-teal{stroke:var(--teal);}
+body.theme-tech .zt-red{stroke:var(--red);}
+body.theme-tech .zt-gray{stroke:rgba(102,137,166,.58);}
+body.theme-tech .zt-card-red{fill:#FFF7F5;stroke:rgba(192,57,43,.48);}
+body.theme-tech .zt-card-teal{fill:#F1FAF8;stroke:rgba(20,143,134,.45);}
+body.theme-tech .zt-badge{fill:var(--red);}
+body.theme-tech .zt-card-t,
+body.theme-tech .zt-title,
+body.theme-tech .ref-t{fill:var(--ink);}
+body.theme-tech .zt-quote{fill:var(--red);}
+body.theme-tech .xl-chip{fill:#EAF6FA;stroke:rgba(20,143,134,.42);}
+body.theme-tech .xl-chip-t{fill:var(--teal);}
+body.theme-tech .xl-tier{fill:rgba(192,57,43,.06);stroke:rgba(192,57,43,.22);}
+body.theme-tech .xl-tier-b{fill:var(--red);}
+body.theme-tech .rb-stele{fill:#DCE9F3;stroke:#365873;}
+body.theme-tech .rb-stele-in{fill:#EAF3FA;stroke:rgba(54,88,115,.35);}
+body.theme-tech .rb-stele-t{fill:#123A5A;}
+body.theme-tech .rb-stele-s{fill:#3E6584;}
+body.theme-tech .rb-row{fill:#4A7396;}
+body.theme-tech .rb-row-t{fill:#2E5C7E;}
+body.theme-tech .rf-item{border-bottom-color:rgba(18,58,90,.10);}

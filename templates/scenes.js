@@ -135,10 +135,11 @@
 
     /* 01 封面 */
     cover(p_) {
+      const multi = (p_.title || '').includes('<br>') ? ' cv-multi' : '';
       const el = mk('div', 'cover' + (p_.art ? ' has-art' : ''), `
         ${p_.art ? `<img class="cv-art" src="${p_.art}" alt="">` : ''}
         <div class="cv-kicker">${p_.kicker || ''}</div>
-        <div class="cv-title"${p_.size ? ` style="font-size:${p_.size}px"` : ''}>${p_.title || ''}</div>
+        <div class="cv-title${multi}"${p_.size ? ` style="font-size:${p_.size}px"` : ''}>${p_.title || ''}</div>
         <div class="cv-rule"></div>
         <div class="cv-sub">${p_.sub || ''}</div>
         <div class="cv-seal seal" style="width:74px;height:118px;">${p_.seal || ''}</div>
