@@ -1511,6 +1511,94 @@ body.portrait .cite-bar{bottom:94px;font-size:22px;}
 .wt-quote-t{font-family:var(--serif);font-size:23px;font-weight:600;fill:var(--ink);}
 .wt-quote-s{font-family:var(--sans);font-size:15.5px;fill:var(--mute);}
 
+/* ---------- 44 juren：举人（规模 / 身份 / 出路） ---------- */
+.kj-wrap.jr,.kj-wrap.js{padding-bottom:84px;}
+.kj-wrap.jr .kj-foot,.kj-wrap.js .kj-foot{margin-top:15px;}
+.jr-grid{display:grid;grid-template-columns:repeat(3,486px);gap:21px;width:1500px;margin-top:16px;}
+.jr-card{position:relative;background:rgba(255,253,248,.95);border:2px solid rgba(27,26,23,.16);
+  border-radius:18px;padding:24px 26px 22px;min-height:436px;opacity:0;
+  box-shadow:0 12px 30px rgba(27,26,23,.07);}
+.jr-c2{border-color:rgba(169,50,38,.5);}
+.jr-k{font-family:var(--sans);font-size:19px;font-weight:700;letter-spacing:.14em;color:var(--red);}
+.jr-big{display:flex;align-items:baseline;gap:12px;margin-top:18px;}
+.jr-big b{font-family:var(--serif);font-size:84px;line-height:1;color:#A93226;letter-spacing:.01em;}
+.jr-big span{font-family:var(--sans);font-size:20px;color:var(--ink-2);}
+.jr-bar{position:relative;height:34px;border-radius:17px;background:rgba(18,58,90,.08);
+  margin:16px 0 18px;overflow:hidden;}
+.jr-bar-in{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:17px;
+  background:linear-gradient(90deg,#2E8BF0,#148F86);}
+.jr-bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--sans);font-size:16.5px;font-weight:700;color:#0E3552;letter-spacing:.05em;}
+.jr-big2{display:flex;align-items:baseline;gap:12px;}
+.jr-big2 b{font-family:var(--serif);font-size:52px;line-height:1.05;color:#123A5A;}
+.jr-big2 span{font-family:var(--sans);font-size:17px;color:var(--ink-2);}
+.jr-note{margin-top:18px;padding-top:14px;border-top:1px dashed rgba(27,26,23,.20);
+  font-family:var(--sans);font-size:16.5px;line-height:1.65;color:var(--mute);}
+.jr-badge{display:inline-block;margin-top:22px;padding:11px 22px;border-radius:28px;
+  background:#A93226;color:#FFF7EC;font-family:var(--serif);font-size:27px;font-weight:700;
+  letter-spacing:.04em;opacity:0;transform-origin:left center;}
+.jr-list{list-style:none;margin:22px 0 0;padding:0;}
+.jr-list li{position:relative;padding-left:24px;font-family:var(--sans);font-size:20px;
+  line-height:1.55;color:var(--ink-2);margin-bottom:13px;}
+.jr-list li::before{content:"";position:absolute;left:2px;top:11px;width:9px;height:9px;
+  border-radius:50%;background:#148F86;}
+.jr-line{margin-top:20px;font-family:var(--serif);font-size:25px;line-height:1.5;color:var(--ink);}
+.jr-line b{color:#A93226;font-weight:700;}
+.jr-chips{display:flex;gap:12px;margin-top:16px;}
+.jr-chips span{padding:8px 20px;border-radius:22px;border:1.8px solid rgba(20,143,134,.45);
+  background:rgba(20,143,134,.07);font-family:var(--sans);font-size:19px;font-weight:700;
+  color:#148F86;transition:none;}
+.jr-chips span.on{background:#148F86;color:#fff;border-color:#148F86;}
+
+/* ---------- 45 jinshi：进士（规模 / 甲科 / 三鼎甲） ---------- */
+.js-stats{display:grid;grid-template-columns:repeat(4,360px);gap:20px;width:1500px;margin-top:14px;}
+.js-stat{display:flex;align-items:baseline;justify-content:center;gap:10px;height:78px;
+  border-radius:16px;background:rgba(255,253,248,.92);border:2px solid rgba(27,26,23,.14);
+  opacity:0;box-shadow:0 8px 20px rgba(27,26,23,.05);}
+.js-stat b{font-family:var(--serif);font-size:40px;color:#A93226;line-height:78px;}
+.js-stat span{font-family:var(--sans);font-size:18px;font-weight:600;color:var(--ink-2);}
+.js-grid{display:grid;grid-template-columns:repeat(3,486px);gap:21px;width:1500px;margin-top:18px;}
+.js-card{background:rgba(255,253,248,.95);border:2px solid rgba(27,26,23,.16);border-radius:18px;
+  padding:22px 26px 20px;min-height:356px;opacity:0;box-shadow:0 12px 30px rgba(27,26,23,.07);}
+.js-k{font-family:var(--sans);font-size:19px;font-weight:700;letter-spacing:.14em;color:var(--red);}
+.js-big{font-family:var(--serif);font-size:29px;font-weight:700;color:var(--ink);margin-top:18px;}
+.js-quote{font-family:var(--serif);font-size:30px;line-height:1.45;font-weight:700;
+  color:#A93226;margin-top:16px;padding-left:14px;border-left:4px solid #A93226;}
+.js-row{display:flex;align-items:flex-start;gap:12px;margin-top:16px;font-family:var(--sans);
+  font-size:18.5px;line-height:1.5;color:var(--ink-2);}
+.js-tag{flex:none;min-width:78px;text-align:center;padding:4px 10px;border-radius:8px;
+  background:rgba(20,143,134,.11);border:1.4px solid rgba(20,143,134,.38);
+  font-family:var(--sans);font-size:16px;font-weight:700;color:#148F86;}
+.js-note{margin-top:18px;padding-top:13px;border-top:1px dashed rgba(27,26,23,.20);
+  font-family:var(--sans);font-size:16px;line-height:1.62;color:var(--mute);}
+
+/* ---------- 46 family_pyramid：科举家族金字塔 ---------- */
+.jp-shape{stroke:rgba(255,255,255,.85);stroke-width:2.5;}
+.jp-a .jp-shape{fill:#B93A2B;}
+.jp-b .jp-shape{fill:#D96C52;}
+.jp-c .jp-shape{fill:#E9A21C;}
+.jp-d .jp-shape{fill:#148F86;}
+.jp-e .jp-shape{fill:#7FB6E8;}
+.jp-f .jp-shape{fill:#C9DCEB;}
+.jp-t{font-family:var(--serif);font-size:24px;font-weight:700;fill:#123A5A;text-anchor:middle;}
+.jp-s{font-family:var(--sans);font-size:15.5px;fill:#2E5C7E;text-anchor:middle;}
+.jp-a .jp-t,.jp-a .jp-s,.jp-b .jp-t,.jp-b .jp-s,.jp-d .jp-t,.jp-d .jp-s{fill:#FFFFFF;}
+.jp-c .jp-t,.jp-c .jp-s{fill:#4A2B00;}
+.jp-layer{opacity:0;}
+.jp-layer.on .jp-shape{stroke:#FFF3DC;stroke-width:5;}
+.jp-layer.on .jp-t{font-size:27px;}
+.jp-axis{stroke:rgba(18,58,90,.32);stroke-width:2.6;stroke-dasharray:7 8;}
+.jp-ahead{fill:rgba(18,58,90,.42);}
+.jp-alab{font-family:var(--sans);font-size:17px;font-weight:700;fill:var(--mute);letter-spacing:.10em;}
+.jp-card{opacity:0;}
+.jp-cbg{fill:rgba(255,253,248,.95);stroke:rgba(27,26,23,.16);stroke-width:2.2;}
+.jp-cbar{fill:#A93226;}
+.jp-card[data-i="1"] .jp-cbar{fill:#148F86;}
+.jp-card[data-i="2"] .jp-cbar{fill:#2E8BF0;}
+.jp-ck{font-family:var(--sans);font-size:16px;font-weight:700;letter-spacing:.14em;fill:#A93226;}
+.jp-ct{font-family:var(--serif);font-size:25px;font-weight:700;fill:#123A5A;}
+.jp-cl{font-family:var(--sans);font-size:17.5px;fill:#2E5C7E;}
+
 /* ============================================================
    41 tech：淡蓝科技风主题（S07 科举期改版）
    —— 底色沿用二十四节气系列的淡蓝天空与四角彩色光斑
@@ -1625,3 +1713,20 @@ body.theme-tech .rb-stele-s{fill:#3E6584;}
 body.theme-tech .rb-row{fill:#4A7396;}
 body.theme-tech .rb-row-t{fill:#2E5C7E;}
 body.theme-tech .rf-item{border-bottom-color:rgba(18,58,90,.10);}
+body.theme-tech .jr-card,
+body.theme-tech .js-card,
+body.theme-tech .js-stat,
+body.theme-tech .jp-cbg{background:rgba(250,253,255,.94);stroke:rgba(18,58,90,.17);}
+body.theme-tech .jr-c2{border-color:rgba(192,57,43,.55);}
+body.theme-tech .jr-k,
+body.theme-tech .js-k,
+body.theme-tech .jp-ck{color:var(--red);}
+body.theme-tech .jr-note,
+body.theme-tech .js-note{color:var(--mute);}
+body.theme-tech .jp-cbar{fill:var(--red);}
+body.theme-tech .jp-card[data-i="1"] .jp-cbar{fill:var(--teal);}
+body.theme-tech .jp-card[data-i="2"] .jp-cbar{fill:var(--blue);}
+body.theme-tech .jp-ck{fill:var(--red);}
+body.theme-tech .jp-ct{fill:var(--ink);}
+body.theme-tech .jp-cl{fill:var(--ink-2);}
+body.theme-tech .jp-axis{stroke:rgba(18,58,90,.30);}

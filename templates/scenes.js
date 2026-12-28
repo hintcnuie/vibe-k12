@@ -3646,6 +3646,204 @@
     },
 
     /* ============================================================
+       44 juren：举人（S07 增补）：规模 / 科甲身份 / 出路
+       HTML 卡片 + 数字滚动 + 错峰上浮 + 标签轮转高亮
+       props: head / foot
+       ============================================================ */
+    juren(p_) {
+      const el = mk('div', 'kj-wrap jr', `
+        <div class="kj-head">${p_.head || ''}</div>
+        <div class="jr-grid">
+          <div class="jr-card jr-c1">
+            <div class="jr-k">规模 · 乡试中式</div>
+            <div class="jr-big"><b class="jr-n" data-n="1290">0</b><span>名 / 每科中额</span></div>
+            <div class="jr-bar"><i class="jr-bar-in"></i><span>112 科 · 约 14.4 万人</span></div>
+            <div class="jr-big2"><b class="jr-n" data-n="144480">0</b><span>清代举人总数（约）</span></div>
+            <div class="jr-note">乾隆上谕：每科中额一千二百九十名，统十年而计，加以恩科，多至五千余人</div>
+          </div>
+          <div class="jr-card jr-c2">
+            <div class="jr-k">身份 · 科甲出身</div>
+            <div class="jr-badge">与进士同列科甲</div>
+            <ul class="jr-list">
+              <li>礼部堂官，一般必须有举人功名</li>
+              <li>举人功名不许捐纳</li>
+              <li>特赏举人只是“异数”</li>
+            </ul>
+            <div class="jr-note">光绪十六年浙江廪贡生庞元济捐赈银三万两，才特赏举人；绝非普通富商可企及</div>
+          </div>
+          <div class="jr-card jr-c3">
+            <div class="jr-k">出路 · 拥挤的窄门</div>
+            <div class="jr-line">乾隆时举人候补知县，动辄要等 <b>三十年</b></div>
+            <div class="jr-chips"><span>大挑</span><span>截取</span><span>教职</span></div>
+            <ul class="jr-list">
+              <li>左宗棠：清代唯一举人出身的大学士</li>
+              <li>汉人尚书、侍郎、总督、巡抚：94 人</li>
+            </ul>
+            <div class="jr-note">举人有出仕机会，但并非人人能做官；到了清末，连教职也难</div>
+          </div>
+        </div>
+        <div class="kj-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.kj-head'), foot = q('.kj-foot');
+      const cards = qa('.jr-card'), nums = qa('.jr-n'), badge = q('.jr-badge');
+      const chips = qa('.jr-chips span'), bar = q('.jr-bar-in');
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          cards.forEach((c, i) => rise(c, eo(l, .22 + i * .25, .65), 26));
+          nums.forEach((n, i) => {
+            const pr = eo(l, .55 + i * .28, .9);
+            const v = Math.round(+n.dataset.n * pr);
+            n.textContent = v.toLocaleString('en-US');
+          });
+          const bp = eo(l, .95, .5);
+          badge.style.opacity = bp.toFixed(3);
+          badge.style.transform = `scale(${(1.18 - .18 * bp).toFixed(3)})`;
+          bar.style.width = (eo(l, .75, .95) * 100).toFixed(1) + '%';
+          const now = Math.floor(l * 1.6) % 3;
+          chips.forEach((c, i) => {
+            const on = l > 1.5 && i === now;
+            c.classList.toggle('on', on);
+          });
+          foot.style.opacity = eo(l, 2.45, .75).toFixed(3);
+        }
+      };
+    },
+
+    /* ============================================================
+       45 jinshi：进士（S07 增补）：规模 / 甲科授官 / 三鼎甲与翰林
+       ============================================================ */
+    jinshi(p_) {
+      const el = mk('div', 'kj-wrap js', `
+        <div class="kj-head">${p_.head || ''}</div>
+        <div class="js-stats">
+          <div class="js-stat"><b>112</b><span>科会试</span></div>
+          <div class="js-stat"><b class="js-n" data-n="26391">0</b><span>名进士</span></div>
+          <div class="js-stat"><b>≈100%</b><span>出仕机会</span></div>
+          <div class="js-stat"><b>300+</b><span>三鼎甲</span></div>
+        </div>
+        <div class="js-grid">
+          <div class="js-card">
+            <div class="js-k">甲科 · 授官</div>
+            <div class="js-row"><span class="js-tag">一甲</span>状元授修撰；榜眼、探花授编修</div>
+            <div class="js-row"><span class="js-tag">二三甲</span>庶吉士、主事、中书、知县等</div>
+            <div class="js-note">进士有“甲科”“甲榜”之称；清代文官万余人，进士出仕机会几乎百分之百</div>
+          </div>
+          <div class="js-card">
+            <div class="js-k">一个家族的样本</div>
+            <div class="js-big">云南昆明 · 倪惟诚家族</div>
+            <div class="js-row"><span class="js-tag">11 名</span>进士（乾隆至光绪六朝）</div>
+            <div class="js-row"><span class="js-tag">100%</span>出仕，全在知县以上，无一人任教职</div>
+            <div class="js-note">进士相对集中于科举家族，形成一个特有的阶层</div>
+          </div>
+          <div class="js-card">
+            <div class="js-k">三鼎甲 · 翰林</div>
+            <div class="js-quote">非进士不入翰林，<br>非翰林不入内阁。</div>
+            <div class="js-row"><span class="js-tag">14 / 119</span>汉族大学士中，状元出身 14 人（11% 以上）</div>
+            <div class="js-note">全部 26391 名进士，平均 200 多人才出一位大学士；所以人们重视鼎甲</div>
+          </div>
+        </div>
+        <div class="kj-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.kj-head'), foot = q('.kj-foot');
+      const stats = qa('.js-stat'), cards = qa('.js-card'), num = q('.js-n'), quotes = qa('.js-row');
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          stats.forEach((s, i) => rise(s, eo(l, .18 + i * .14, .55), 20));
+          num.textContent = Math.round(26391 * eo(l, .45, 1.0)).toLocaleString('en-US');
+          cards.forEach((c, i) => rise(c, eo(l, .55 + i * .24, .65), 26));
+          quotes.forEach((r, i) => {
+            const pr = eo(l, 1.05 + i * .13, .45);
+            r.style.opacity = (.35 + .65 * pr).toFixed(3);
+            r.classList.toggle('on', l > 1.3 && (Math.floor(l * 1.3) % 5) === (i % 5));
+          });
+          foot.style.opacity = eo(l, 2.55, .75).toFixed(3);
+        }
+      };
+    },
+
+    /* ============================================================
+       46 family_pyramid：科举家族金字塔（S07 增补）
+       六层：无功名族人→生员→五贡→举人→进士→鼎甲；自底向上描出 + 轮转高亮
+       props: head / foot
+       ============================================================ */
+    family_pyramid(p_) {
+      const CX = 600, Y0 = 56, Y1 = 560, H0 = 84, HW0 = 386;
+      const hw = y => H0 + (y - Y0) / (Y1 - Y0) * HW0;
+      const LV = [
+        { t: '鼎甲', s: '状元 · 榜眼 · 探花', y1: 56, y2: 140, cls: 'jp-a' },
+        { t: '进士', s: '甲科 · 甲榜', y1: 140, y2: 224, cls: 'jp-b' },
+        { t: '举人', s: '乡试中式', y1: 224, y2: 308, cls: 'jp-c' },
+        { t: '五贡', s: '恩 · 拔 · 副 · 岁 · 优', y1: 308, y2: 392, cls: 'jp-d' },
+        { t: '生员', s: '秀才 · 最低一层', y1: 392, y2: 476, cls: 'jp-e' },
+        { t: '无功名族人', s: '业儒 · 广大族人', y1: 476, y2: 560, cls: 'jp-f' }
+      ];
+      const layers = LV.map((v, i) => {
+        const a = hw(v.y1), b = hw(v.y2);
+        const d = `M${CX - a} ${v.y1} L${CX + a} ${v.y1} L${CX + b} ${v.y2} L${CX - b} ${v.y2} Z`;
+        const my = (v.y1 + v.y2) / 2;
+        return `<g class="jp-layer ${v.cls}" data-i="${i}">
+          <path class="jp-shape" d="${d}"/>
+          <text class="jp-t" x="${CX}" y="${my + 2}">${v.t}</text>
+          <text class="jp-s" x="${CX}" y="${my + 26}">${v.s}</text>
+        </g>`;
+      }).join('');
+      const CARDS = [
+        { y: 78, k: '一个家族的样本', t: '云南昆明 · 倪惟诚家族', l1: '五代 11 名进士（乾隆至光绪六朝）', l2: '出仕率 100%，全在知县以上' },
+        { y: 268, k: '五贡也是一层', t: '《清代硃卷集成》五贡朱卷 1549 份', l1: '许多家族的最高科名，就是贡生', l2: '五贡不必经乡会试即可就职、就教' },
+        { y: 458, k: '大多数家族', t: '并非都能爬到塔顶', l1: '科举家族的金字塔依次递减', l2: '往往停在中下层：生员、五贡' }
+      ];
+      const cards = CARDS.map((c, i) => `<g class="jp-card" data-i="${i}">
+          <rect class="jp-cbg" x="1100" y="${c.y}" width="470" height="158" rx="16"/>
+          <rect class="jp-cbar" x="1100" y="${c.y}" width="7" height="158" rx="3"/>
+          <text class="jp-ck" x="1130" y="${c.y + 36}">${c.k}</text>
+          <text class="jp-ct" x="1130" y="${c.y + 72}">${c.t}</text>
+          <text class="jp-cl" x="1130" y="${c.y + 104}">${c.l1}</text>
+          <text class="jp-cl" x="1130" y="${c.y + 132}">${c.l2}</text>
+        </g>`).join('');
+      const el = mk('div', 'kj-wrap jp', `
+        <div class="kj-head">${p_.head || ''}</div>
+        <svg class="kj-svg" viewBox="0 0 1600 604">
+          <g class="jp-arrow">
+            <line class="jp-axis" x1="98" y1="546" x2="98" y2="86"/>
+            <path class="jp-ahead" d="M84 102 L98 78 L112 102 Z"/>
+            <text class="jp-alab" x="70" y="320" transform="rotate(-90 70 320)" text-anchor="middle">越往上，人越少</text>
+          </g>
+          ${layers}
+          ${cards}
+        </svg>
+        <div class="kj-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.kj-head'), foot = q('.kj-foot');
+      const glayers = qa('.jp-layer'), gcards = qa('.jp-card'), arrow = q('.jp-arrow');
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          arrow.style.opacity = eo(l, .2, .6).toFixed(3);
+          glayers.forEach((g, i) => {
+            const idx = 5 - i; // bottom first
+            const pr = eo(l, .25 + idx * .28, .55);
+            g.style.opacity = pr.toFixed(3);
+            g.setAttribute('transform', `translate(0 ${((1 - pr) * 26).toFixed(1)})`);
+            g.classList.remove('on');
+          });
+          // 从下往上轮转高亮
+          if (l > 2.35) {
+            const k = Math.floor((l - 2.35) / .52) % 6;
+            glayers[5 - k].classList.add('on');
+          }
+          gcards.forEach((g, i) => {
+            const pr = eo(l, 1.35 + i * .28, .6);
+            g.style.opacity = pr.toFixed(3);
+            g.setAttribute('transform', `translate(${((1 - pr) * 26).toFixed(1)} 0)`);
+          });
+          foot.style.opacity = eo(l, 2.75, .75).toFixed(3);
+        }
+      };
+    },
+
+    /* ============================================================
        38 榜、录、碑（S07 第 1 期）：乡试录 / 会试录 / 登科录题名录 / 朱卷 + 进士题名碑
        SVG 原生动画：档案卡依次落位 + 题名碑升起 + 碑文刻字逐行显形 +
        朱卷纸页轻摆 + 碑额印章呼吸
