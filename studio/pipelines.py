@@ -542,6 +542,19 @@ SERIES: list[dict] = [
         "nas_dir": "科学",
         "nas_match": {"dianci": "电磁铁"},
     },
+    {
+        "id": "keju",
+        "code": "S07",
+        "name": "科举与制度",
+        "short": "科举",
+        "description": "清代科举里的「科甲」与「五贡」：科举阶梯、五贡组成与细目、正途异途与清要天花板；古文引文常驻来源栏，片尾独立资料来源屏。",
+        "color": "#a93226",
+        "pipeline": "main",
+        "order": ["keju-wugong"],
+        "ordinal_labels": ["第 1 期"],
+        "nas_dir": "科举",
+        "nas_match": {"keju-wugong": "第1期"},
+    },
 ]
 
 

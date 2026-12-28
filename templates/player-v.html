@@ -76,6 +76,13 @@
   const total = tl.total;
   window.__TOTAL__ = total;
 
+  /* 竖版播放器同步来源条：挂在舞台内，随 0.5625 缩放 */
+  const cite = document.createElement('div');
+  cite.className = 'cite-bar cite-v';
+  cite.innerHTML = '<span class="cite-tag">资料来源</span><span class="cite-txt"></span>';
+  stage.appendChild(cite);
+  const citeTxt = cite.querySelector('.cite-txt');
+
   window.renderFrame = function (t) {
     if (t < 0) t = 0;
     if (t > total) t = total;
@@ -106,6 +113,12 @@
       // 长句自动缩字号，保证落在大字区里
       const chars = txt.length + (who ? who.length + 1 : 0);
       capEl.style.fontSize = (chars > 40 ? 62 : chars > 30 ? 70 : chars > 20 ? 78 : 84) + 'px';
+      if (s.cite) {
+        citeTxt.textContent = s.cite;
+        cite.style.opacity = Math.min(1, local / 0.4).toFixed(3);
+      } else {
+        cite.style.opacity = '0';
+      }
     }
   };
 

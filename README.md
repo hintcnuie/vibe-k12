@@ -116,6 +116,7 @@ vibe-k12/
 │   ├── jieqi.json     # 二十四节气的由来（横版 16:9 · B站，192.7s，黄道圆盘 24 格动画，Index 童音 boy_hero；2026-12-21 圆盘重排）
 │   ├── dianci.json    # 电磁铁与电磁起重机（横版 16:9 · B站，~224s，通电吸起/断电掉落演示 + 拼装步骤，Index 童音 boy_hero）
 │   ├── dongzhi.json   # 冬至的故事（横版 16:9 · B站，219.9s，圆盘聚焦冬至 + 九九消寒图 81 瓣染色，Index 童音 boy_hero）
+│   ├── keju-wugong.json # 不是举人，也能做官？——科举与五贡（S07 第 1 期 · 横版 16:9 · B站，19 屏，KV 阶梯/五贡组成图/正途异途 + 古文来源栏 + 片尾资料来源屏，IndexTTS adult_male_narrator）
 │   ├── dongzhi-dy.json # 冬至的故事抖音竖版（1080×1920 · 9:16，219.9s，复用原音原时间轴 + body.douyin 原生重排，发布清单 `docs/dongzhi-douyin-publish.md`）
 │   ├── alphapi.json   # 给小学生介绍 AlphaPi，顺便普及一点单片机知识（横版 16:9 · B站，童趣主题，17 屏 63 句双人对话，girl_jie + boy_hero）
 │   └── xiangyu.json    # 相遇问题（竖版 3:4，超出课本，练习用）
@@ -181,6 +182,7 @@ vibe-k12/
 | `out/alphapi5/S01-alphapi5.mp4` | 给 Zero 刷上小智 AI：AlphaPi Zero 第 4 课（第五期 · 横版 16:9 · B站 · 26 屏 118 句 1945 字 · 刷机前三件准备 → 先认门牌号（AlphaPi2 vs ONES2）→ esptool 备份 read-flash → Failed to connect 查串口 → 网页刷机 `AlphaPi_Xiaozhi_Flasher_V2.4.16.html` 分文件烧录 → 串口看到 V2.4.16 → 配网四跳（热点 → 手机 → 192.168.4.1 → 家里 2.4GHz Wi-Fi）→ xiaozhi.me 绑定 6 位号码，旧号码不作数 → 按住 C 键说话 → write-flash 写回备份 → 给大人的五条小规矩 → 步骤太多请 AI 帮手 + Skill 是给 AI 的说明书（8 件事）· 新增两个 SVG 动画模板 `flash` / `wifi` · girl_ertong_mengmengbaobei + boy_hero · 2026-12-21 版：01 封面配图换小智问答实拍合成图 `cover-art.png`、第 18 屏改 `figure` 双实拍 `qa-pair.png`（台词不变）） | 513.4s | `content/alphapi5.json` |
 | `out/alphapi5/douyin/S01-alphapi5-douyin.mp4` | 同上的抖音竖版（1080×1920 · 9:16 · 26 屏小标题 · 音轨取横版 S01-alphapi5.mp4 · 栏目名 `vibe-k12 · AlphaPi 第 4 课` · 投稿清单 `docs/alphapi5-douyin-publish.md`） | 513.4s | `content/alphapi5.json` |
 | `out/alphapi6/S01-alphapi6.mp4` | 给小智 AI 接一座 NAS 媒体库：AlphaPi 第 6 期（横版 16:9 · B站 · 技术向单人口播 · 17 屏 44 句 827 字 · 架构：AlphaPi → NAS MyXiaoZhi_MediaServer :8100 → 曲库/书库 · 8bit/24kHz/单声道 PCM 实时转码 · compose 三处挂载 + `/api/health` + `/api/selftest` 36000 字节 · 地址区别：R1 `:8100` / AlphaPi `:8100/ap/play` · ffmpeg 抽 58 MKV + 44 MP4 音轨 → 102 MP3 · 72 歌手 / 98 专辑 + ID3 + 封面 · MKV 归 `/volume1/music_video` 留给 Jellyfin · Audio MediaServer :8765 六站做有声书（Kavita / Ollama qwen2.5:7b single slot / 转写稿 role·voice·speed·text / TTS 30 音色 / 24kHz 64k MP3 / 发布 `/volume1/web/audiobooks/<书名>/`）· 新增 3 个 SVG 动画模板 `arch` / `transcode` / `bookforge` · Edge TTS `zh-CN-YunyangNeural` rate +5% · 完整演讲稿 `docs/alphapi6-transcript.md`） | 179.2s | `content/alphapi6.json` |
+| `out/keju-wugong/S07-keju-wugong.mp4` | 不是举人，也能做官？清代科举里的科甲与五贡（S07 科举与制度 第 1 期 · 横版 16:9 · B站 · 19 屏 48 句 1220 字 · 科举阶梯上/下/科甲三态 · 五贡组成图 + 细目表 · 正途/异途/天花板 · 凡古文画面下方常驻来源条 + 片尾独立资料来源屏 · IndexTTS `adult_male_narrator` speed 1.04 · 剧本 `content/keju-wugong.json` · transcript `docs/keju-wugong-transcript.md` · 封面 `covers/keju-wugong/cover-bili-16x9.png`） | 250.8s | `content/keju-wugong.json` |
 | `out/python4/S03-python4.mp4` | 两行代码，就能打招呼：四年级 Python 第 1–2 课（横版 16:9 · B站 · 23 屏 92 句 1350 字 · 纯软件无实物 · C++ vs Python 对照（`#include <iostream>`/main/分号 vs 两行）· print 三个秘密 · 文字乘法 · input 拿回文字 → int 拆箱 · 变量不写类型 · 命名规矩 · f-string 自我介绍 · 打招呼机器人 · 第 1 课三句话卡 · 五个符号（`/` 得 3.5、`//` 得 3、`%` 取余、`**` 乘方）· 2.0 与奇偶 · 没有 i++ 只有 `+= 1` · 类型转换三兄弟（int(3.9)=3、int("3.5") 报错先 float）· 注释 · 猜数字计算器 + 时间换算器 · 小结卡 · 预告 if · girl_ertong_mengmengbaobei + boy_hero，`compare` 模板 items 不转义需手写 `&lt;`） | 374.7s | `content/python4.json` |
 | `out/py34/S03-py34.mp4` | 会挑路，也会绕圈：四年级 Python 第 3–4 课（横版 16:9 · B站 · 23 屏 92 句 1255 字 · True/False 首字母大写 · 比较答真或假 · `=` 装箱 `==` 比较 · 连续比较三明治 · and/or/not 对照 · 冒号+四格缩进 · IndentationError 与 else 不带条件 · elif 五档 · while 三要素 · 死循环与 Ctrl+C · while True+break 密码锁 · continue 与更新顺序 · 密码是文字要带引号 · 倒计时火箭 · 累加器计数器 · break/continue 对照 · 折纸比珠峰 · girl_ertong_mengmengbaobei + boy_hero） | 360.0s | `content/py34.json` |
 | `out/py56/S03-py56.mp4` | 它自己会数数：四年级 Python 第 5–6 课（横版 16:9 · B站 · 23 屏 92 句 1206 字 · while 自己数 / for 像发牌机 · range(5) 与包头不包尾 · C++ 三段式 vs 一个 range · 步长与倒序 · 终点要加一 · for 遍历字符串 · for/while 什么时候用谁 · 星星塔 · 1 加到 100 · 第 5 课四句话卡 · break 与 continue · 九九乘法表嵌套循环 · 内层 break 只跳内层 · 计数与标记两个罐子 · 幸运数字 · 鸡兔同笼 · 三个罐子对照 · 第 6 课四句话卡 · 预告列表 · 封面插图沿用 `assets/py56/images/py-art.png` → 剧本里写 `assets/images/py-art.png`，girl_ertong_mengmengbaobei + boy_hero） | 358.0s | `content/py56.json` |
@@ -217,6 +219,12 @@ vibe-k12/
 | `「雪」字的故事/` | 竖版 3:4 · 封面 3:4（封面 2026-12-22 补生成） |
 
 节气系列封面的本地留档在 `covers/{lidong,daxue,dongzhi,jieqi,dong,xue}/`，对照表与重生成命令见 `covers/README.md`。
+
+### NAS 归档（科举系列）
+
+| 目录 | 放什么 |
+| --- | --- |
+| `/Volumes/video/2026/科举/第1期-不是举人也能做官/` | 横版 16:9 成片 `S07-keju-wugong-不是举人也能做官.mp4` · B站封面 · 头条封面 · 4:3 封面预览（2026-12-28 归档，md5 已核对） |
 
 ## 跑一条片子
 
@@ -333,7 +341,15 @@ cd vibe-k12
 | `arch` | 板子 → NAS 架构（第六期）：AlphaPi / R1 与在线音乐 / 本地音乐 / 有声书分列两侧，服务端呼吸 + 双圈光环 + 机架 LED 闪烁，五条路径描边生长，橙/青数据包往返跑 | `head` `foot` |
 | `transcode` | 服务端实时转码（第六期）：播放头扫亮 44.1k 波形 → ffmpeg 双环旋转 + 三行规格点亮 → 8 台阶量化 PCM 波形，数据方块在面板间穿梭 | `head` `foot` |
 | `bookforge` | 有声书六站生产线（第六期）：找书 → 分析 → 转写稿 → 配音 → 章节 MP3 → 发布 NAS，轨道推进 + 数据包接力 + 当前站放大 + 完成打勾 + 图标小动作 | `head` `foot` |
+| `exam_ladder` | 科举阶梯三态（S07）：童试→生员→乡试→举人→会试→贡士→殿试→进士；`focus=lower/upper/kejia` 分段点亮，kejia 态举人/进士描红呼吸 + 科甲公式卡 + 五贡侧梯 | `head` `foot` `focus` |
+| `wugong_hub` | 五贡组成图（S07）：中央“五贡·正途出身”印章 + 恩/拔/副/岁/优五卡绕心翻入、轮转高亮，底部虚线框“例贡（捐纳）不算五贡” | `head` `foot` |
+| `wugong_table` | 五贡细目表（S07）：5 行 × 4 列，按讲述顺序 岁→恩→副→拔→优 逐行高亮，拔贡/优贡红色强调 | `head` `cols[]` `rows[{cells,hot,star}]` `order[]` `foot` |
+| `zheng_tu` | 正途/异途分流 + 天花板（S07）：`focus=both` 分流图，`focus=ceiling` 锁扣落下拦停五贡上行，天花板内嵌《清史稿》原文 | `head` `focus` `foot` |
+| `record_board` | 榜、录、碑档案板（S07）：乡试录 / 会试录 / 登科录·题名录 / 朱卷四卡落位，右侧进士题名碑刻字逐行显现 | `head` `foot` |
+| `references` | 片尾资料来源屏（S07）：两栏十项古籍与论文铺满版面，逐项错峰上浮，右上角“考”印章，底部核对说明 | `kicker` `title` `seal` `left_title` `right_title` `left[]` `right[]` `foot` |
 
+
+**史料来源栏（`cite`）**：剧本场景顶层加 `"cite": "出处"`，`engine/build.py` 会把它写进时间轴；`templates/player.html` 在画面下方、字幕上方常驻显示`.cite-bar`（`· 资料来源｜…`），竖版 `player-v.html` 同步支持。凡画面出现古文引文、正史制度条文、论文统计数字，一律挂 `cite`；片尾另用 `references` 模板做独立“资料来源”屏，不能只靠口头致谢。
 
 要加新模板：在 `templates/scenes.js` 里加一个函数，返回 `{el, update(local,dur)}`，
 并在 `style.css` 加样式。**update 必须是纯函数**——给定时间 t 画面状态唯一确定，
@@ -1002,6 +1018,7 @@ tools/commit-with-issue.sh "feat(scope): 做了什么"   # 不装钩子时的替
 | `S04` | 英语 · 课本跟读 | `unit5-weather` | `S04-unit5-weather` |
 | `S05` | 数学思维 | `lucheng` / `sudu` / `xiangyu` | `S05-lucheng` / `S05-sudu` / `S05-xiangyu` |
 | `S06` | 科学实验 | `dianci` | `S06-dianci` |
+| `S07` | 科举与制度 | `keju-wugong` | `S07-keju-wugong` |
 
 - **唯一性**：`studio/pipelines.py` 的 `SERIES[].code` + `order` 是唯一数据源；`video_code_for(ep_id)` 生成编号，`studio/catalog.py` 与 `engine/build.py`、`tools/build_douyin.py`、`english/unit5-weather/build_book.py` 全部按编号读写文件。
 - **派生文件不另发编号**：同一主视频的无字幕母版 / 抖音竖版 / 头条版只加用途后缀：`<编号>-nosub.mp4`、`<编号>-douyin.mp4`、`<编号>-toutiao.mp4`；封面、剧本、文档仍按内容 id 存放（如 `covers/dongzhi/`、`content/dongzhi.json`）。
@@ -1011,7 +1028,7 @@ tools/commit-with-issue.sh "feat(scope): 做了什么"   # 不装钩子时的替
   - NAS 归档：`/Volumes/video/2026/<系列目录>/…/<编号>-<原中文标题>.mp4`（如 `S02-dongzhi-冬至是一年里白天最短的一天….mp4`、`S02-dongzhi-dy-冬至大如年-抖音竖版.mp4`）；同目录其它文件不强制改名。
 - **历史文件改名（已完成，不重渲）**：`tools/rename_with_codes.py` 先预演、加 `--apply` 执行；本轮已把本地 `out/` 20 个 MP4 与 NAS 归档 30 个 MP4 全部加上编号前缀，原文件内容未动。
 - **新增视频**：先在 `SERIES` 的 `order` 里分配唯一 id（同系列不可重复），出片脚本会自动生成 `<编号>` 文件名；NAS 归档时沿用 `<编号>-<标题>.mp4`。
-- **未纳入系列的历史目录**（NAS 的 `学习方法`、5 个 AI 编程目录、`劝学`）暂不编号；未来若要入库，先分配新系列编号（如 `S07`）。
+- **未纳入系列的历史目录**（NAS 的 `学习方法`、5 个 AI 编程目录、`劝学`）暂不编号；未来若要入库，先分配新系列编号（如 `S08`）。
 - **数据库**：`videos.video_code` 有唯一约束与 `LIKE 'S__-%'` 校验；完整 schema、种子与独立账号脚本见 `db/README.md`。
 
 ## 动画规范与冬至标杆（程序内显性记录）

@@ -170,9 +170,11 @@ def main():
             narr = " ".join(x["text"] for x in ltim[i])
         entries.append({
             "index": i,
+            "name": sc.get("name") or "",
             "template": sc["template"],
             "props": sc.get("props", {}),
             "narration": narr,
+            "cite": sc.get("cite") or "",
             "lines": ltim[i],          # 多音色对话的逐句时间（相对场景起点）
             "start": round(t, 3),
             "dur": round(d, 3),

@@ -35,6 +35,13 @@
   sub.className = 'subtitle';
   document.body.appendChild(sub);
 
+  /* 资料考据：剧本场景带 cite 时，在画面下方（字幕上方）常驻来源条 */
+  const cite = document.createElement('div');
+  cite.className = 'cite-bar';
+  cite.innerHTML = '<span class="cite-tag">资料来源</span><span class="cite-txt"></span>';
+  document.body.appendChild(cite);
+  const citeTxt = cite.querySelector('.cite-txt');
+
   const total = tl.total;
   window.__TOTAL__ = total;
 
@@ -64,11 +71,24 @@
           txt = cur.text;
         }
         sub.textContent = (who ? who + '：' : '') + txt;
+        /* 字幕一到两行时来源条自动上移，避免压住第一行 */
+        const subH = sub.offsetHeight || 43;
+        cite.style.bottom = Math.round(46 + subH + 14) + 'px';
         sub.classList.toggle('sub-girl', who === (tl.meta.speakers || {}).girl);
         sub.classList.toggle('sub-boy', who === (tl.meta.speakers || {}).boy);
         sub.style.opacity = (a * o * 0.88).toFixed(3);
       } else {
         sub.style.opacity = '0';
+      }
+      /* 来源条：只在当前屏带 cite 时显示，跟随场景起落 */
+      if (s.cite) {
+        citeTxt.textContent = s.cite;
+        const ca = Math.min(1, local / 0.45);
+        const co = Math.min(1, Math.max(0, (s.dur - local) / 0.35));
+        cite.style.opacity = (ca * co).toFixed(3);
+        cite.style.transform = `translateX(-50%) translateY(${((1 - ca) * 10).toFixed(1)}px)`;
+      } else {
+        cite.style.opacity = '0';
       }
     }
   };

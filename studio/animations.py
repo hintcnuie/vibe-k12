@@ -410,6 +410,65 @@ TEMPLATE_ANIMATIONS: dict[str, dict[str, Any]] = {
         ],
         "implementation": "templates/scenes.js bookforge(): T0=.7, STEP=.56, N=6；raw=(l-T0)/STEP；rail strokeDashoffset=1-raw/N；cards active scale(1.04)/done；checks strokeDashoffset；icos[3] line y1/y2 随 sin(l*9)；icos[4] rotate((l-T0-3*STEP)*190)。",
     },
+    "exam_ladder": {
+        "name": "科举阶梯三态（S07 第一期）",
+        "key": True,
+        "design": [
+            "四级阶梯（童试→生员→乡试→举人→会试→贡士→殿试→进士）逐级错峰升起，focus=lower/upper/kejia 三态分段点亮，非当前段压暗为背景",
+            "kejia 态：举人、进士两阶描红呼吸，右侧公式卡翻入（科甲出身 = 文举人 + 文进士），五贡侧梯卡从生员接出",
+            "底部折线路径 pathLength 描边生长，脉冲圆点沿底边提示“生员→五贡”另一条正途",
+            "殿试块内三甲细分（一甲·3名 / 二甲 / 三甲）随块体升起后静态可读",
+        ],
+        "implementation": "templates/scenes.js exam_ladder(): 4 块固定坐标统一 y+h=560；focus 决定 t0/ghost；kejia 时 his[1]/his[3] sin 呼吸，formula eo(.92)/wg eo(1.55)，branch ei(1.22)，bdot sin 脉动。",
+    },
+    "wugong_hub": {
+        "name": "五贡组成图（S07 第一期）",
+        "key": True,
+        "design": [
+            "中央“五贡·正途出身”印章缓慢呼吸，外圈虚线轮盘持续旋转；恩→拔→副→岁→优五张节点卡顺时针依次翻入",
+            "五条连接线按 pathLength 描边生长，全部长出后按 1.55s 节拍轮转高亮对应卡片",
+            "底部虚线框“例贡（捐纳）不算五贡”单独落位，与五贡明确区隔",
+        ],
+        "implementation": "templates/scenes.js wugong_hub(): T0=.85, STEP=.78；hub scale 1+.018*sin(l*2.3)；ring rotate(l*14)；paths ei(T0+i*.14,.55)；轮转 hi dot sin 呼吸；eg eo(10.0,.6)。",
+    },
+    "wugong_table": {
+        "name": "五贡细目表（S07 第一期）",
+        "key": True,
+        "design": [
+            "表格 5 行 × 4 列（名目 / 怎么来的 / 节奏与名额 / 大致去路与地位），行按讲述顺序 岁→恩→副→拔→优 逐行高亮",
+            "拔贡、优贡两行红色标记“最珍贵 / 与拔贡并重”，作为视觉重点",
+            "高亮节拍由整屏时长归一化（span=max(6, dur-3.4)），脚注在末行高亮后淡入",
+        ],
+        "implementation": "templates/scenes.js wugong_table(): order=[0,1,4,2,3]；activePos=floor((l-T0)/STEP)；cells class on 切换；rows 逐格 opacity/translateY。",
+    },
+    "zheng_tu": {
+        "name": "正途 / 异途分流与天花板（S07 第一期）",
+        "key": True,
+        "design": [
+            "左侧“正途”框（科甲 / 五贡 / 荫生）与“异途”框分列，三条通道按 pathLength 描边生长，光点沿线循环流动",
+            "focus=ceiling 时顶部天花板框点亮，锁扣落下、五贡上行虚线在锁下被 X 拦停，科甲通道直达翰林/詹事府/吏礼二部",
+            "天花板内嵌《清史稿》古文，下方补小字“惟旗员不拘此例”，脚注说明五贡主要去路",
+        ],
+        "implementation": "templates/scenes.js zheng_tu(): pK/pW/pY strokeDashoffset；setDot getPointAtLength(frac((l-1.8)/2.8+phase))；barrier translateY 落锁；blkOn ei(1.28,.65)；xg eo(1.98) scale。",
+    },
+    "record_board": {
+        "name": "榜、录、碑档案板（S07 第一期）",
+        "key": True,
+        "design": [
+            "四张档案卡（乡试录 / 会试录 / 登科录·题名录 / 朱卷）错峰上浮，朱卷卡最后出现并轻微摆动",
+            "右侧进士题名碑从下升起，碑面刻字条按行逐条显现，模拟国子监石刻档案",
+        ],
+        "implementation": "templates/scenes.js record_board(): 卡片 RC 坐标错峰 eo(.28+i*.36)，i=3 时 1.72s + sin(l*2.4)*.7；stele eo(1.22,.7)；rows eo(1.62+row*.085+i%3*.025,.42)。",
+    },
+    "references": {
+        "name": "片尾资料来源屏（S07 第一期）",
+        "key": True,
+        "design": [
+            "两栏十项文献（左：古籍原文 5 条；右：研究论文与资料 5 条），逐项错峰上浮，行高撑满版面",
+            "标题、红色分隔线、右上角“考”印章依次落位；底部核对说明最后淡入，整屏停留 5 秒以上",
+        ],
+        "implementation": "templates/scenes.js references(): items 逐条 rise(.22+i*.13,.6)；colh 先入；rule scaleX；foot eo(最后,.7)；CSS .rf-col 纵向 flex、.rf-item flex:1 撑满。",
+    },
     "outro": {
         "name": "结尾预告",
         "key": False,
@@ -441,6 +500,13 @@ SERIES_ANIMATION_RULES: dict[str, list[str]] = {
     "science": [
         "电磁铁 magnet 必须清晰区分通电/断电两段并让 5 枚回形针依次吸起、同时掉落；状态徽标同帧切换。",
         "拼装步骤用 ritual 0.45s 错峰节奏，背景圆环缓慢旋转提供连续运动感。",
+    ],
+    "keju": [
+        "凡画面出现古文、史料统计、制度条文，场景顶层必须带 `cite`，由播放器在字幕上方常驻来源条。",
+        "古文引文必须逐字核对原文：科甲定义出光绪《大清会典》卷一〇五；正途/天花板出《清史稿·选举志五·任官之法》（原文续“惟旗员不拘此例”，口播要补“旗员除外”）。",
+        "成片最后一屏必须是独立 `references` 资料来源屏，列全古籍与论文，停留 5 秒以上，不能淡出跳过。",
+        "科举制度与五贡必须使用层级/组成图（exam_ladder / wugong_hub / zheng_tu），五贡另配独立直观动画图与细目表，不能退化成纯静态表格。",
+        "生僻字与多音字走 say：婺源→务源、荫生→印生、佐贰→佐二、廪生→凛生；屏幕与字幕保留原文。",
     ],
     "english": [
         "课本页镜头跟随：每句从上一句中心线移到当前句中心，0.55s 内到位后保持稳定，不做持续抖动或反复缩放。",

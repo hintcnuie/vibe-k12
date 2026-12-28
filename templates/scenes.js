@@ -2826,7 +2826,550 @@
       };
     },
 
+/* ============================================================
+       34 科举等级阶梯（S07 第 1 期）：童试→生员→乡试→举人→会试→贡士→殿试→进士
+       props: head / foot / focus = lower | upper | kejia
+       SVG 原生动画：阶梯逐级升起 + 科甲双阶描红呼吸 + 公式卡翻入 +
+       生员侧梯沿底边描边生长；全部由 local 纯函数驱动
+       ============================================================ */
+    exam_ladder(p_) {
+      const focus = p_.focus || 'all';
+      const ST = [
+        { x: 30, y: 420, w: 248, h: 140, no: '01', exam: '童试', title: '生员 · 秀才',
+          lines: ['县试 · 府试 · 院试', '廪生 · 增生 · 附生'], c: '#2E6B63' },
+        { x: 292, y: 335, w: 248, h: 225, no: '02', exam: '乡试', title: '举人',
+          lines: ['三年一科 · 秋闱', '子、午、卯、酉年', '第一名称解元'], c: '#2E6B63' },
+        { x: 554, y: 245, w: 248, h: 315, no: '03', exam: '会试', title: '贡士',
+          lines: ['次年春天 · 京师', '礼部主持'], c: '#2E6B63' },
+        { x: 816, y: 150, w: 268, h: 410, no: '04', exam: '殿试', title: '进士',
+          lines: ['皇帝主持 · 不淘汰'], c: '#A93226' }
+      ];
+      const block = (s, i) => `
+        <g class="xl-b" data-i="${i}">
+          <rect class="xl-bg" x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="16"/>
+          <rect class="xl-hi" x="${s.x + 2}" y="${s.y + 2}" width="${s.w - 4}" height="${s.h - 4}" rx="14"/>
+          <rect class="xl-top" x="${s.x + 18}" y="${s.y}" width="${s.w - 36}" height="6" rx="3" fill="${s.c}"/>
+          <text class="xl-no" x="${s.x + s.w - 16}" y="${s.y + 30}" text-anchor="end">${s.no}</text>
+          <text class="xl-exam" x="${s.x + 22}" y="${s.y + 38}">${s.exam}</text>
+          <text class="xl-title${i === 3 ? ' xl-title-big' : ''}" x="${s.x + 22}" y="${s.y + (i === 3 ? 84 : 80)}">${s.title}</text>
+          ${s.lines.map((t, k) => `<text class="xl-s" x="${s.x + 22}" y="${s.y + (i === 3 ? 122 : 108) + k * 24}">${t}</text>`).join('')}
+          ${i === 3 ? `
+            <rect class="xl-tier" x="${s.x + 16}" y="${s.y + 150}" width="${s.w - 32}" height="58" rx="10"/>
+            <text class="xl-tier-b" x="${s.x + 28}" y="${s.y + 176}">一甲·3名</text>
+            <text class="xl-tier-t" x="${s.x + 122}" y="${s.y + 172}">状元·榜眼·探花</text>
+            <text class="xl-m" x="${s.x + 126}" y="${s.y + 194}">赐进士及第</text>
+            <rect class="xl-tier" x="${s.x + 16}" y="${s.y + 216}" width="${s.w - 32}" height="40" rx="10"/>
+            <text class="xl-tier-b" x="${s.x + 28}" y="${s.y + 242}">二甲</text>
+            <text class="xl-tier-t" x="${s.x + 126}" y="${s.y + 242}">赐进士出身</text>
+            <rect class="xl-tier" x="${s.x + 16}" y="${s.y + 264}" width="${s.w - 32}" height="40" rx="10"/>
+            <text class="xl-tier-b" x="${s.x + 28}" y="${s.y + 290}">三甲</text>
+            <text class="xl-tier-t" x="${s.x + 126}" y="${s.y + 290}">赐同进士出身</text>
+            <text class="xl-m" x="${s.x + 24}" y="${s.y + 342}">殿试不淘汰，只排等级</text>` : ''}
+        </g>`;
+      const chips = ['恩', '拔', '副', '岁', '优'];
+      const el = mk('div', 'kj-wrap', `
+        <div class="kj-head">${p_.head || ''}</div>
+        <svg class="kj-svg" viewBox="0 0 1600 604">
+          <path class="xl-branch" d="M154 560 V586 H1345 V560"/>
+          <path class="xl-branch-on" d="M154 560 V586 H1345 V560" pathLength="1"/>
+          <text class="xl-m xl-branch-lbl" x="760" y="578" text-anchor="middle" display="none">生员 → 五贡：另一条正途</text>
+          <circle class="xl-onb xl-bdot" cx="1345" cy="560" r="6"/>
+          ${ST.map(block).join('')}
+          <g class="xl-formula-card">
+            <rect class="xl-panel xl-panel-hi" x="1115" y="46" width="460" height="200" rx="18"/>
+            <text class="xl-kicker" x="1142" y="82">科甲出身</text>
+            <text class="xl-formula" x="1142" y="136">文举人 + 文进士</text>
+            <line class="xl-rule" x1="1142" y1="158" x2="1548" y2="158"/>
+            <text class="xl-formula-s" x="1142" y="188">光绪《大清会典》卷一〇五</text>
+            <text class="xl-formula-s" x="1142" y="216">只算文科举人、进士；不含五贡</text>
+          </g>
+          <g class="xl-wg-card">
+            <rect class="xl-panel" x="1115" y="322" width="460" height="238" rx="18" stroke-dasharray="7 6"/>
+            <text class="xl-kicker" x="1142" y="358">五贡侧梯</text>
+            <text class="xl-formula-s" x="1142" y="386">生员 → 国子监 · 就职 · 继续考</text>
+            ${chips.map((c, i) => `
+              <rect class="xl-chip" x="${1142 + i * 74}" y="408" width="64" height="48" rx="12"/>
+              <text class="xl-chip-t" x="${1174 + i * 74}" y="440" text-anchor="middle">${c}</text>`).join('')}
+            <text class="xl-m" x="1142" y="492">恩贡 · 拔贡 · 副贡 · 岁贡 · 优贡</text>
+            <text class="xl-m" x="1142" y="522">不是科甲，但属于正途</text>
+          </g>
+        </svg>
+        <div class="kj-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.kj-head'), foot = q('.kj-foot');
+      const blocks = qa('.xl-b'), his = qa('.xl-hi');
+      const formula = q('.xl-formula-card'), wg = q('.xl-wg-card');
+      const branchBase = q('.xl-branch'), branchOn = q('.xl-branch-on');
+      const bdot = q('.xl-bdot'), branchLbl = q('.xl-branch-lbl');
+      const isKejia = focus === 'kejia';
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          blocks.forEach((g, i) => {
+            let t0, ghost = 0, full = 1;
+            if (focus === 'lower') {
+              t0 = i < 2 ? .22 + i * .26 : .95;
+              if (i >= 2) ghost = .42;
+            } else if (focus === 'upper') {
+              t0 = i < 2 ? .14 + i * .08 : .24 + (i - 2) * .3;
+              if (i < 2) ghost = .40;
+            } else {
+              t0 = i * .07;
+              if (i === 0 || i === 2) ghost = .46;
+            }
+            const pr = eo(l, t0, .55);
+            g.style.opacity = (pr * (ghost || 1)).toFixed(3);
+            g.setAttribute('transform', `translate(0 ${((1 - pr) * 26).toFixed(1)})`);
+            if (isKejia && (i === 1 || i === 3)) {
+              const hp = eo(l, .82 + (i === 3 ? .24 : 0), .5);
+              his[i].style.opacity = (hp * (.72 + .28 * Math.sin(l * 3.6))).toFixed(3);
+              his[i].setAttribute('stroke-width', (3.2 + .6 * Math.sin(l * 3.6)).toFixed(2));
+            } else {
+              his[i].style.opacity = '0';
+            }
+          });
+          const fp = isKejia ? eo(l, .92, .6) : 0;
+          formula.style.opacity = fp.toFixed(3);
+          formula.setAttribute('transform', `translate(0 ${((1 - fp) * 16).toFixed(1)})`);
+          const wp = isKejia ? eo(l, 1.55, .6) : 0;
+          wg.style.opacity = wp.toFixed(3);
+          wg.setAttribute('transform', `translate(0 ${((1 - wp) * 16).toFixed(1)})`);
+          const bp = isKejia ? ei(l, 1.22, .75) : 0;
+          branchBase.style.opacity = (bp * .45).toFixed(3);
+          branchOn.style.opacity = bp.toFixed(3);
+          branchOn.style.strokeDashoffset = (1 - bp).toFixed(3);
+          branchLbl.style.opacity = (bp * .85).toFixed(3);
+          const bd = isKejia ? eo(l, 1.95, .45) : 0;
+          bdot.style.opacity = (bd * (.55 + .45 * Math.sin(l * 4.2))).toFixed(3);
+          bdot.setAttribute('r', (5 + 1.5 * Math.sin(l * 4.2)).toFixed(2));
+          foot.style.opacity = eo(l, isKejia ? 2.5 : 2.1, .7).toFixed(3);
+        }
+      };
+    },
+
+    /* ============================================================
+       35 五贡组成图（S07 第 1 期）：中央「五贡·正途出身」印章 +
+       恩→拔→副→岁→优五张节点卡绕心排布 + 例贡（捐纳）≠ 五贡
+       SVG 原生动画：轮盘虚线旋转 + 连接线描边生长 + 卡片翻入/轮转高亮
+       props: head / foot
+       ============================================================ */
+    wugong_hub(p_) {
+      const ND = [
+        { x: 655, y: 30, w: 290, h: 116, seal: '恩', name: '恩贡', l1: '恩诏加贡', l2: '登极 · 大婚 · 庆典' },
+        { x: 1185, y: 168, w: 290, h: 116, seal: '拔', name: '拔贡', l1: '学政考选 · 最珍贵', l2: '十二年一次 · 名额极少' },
+        { x: 1015, y: 408, w: 290, h: 116, seal: '副', name: '副贡', l1: '乡试副榜', l2: '准作贡生 · 不是举人' },
+        { x: 295, y: 408, w: 290, h: 116, seal: '岁', name: '岁贡', l1: '廪生挨序', l2: '俗称“挨贡” · 多授训导' },
+        { x: 125, y: 168, w: 290, h: 116, seal: '优', name: '优贡', l1: '学政考选 · 与拔贡并重', l2: '三年一次 · 大省 5–6 名' }
+      ];
+      const SP = [
+        'M800 212 L800 146',
+        'M884 278 L1185 232',
+        'M874 344 L1015 456',
+        'M726 344 L585 456',
+        'M716 278 L415 232'
+      ];
+      const el = mk('div', 'kj-wrap', `
+        <div class="kj-head">${p_.head || ''}</div>
+        <svg class="kj-svg" viewBox="0 0 1600 604">
+          <g class="wg-bases">
+            ${SP.map(d => `<path class="wg-base" d="${d}"/>`).join('')}
+            ${SP.map(d => `<path class="wg-path" d="${d}" pathLength="1"/>`).join('')}
+          </g>
+          <g class="wg-hub-g">
+            <circle class="wg-ring" cx="800" cy="302" r="126"/>
+            <circle class="wg-hub-r" cx="800" cy="302" r="110"/>
+            <circle class="wg-hub" cx="800" cy="302" r="88"/>
+            <text class="wg-hub-t" x="800" y="300" text-anchor="middle">五贡</text>
+            <text class="wg-hub-s" x="800" y="334" text-anchor="middle">正途出身</text>
+          </g>
+          ${ND.map((s, i) => `
+            <g class="wg-card" data-i="${i}">
+              <rect class="wg-bg" x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="16"/>
+              <rect class="wg-hi" x="${s.x + 2}" y="${s.y + 2}" width="${s.w - 4}" height="${s.h - 4}" rx="14"/>
+              <circle class="wg-seal" cx="${s.x + 42}" cy="${s.y + 42}" r="22"/>
+              <text class="wg-seal-t" x="${s.x + 42}" y="${s.y + 50}" text-anchor="middle">${s.seal}</text>
+              <text class="wg-name" x="${s.x + 76}" y="${s.y + 51}">${s.name}</text>
+              <text class="wg-l1" x="${s.x + 22}" y="${s.y + 86}">${s.l1}</text>
+              <text class="wg-l2" x="${s.x + 22}" y="${s.y + 108}">${s.l2}</text>
+            </g>`).join('')}
+          <g class="wg-eg-g">
+            <rect class="wg-eg" x="615" y="468" width="370" height="96" rx="16"/>
+            <text class="wg-eg-t" x="638" y="506">例贡（捐纳）</text>
+            <text class="wg-eg-s" x="638" y="538">不算五贡 · 属于异途</text>
+            <text class="wg-eg-x" x="936" y="532" text-anchor="middle">×</text>
+          </g>
+        </svg>
+        <div class="kj-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.kj-head'), foot = q('.kj-foot');
+      const hub = q('.wg-hub-g'), ring = q('.wg-ring');
+      const cards = qa('.wg-card'), his = qa('.wg-hi'), paths = qa('.wg-path');
+      const eg = q('.wg-eg-g');
+      const T0 = .85, STEP = .78;
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          const hp = eo(l, .12, .6);
+          const hb = 1 + .018 * Math.sin(l * 2.3);
+          hub.style.opacity = hp.toFixed(3);
+          hub.setAttribute('transform', `translate(800 302) scale(${(hb).toFixed(4)}) translate(-800 -302)`);
+          ring.style.opacity = (hp * .6).toFixed(3);
+          ring.setAttribute('transform', `rotate(${(l * 18 % 360).toFixed(1)} 800 302)`);
+          paths.forEach((p, i) => {
+            const pr = ei(l, .42 + i * .34, .55);
+            p.style.strokeDashoffset = (1 - pr).toFixed(3);
+            p.style.opacity = (.15 + .85 * pr).toFixed(3);
+          });
+          const rawAct = l >= 5.1 ? Math.floor((l - 5.1) / 1.55) % 5 : -1;
+          cards.forEach((g, i) => {
+            const s = ND[i], cx = s.x + s.w / 2, cy = s.y + s.h / 2;
+            const pr = eo(l, T0 + i * STEP, .58);
+            const act = i === rawAct;
+            g.style.opacity = pr.toFixed(3);
+            const sc = .86 + .14 * pr + (act ? .035 + .008 * Math.sin(l * 4.2) : 0);
+            g.setAttribute('transform', `translate(${cx} ${cy}) scale(${sc.toFixed(4)}) translate(${-cx} ${-cy})`);
+            his[i].style.opacity = act ? (.72 + .28 * Math.sin(l * 4.2)).toFixed(3) : '0';
+          });
+          const ep = eo(l, 10.0, .6);
+          eg.style.opacity = ep.toFixed(3);
+          eg.setAttribute('transform', `translate(800 516) scale(${(.92 + .08 * ep).toFixed(3)}) translate(-800 -516)`);
+          foot.style.opacity = eo(l, 2.7, .8).toFixed(3);
+        }
+      };
+    },
+
+    /* ============================================================
+       36 五贡细目表（S07 第 1 期）：五行四列，按讲述顺序逐行高亮
+       props: head / cols[4] / rows[{cells[4], hot, star}] / order / foot
+       ============================================================ */
+    wugong_table(p_) {
+      const rows = p_.rows || [];
+      const order = p_.order || rows.map((_, i) => i);
+      const el = mk('div', 'kj-wrap', `
+        <div class="kj-head">${p_.head || ''}</div>
+        <div class="wt-grid">
+          ${(p_.cols || []).map(c => `<div class="wt-cell wt-h">${c}</div>`).join('')}
+          ${rows.map((r, i) => `
+            <div class="wt-row" style="display:contents">
+              ${r.cells.map((c, j) => `
+                <div class="wt-cell wt-body${j === 0 ? ' wt-name' + (r.hot ? ' hot' : '') : ''}" data-row="${i}">
+                  ${j === 0 ? `<span>${c}</span>${r.hot ? `<span class="wt-star">${r.star || '最珍贵'}</span>` : ''}` : c}
+                </div>`).join('')}
+            </div>`).join('')}
+        </div>
+        <div class="kj-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.kj-head'), foot = q('.kj-foot'), grid = q('.wt-grid');
+      const rowsEl = qa('.wt-row'), cells = qa('.wt-body');
+      const n = rows.length;
+      const T0 = 1.0;
+      return {
+        el, update(l, dur) {
+          const span = Math.max(6.0, dur - 3.4), STEP = span / Math.max(1, n);
+          rise(head, eo(l, 0, .55), 16);
+          grid.style.opacity = eo(l, .15, .6).toFixed(3);
+          const activePos = l < T0 ? -1 : Math.min(n - 1, Math.floor((l - T0) / STEP));
+          const activeRow = activePos >= 0 ? order[activePos] : -1;
+          rowsEl.forEach((r, i) => {
+            const pr = eo(l, .32 + i * .12, .55);
+            [...r.querySelectorAll('.wt-cell')].forEach(c => {
+              c.style.opacity = pr.toFixed(3);
+              c.style.transform = `translateY(${((1 - pr) * 12).toFixed(1)}px)`;
+            });
+          });
+          cells.forEach(c => c.classList.toggle('on', (+c.dataset.row) === activeRow));
+          foot.style.opacity = eo(l, T0 + n * STEP + .25, .75).toFixed(3);
+        }
+      };
+    },
+
+    /* ============================================================
+       37 正途 / 异途分流图 + 清要职位天花板（S07 第 1 期）
+       props: head / focus = both | ceiling / foot
+       SVG 原生动画：路径描边 + 光点沿路径流动 + 天花板锁扣落下 +
+       五贡向上虚线被 X 拦停
+       ============================================================ */
+    zheng_tu(p_) {
+      const focus = p_.focus || 'both';
+      const el = mk('div', 'kj-wrap', `
+        <div class="kj-head">${p_.head || ''}</div>
+        <svg class="kj-svg" viewBox="0 0 1600 604">
+          <g class="zt-left-g">
+            <rect class="zt-bg zt-teal" x="24" y="150" width="486" height="312" rx="18"/>
+            <text class="zt-title" x="48" y="186">正途</text>
+            <text class="zt-m" x="132" y="186">科甲 + 五贡 + 荫生</text>
+            <g class="zt-k">
+              <rect class="zt-card zt-card-red" x="44" y="202" width="446" height="76" rx="12"/>
+              <text class="zt-card-t" x="64" y="236">科甲</text>
+              <text class="zt-s" x="64" y="262">文进士 + 文举人</text>
+              <rect class="zt-badge" x="422" y="216" width="52" height="26" rx="13"/>
+              <text class="zt-badge-t" x="448" y="234" text-anchor="middle">塔尖</text>
+            </g>
+            <g class="zt-w">
+              <rect class="zt-card zt-card-teal" x="44" y="288" width="446" height="76" rx="12"/>
+              <text class="zt-card-t" x="64" y="322">五贡</text>
+              <text class="zt-s" x="64" y="348">恩 · 拔 · 副 · 岁 · 优</text>
+              <rect class="zt-badge" x="422" y="302" width="52" height="26" rx="13" fill="#2E6B63"/>
+              <text class="zt-badge-t" x="448" y="320" text-anchor="middle">正途</text>
+            </g>
+            <g class="zt-yin">
+              <rect class="zt-card" x="44" y="374" width="446" height="56" rx="12"/>
+              <text class="zt-card-t" x="64" y="409">荫生</text>
+              <text class="zt-s" x="180" y="409">父祖官爵荫庇</text>
+            </g>
+            <text class="zt-m zt-quote-line" x="46" y="452">由科甲及恩、拔、副、岁、优贡生、荫生出身者，为正途</text>
+          </g>
+          <g class="zt-yitu">
+            <rect class="zt-bg zt-gray" x="24" y="480" width="486" height="94" rx="18"/>
+            <text class="zt-title" x="48" y="516">异途</text>
+            <text class="zt-s" x="132" y="516">捐纳 · 杂流 · 吏员</text>
+            <text class="zt-m" x="48" y="548">余为异途；升迁与授官多受限制</text>
+          </g>
+          <g class="zt-ceil-g">
+            <rect class="zt-bg zt-red zt-ceil" x="1020" y="28" width="556" height="130" rx="18"/>
+            <text class="zt-title" x="1044" y="64">清要职位 · 天花板</text>
+            <text class="zt-card-t" x="1044" y="100">翰林院 · 詹事府 · 吏部 · 礼部</text>
+            <text class="zt-quote" x="1044" y="133">非科甲正途，不为翰、詹及吏、礼二部官。</text>
+            <text class="zt-flag" x="1044" y="152">原文续：“惟旗员不拘此例”</text>
+          </g>
+          <g class="zt-wout">
+            <rect class="zt-bg zt-teal" x="1020" y="300" width="556" height="108" rx="18"/>
+            <text class="zt-title" x="1044" y="334">五贡的主要去路</text>
+            <text class="zt-s" x="1044" y="364">地方教职 · 佐贰 · 基层正印官</text>
+            <text class="zt-m" x="1044" y="392">想进翰林、吏礼二部？继续考举人、中进士</text>
+          </g>
+          <g class="zt-ylim">
+            <rect class="zt-bg zt-gray" x="1020" y="468" width="556" height="106" rx="18"/>
+            <text class="zt-title" x="1044" y="502">异途的限制</text>
+            <text class="zt-s" x="1044" y="532">汉人非保举：不授京官及正印官</text>
+            <text class="zt-m" x="1044" y="558">升迁也常受限制</text>
+          </g>
+          <g class="zt-links">
+            <path class="zt-path-bg" d="M490 240 C690 240 760 104 1020 102"/>
+            <path class="zt-path-bg" d="M490 326 C700 326 800 352 1020 352"/>
+            <path class="zt-path-bg" d="M510 527 C710 527 820 520 1020 520"/>
+            <path class="zt-path zt-pk" d="M490 240 C690 240 760 104 1020 102" pathLength="1" stroke="#A93226"/>
+            <path class="zt-path zt-pw" d="M490 326 C700 326 800 352 1020 352" pathLength="1" stroke="#2E6B63"/>
+            <path class="zt-path zt-py" d="M510 527 C710 527 820 520 1020 520" pathLength="1" stroke="#7D766B"/>
+            <path class="zt-arrow zt-ak" d="M1009 91 L1022 102 L1009 113" pathLength="1" stroke="#A93226"/>
+            <path class="zt-arrow zt-aw" d="M1009 341 L1022 352 L1009 363" pathLength="1" stroke="#2E6B63"/>
+            <path class="zt-arrow zt-ay" d="M1009 509 L1022 520 L1009 531" pathLength="1" stroke="#7D766B"/>
+            <circle class="zt-dot-k" r="7" cx="0" cy="0" opacity="0"/>
+            <circle class="zt-dot-w" r="7" cx="0" cy="0" opacity="0"/>
+            <circle class="zt-dot-y" r="7" cx="0" cy="0" opacity="0"/>
+            <path class="zt-block-base" d="M490 326 C640 326 740 252 852 252"/>
+            <path class="zt-block-on" d="M490 326 C640 326 740 252 852 252" pathLength="1"/>
+            <g class="zt-x-g">
+              <line class="zt-x" x1="828" y1="238" x2="852" y2="262"/>
+              <line class="zt-x" x1="852" y1="238" x2="828" y2="262"/>
+            </g>
+          </g>
+          <g class="zt-barrier-g">
+            <path class="zt-barrier" d="M860 162 V254" pathLength="1"/>
+            <rect class="zt-lock-body" x="844" y="206" width="32" height="28" rx="5"/>
+            <path class="zt-lock-arc" d="M849 206 V196 A11 11 0 0 1 871 196 V206"/>
+            <text class="zt-lbl" x="872" y="184" fill="#A93226">非科甲正途</text>
+          </g>
+          <text class="zt-lbl zt-lk" x="700" y="228" text-anchor="middle">科甲正途</text>
+          <text class="zt-lbl zt-lw" x="755" y="308" text-anchor="middle">正途，但不是科甲</text>
+          <text class="zt-lbl zt-ly" x="770" y="508" text-anchor="middle">受限</text>
+        </svg>
+        <div class="kj-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.kj-head'), foot = q('.kj-foot');
+      const ceil = q('.zt-ceil-g'), quote = q('.zt-quote'), flag = q('.zt-flag');
+      const yitu = q('.zt-yitu'), yin = q('.zt-yin'), ylim = q('.zt-ylim'), wout = q('.zt-wout');
+      const pK = q('.zt-pk'), pW = q('.zt-pw'), pY = q('.zt-py');
+      const aK = q('.zt-ak'), aW = q('.zt-aw'), aY = q('.zt-ay');
+      const dK = q('.zt-dot-k'), dW = q('.zt-dot-w'), dY = q('.zt-dot-y');
+      const blkBase = q('.zt-block-base'), blkOn = q('.zt-block-on'), xg = q('.zt-x-g');
+      const bar = q('.zt-barrier-g'), lK = q('.zt-lk'), lW = q('.zt-lw'), lY = q('.zt-ly');
+      const plen = p => { try { return p.getTotalLength(); } catch (e) { return 0; } };
+      const LK = plen(pK), LW = plen(pW), LY = plen(pY);
+      const isCeil = focus === 'ceiling';
+      return {
+        el, update(l) {
+          const setDot = (d, path, len, on, phase) => {
+            if (!on || !len) { d.style.opacity = '0'; return; }
+            const f = frac((l - 1.8) / 2.8 + phase);
+            const pt = path.getPointAtLength(f * len);
+            d.setAttribute('cx', pt.x.toFixed(1));
+            d.setAttribute('cy', pt.y.toFixed(1));
+            d.style.opacity = (.35 + .65 * Math.sin(Math.PI * f)).toFixed(3);
+          };
+          rise(head, eo(l, 0, .55), 16);
+          const ap = eo(l, .12, .55);
+          ceil.style.opacity = ap.toFixed(3);
+          ceil.setAttribute('transform', `translate(0 ${((1 - ap) * 16).toFixed(1)})`);
+          [yitu, yin, ylim, wout].forEach((g, i) => {
+            const pr = eo(l, .18 + i * .07, .55);
+            const dim = isCeil ? [.28, .35, .24, 1][i] : 1;
+            g.style.opacity = (pr * dim).toFixed(3);
+          });
+          const qp = isCeil ? eo(l, .78, .6) : 0;
+          quote.style.opacity = qp.toFixed(3);
+          if (flag) flag.style.opacity = (qp * .9).toFixed(3);
+          const qK = ei(l, isCeil ? .5 : .58, .8);
+          const qW = ei(l, isCeil ? .62 : .8, .8);
+          const qY = isCeil ? 0 : ei(l, .98, .8);
+          pK.style.strokeDashoffset = (1 - qK).toFixed(3);
+          pW.style.strokeDashoffset = (1 - qW).toFixed(3);
+          pY.style.strokeDashoffset = (1 - qY).toFixed(3);
+          pY.style.opacity = isCeil ? '.18' : '1';
+          aK.style.strokeDashoffset = (1 - clamp01((qK - .88) / .12)).toFixed(3);
+          aW.style.strokeDashoffset = (1 - clamp01((qW - .88) / .12)).toFixed(3);
+          aY.style.strokeDashoffset = (1 - clamp01((qY - .88) / .12)).toFixed(3);
+          aY.style.opacity = isCeil ? '.2' : '1';
+          setDot(dK, pK, LK, qK >= .98, 0);
+          setDot(dW, pW, LW, qW >= .98, .34);
+          setDot(dY, pY, LY, qY >= .98, .67);
+          lK.style.opacity = eo(l, isCeil ? 1.15 : 1.3, .5).toFixed(3);
+          lW.style.opacity = eo(l, 1.35, .5).toFixed(3);
+          lY.style.opacity = (eo(l, 1.55, .5) * (isCeil ? .2 : 1)).toFixed(3);
+          /* 天花板锁扣 + 五贡向上被拦停 */
+          const bp = isCeil ? eo(l, 1.02, .55) : 0;
+          bar.style.opacity = bp.toFixed(3);
+          bar.setAttribute('transform', `translate(0 ${((1 - bp) * -24).toFixed(1)})`);
+          const bq = isCeil ? ei(l, 1.28, .65) : 0;
+          blkBase.style.opacity = (bq * .5).toFixed(3);
+          blkOn.style.opacity = bq.toFixed(3);
+          blkOn.style.strokeDashoffset = (1 - bq).toFixed(3);
+          const xp = isCeil ? eo(l, 1.98, .4) : 0;
+          xg.style.opacity = xp.toFixed(3);
+          xg.setAttribute('transform', `translate(840 250) scale(${(.6 + .4 * xp).toFixed(3)}) translate(-840 -250)`);
+          foot.style.opacity = eo(l, isCeil ? 2.6 : 2.2, .75).toFixed(3);
+        }
+      };
+    },
+
+    /* ============================================================
+       38 榜、录、碑（S07 第 1 期）：乡试录 / 会试录 / 登科录题名录 / 朱卷 + 进士题名碑
+       SVG 原生动画：档案卡依次落位 + 题名碑升起 + 碑文刻字逐行显形 +
+       朱卷纸页轻摆 + 碑额印章呼吸
+       props: head / foot
+       ============================================================ */
+    record_board(p_) {
+      const RC = [
+        { x: 26, y: 48, w: 462, h: 162, t: '《乡试录》', l1: '乡试中式者 · 名次与籍贯', l2: '各省乡试放榜后刊刻', tag: '榜', ico: 'list' },
+        { x: 510, y: 48, w: 462, h: 162, t: '《会试录》', l1: '会试中式者 · 考官与名次', l2: '礼部会试后刊刻', tag: '录', ico: 'book' },
+        { x: 26, y: 232, w: 462, h: 162, t: '《登科录》《题名录》', l1: '进士登科 · 一甲至三甲', l2: '姓名、籍贯、甲第、考官', tag: '科', ico: 'roll' },
+        { x: 510, y: 232, w: 462, h: 162, t: '朱卷', l1: '考中者刊刻试卷', l2: '卷首列家世、功名与师承', tag: '卷', ico: 'scroll' }
+      ];
+      const icoSvg = k => {
+        if (k === 'list') return '<rect x="-21" y="-28" width="42" height="56" rx="5"/><line x1="-11" y1="-12" x2="11" y2="-12"/><line x1="-11" y1="0" x2="11" y2="0"/><line x1="-11" y1="12" x2="6" y2="12"/>';
+        if (k === 'book') return '<path d="M-24 -24 Q-12 -30 0 -23 Q12 -30 24 -24 V24 Q12 18 0 24 Q-12 18 -24 24 Z"/><line x1="0" y1="-23" x2="0" y2="24"/>';
+        if (k === 'roll') return '<rect x="-23" y="-26" width="46" height="52" rx="5"/><path d="M-23 -14 H23 M-23 0 H23 M-23 14 H23"/>';
+        return '<path d="M-20 -26 H14 L24 -16 V26 H-20 Z"/><path d="M14 -26 V-16 H24"/><line x1="-10" y1="-4" x2="12" y2="-4"/><line x1="-10" y1="7" x2="12" y2="7"/><line x1="-10" y1="18" x2="4" y2="18"/>';
+      };
+      const carved = Array.from({ length: 9 }, (_, r) => `
+        <rect class="rb-row" data-r="${r}" x="1102" y="${196 + r * 32}" width="${72 + (r % 3) * 10}" height="8" rx="3"/>
+        <rect class="rb-row" data-r="${r}" x="1210" y="${196 + r * 32}" width="${86 + (r % 2) * 12}" height="8" rx="3"/>
+        <rect class="rb-row" data-r="${r}" x="1338" y="${196 + r * 32}" width="${58 + (r % 4) * 6}" height="8" rx="3"/>`).join('');
+      const el = mk('div', 'kj-wrap', `
+        <div class="kj-head">${p_.head || ''}</div>
+        <svg class="kj-svg" viewBox="0 0 1600 604">
+          ${RC.map((c, i) => `
+            <g class="rb-card" data-i="${i}">
+              <rect class="rb-bg" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="16"/>
+              <rect class="rb-tag" x="${c.x + c.w - 62}" y="${c.y + 18}" width="42" height="26" rx="13"/>
+              <text class="rb-tag-t" x="${c.x + c.w - 41}" y="${c.y + 36}" text-anchor="middle">${c.tag}</text>
+              <g class="rb-ico" transform="translate(${c.x + 48} ${c.y + 86})">${icoSvg(c.ico)}</g>
+              <text class="rb-t" x="${c.x + 92}" y="${c.y + 62}">${c.t}</text>
+              <text class="rb-l1" x="${c.x + 92}" y="${c.y + 100}">${c.l1}</text>
+              <text class="rb-l2" x="${c.x + 92}" y="${c.y + 128}">${c.l2}</text>
+            </g>`).join('')}
+          <g class="rb-stele-g">
+            <path class="rb-stele" d="M1060 562 V104 Q1060 30 1298 30 Q1536 30 1536 104 V562 Z"/>
+            <rect class="rb-stele-in" x="1078" y="74" width="440" height="458" rx="8"/>
+            <text class="rb-stele-t" x="1298" y="122" text-anchor="middle">进士题名碑</text>
+            <line x1="1110" y1="142" x2="1486" y2="142" stroke="rgba(91,81,68,.45)" stroke-width="1.5"/>
+            <text class="rb-stele-s" x="1298" y="170" text-anchor="middle">姓名 · 籍贯 · 甲第</text>
+            <text class="rb-stele-s" x="1102" y="190" font-size="14">姓名</text>
+            <text class="rb-stele-s" x="1210" y="190" font-size="14">籍贯</text>
+            <text class="rb-stele-s" x="1338" y="190" font-size="14">甲第</text>
+            ${carved}
+            <text class="rb-note" x="1298" y="514" text-anchor="middle">北京国子监 · 碑刻信息示意</text>
+          </g>
+          <text class="rb-note" x="1298" y="590" text-anchor="middle">把“榜”变成可查验的石刻档案</text>
+        </svg>
+        <div class="kj-foot">${p_.foot || ''}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const head = q('.kj-head'), foot = q('.kj-foot');
+      const cards = qa('.rb-card'), stele = q('.rb-stele-g'), rows = qa('.rb-row');
+      return {
+        el, update(l) {
+          rise(head, eo(l, 0, .55), 16);
+          cards.forEach((g, i) => {
+            const c = RC[i], cx = c.x + c.w / 2, cy = c.y + c.h / 2;
+            const t0 = i === 3 ? 1.72 : .28 + i * .36;
+            const pr = eo(l, t0, .6);
+            const rot = (i === 3 && l > 1.9) ? Math.sin(l * 2.4) * .7 : 0;
+            g.style.opacity = pr.toFixed(3);
+            g.setAttribute('transform', `translate(0 ${((1 - pr) * 22).toFixed(1)}) rotate(${rot.toFixed(2)} ${cx} ${cy})`);
+          });
+          const sp = eo(l, 1.22, .7);
+          stele.style.opacity = sp.toFixed(3);
+          stele.setAttribute('transform', `translate(0 ${((1 - sp) * 24).toFixed(1)})`);
+          rows.forEach((r, i) => {
+            const row = +r.dataset.r;
+            const pr = eo(l, 1.62 + row * .085 + (i % 3) * .025, .42);
+            r.style.opacity = (pr * .78).toFixed(3);
+          });
+          foot.style.opacity = eo(l, 2.65, .75).toFixed(3);
+        }
+      };
+    },
+
+    /* ============================================================
+       39 片尾「资料来源」屏（S07 第 1 期）：两栏文献清单，错峰上浮
+       props: kicker / title / seal / left[{no,t,u}] / right[{no,t,u}] / foot
+       ============================================================ */
+    references(p_) {
+      const li = it => `<div class="rf-item"><span class="rf-no">${it.no || ''}</span><span><div class="rf-it">${it.t || ''}</div>${it.u ? `<div class="rf-iu">${it.u}</div>` : ''}</span></div>`;
+      const el = mk('div', 'rf', `
+        <div class="rf-kicker">${p_.kicker || ''}</div>
+        <div class="rf-title">${p_.title || '资料来源'}</div>
+        <div class="rf-rule"></div>
+        <div class="rf-cols">
+          <div class="rf-col">
+            <div class="rf-colh">${p_.left_title || '古籍原文'}</div>
+            ${(p_.left || []).map(li).join('')}
+          </div>
+          <div class="rf-col">
+            <div class="rf-colh">${p_.right_title || '研究论文与资料'}</div>
+            ${(p_.right || []).map(li).join('')}
+          </div>
+        </div>
+        <div class="rf-foot">${p_.foot || ''}</div>
+        <div class="rf-seal seal">${p_.seal || '考'}</div>`);
+      const q = s => el.querySelector(s), qa = s => [...el.querySelectorAll(s)];
+      const kicker = q('.rf-kicker'), title = q('.rf-title'), rule = q('.rf-rule');
+      const cols = qa('.rf-col'), colhs = qa('.rf-colh'), items = qa('.rf-item');
+      const foot = q('.rf-foot'), seal = q('.rf-seal');
+      const nL = (p_.left || []).length;
+      return {
+        el, update(l) {
+          rise(kicker, eo(l, 0, .55), 12);
+          rise(title, eo(l, .12, .7), 20);
+          const rp = ei(l, .45, .7);
+          rule.style.width = (rp * 100).toFixed(1) + '%';
+          rule.style.opacity = (rp * .35).toFixed(3);
+          cols.forEach((c, i) => rise(c, eo(l, .35 + i * .12, .5), 14));
+          colhs.forEach((h, i) => { h.style.opacity = eo(l, .5 + i * .12, .55).toFixed(3); });
+          items.forEach((n, i) => {
+            const col = i < nL ? 0 : 1, idx = i < nL ? i : i - nL;
+            rise(n, eo(l, .72 + col * .28 + idx * .16, .6), 16);
+          });
+          const sp = eo(l, 2.25, .6);
+          seal.style.opacity = (sp * .9).toFixed(3);
+          seal.style.transform = `scale(${(1.25 - .25 * sp).toFixed(3)}) rotate(${(-7 + 7 * sp).toFixed(2)}deg)`;
+          foot.style.opacity = eo(l, 2.55, .8).toFixed(3);
+        }
+      };
+    },
+
     /* 10 结尾 */
+
     outro(p_) {
       const lines = p_.lines || [];
       const el = mk('div', 'out', `

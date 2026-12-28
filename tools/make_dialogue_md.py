@@ -42,7 +42,7 @@ def main(slug: str) -> None:
         vv = v.get(who) or {}
         if not vv:
             continue
-        eng = {"edge": "Edge TTS", "indextts": "Index TTS", "qwen": "Qwen TTS"}.get(vv.get("engine"), vv.get("engine") or "")
+        eng = {"edge": "Edge TTS", "indextts": "Index TTS", "index": "IndexTTS Gateway", "qwen": "Qwen TTS"}.get(vv.get("engine"), vv.get("engine") or "")
         extra = []
         if vv.get("rate"):
             extra.append(f"rate {vv['rate']}")

@@ -130,7 +130,7 @@ body.theme-kids .st-bg{opacity:1;}
   writing-mode:vertical-rl;font-family:var(--kai);font-size:88px;
   line-height:1.45;color:var(--ink);letter-spacing:.08em;}
 .q-line{margin-left:18px;}
-.q-body.h{writing-mode:horizontal-tb;text-align:center;line-height:1.62;}
+.q-body.h{width:1700px;writing-mode:horizontal-tb;text-align:center;line-height:1.62;}
 .q-body.h .q-line{margin-left:0;}
 .quote-wrap.h .q-rule{top:13%;}
 .q-source{position:absolute;left:50%;transform:translateX(-50%);bottom:23%;
@@ -1254,3 +1254,175 @@ body.douyin .card-foot{font-size:28px;margin-top:30px;padding-top:24px;}
 .bf-pk{fill:#E8604C;}
 .bf-status{font-family:var(--sans);font-size:23px;font-weight:600;fill:var(--ink-2);}
 .bf-hint{font-family:var(--sans);font-size:19px;fill:var(--mute);}
+
+/* ============================================================
+   资料考据：场景底部来源条（剧本 scene.cite → player.html）
+   ============================================================ */
+.cite-bar{
+  position:absolute;left:50%;bottom:112px;transform:translateX(-50%);
+  z-index:30;display:flex;align-items:center;gap:14px;
+  max-width:1540px;padding:8px 24px 8px 18px;border-radius:999px;
+  background:rgba(250,247,240,.94);border:1.5px solid rgba(27,26,23,.20);
+  box-shadow:0 6px 18px rgba(55,42,20,.10);
+  font-family:var(--sans);font-size:20.5px;line-height:1.25;color:var(--ink-2);
+  letter-spacing:.02em;white-space:nowrap;overflow:hidden;opacity:0;
+  pointer-events:none;will-change:opacity,transform;
+}
+.cite-tag{
+  flex:none;font-family:var(--serif);font-size:20px;font-weight:700;color:var(--red);
+  letter-spacing:.12em;padding-right:13px;border-right:1px solid rgba(169,50,38,.32);
+}
+.cite-txt{overflow:hidden;text-overflow:ellipsis;}
+.cite-v{bottom:64px;font-size:23px;max-width:1500px;}
+
+/* ============================================================
+   34 科举与五贡（S07 第 1 期）：共用框架
+   ============================================================ */
+.kj-wrap{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding-bottom:86px;}
+.kj-head{font-family:var(--serif);font-size:44px;letter-spacing:.06em;
+  color:var(--ink);opacity:0;text-align:center;}
+.kj-svg{width:1600px;height:604px;overflow:visible;}
+.kj-foot{font-family:var(--sans);font-size:22.5px;color:var(--mute);
+  letter-spacing:.03em;margin-top:4px;opacity:0;text-align:center;max-width:1520px;}
+
+/* ---------- 34 exam_ladder：科举等级阶梯图 ---------- */
+.xl-top{stroke:none;}
+.xl-bg{fill:#FFFDF8;stroke:rgba(27,26,23,.17);stroke-width:2.4;}
+.xl-hi{fill:none;stroke:#A93226;stroke-width:3.2;opacity:0;}
+.xl-no{font-family:var(--serif);font-size:17px;font-weight:600;fill:var(--mute);letter-spacing:.06em;}
+.xl-exam{font-family:var(--sans);font-size:21px;font-weight:700;fill:var(--ink-2);letter-spacing:.12em;}
+.xl-title{font-family:var(--serif);font-size:38px;font-weight:700;fill:var(--ink);letter-spacing:.03em;}
+.xl-title-big{font-size:48px;}
+.xl-s{font-family:var(--sans);font-size:18px;fill:var(--ink-2);}
+.xl-m{font-family:var(--sans);font-size:16px;fill:var(--mute);}
+.xl-rule{stroke:rgba(27,26,23,.13);stroke-width:1.2;}
+.xl-tier{fill:rgba(169,50,38,.065);stroke:rgba(169,50,38,.22);stroke-width:1.4;}
+.xl-tier-b{font-family:var(--serif);font-size:18px;font-weight:700;fill:#A93226;}
+.xl-tier-t{font-family:var(--sans);font-size:17px;fill:var(--ink-2);}
+.xl-panel{fill:rgba(255,253,248,.88);stroke:rgba(27,26,23,.17);stroke-width:2.2;}
+.xl-panel-hi{fill:rgba(255,253,248,.96);stroke:#A93226;stroke-width:2.6;}
+.xl-kicker{font-family:var(--sans);font-size:18px;font-weight:700;letter-spacing:.16em;fill:var(--red);}
+.xl-formula{font-family:var(--serif);font-size:37px;font-weight:700;fill:var(--ink);letter-spacing:.03em;}
+.xl-formula-s{font-family:var(--sans);font-size:17px;fill:var(--mute);}
+.xl-branch{fill:none;stroke:rgba(46,107,99,.35);stroke-width:3;stroke-dasharray:6 7;stroke-linecap:round;}
+.xl-branch-on{fill:none;stroke:#2E6B63;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;}
+.xl-chip{fill:#F4EFE4;stroke:rgba(46,107,99,.45);stroke-width:1.6;}
+.xl-chip-t{font-family:var(--serif);font-size:21px;font-weight:700;fill:#2E6B63;}
+.xl-chips{font-family:var(--sans);font-size:17px;fill:var(--ink-2);}
+.xl-dot{fill:#A93226;}
+.xl-onb{fill:#A93226;}
+
+/* ---------- 35 wugong_hub：五贡组成图 ---------- */
+.wg-base{fill:none;stroke:rgba(27,26,23,.11);stroke-width:2;stroke-dasharray:5 7;}
+.wg-path{fill:none;stroke:rgba(46,107,99,.75);stroke-width:3.2;stroke-linecap:round;
+  stroke-dasharray:1;stroke-dashoffset:1;}
+.wg-ring{fill:none;stroke:#A93226;stroke-width:3;stroke-dasharray:4 9;opacity:0;}
+.wg-hub-r{fill:none;stroke:rgba(169,50,38,.35);stroke-width:2.4;}
+.wg-hub{fill:#1B1A17;}
+.wg-hub-t{font-family:var(--serif);font-size:46px;font-weight:700;fill:#F6F3EC;letter-spacing:.08em;}
+.wg-hub-s{font-family:var(--sans);font-size:15.5px;fill:#E3D9C8;letter-spacing:.14em;}
+.wg-bg{fill:#FFFDF8;stroke:rgba(27,26,23,.17);stroke-width:2.4;}
+.wg-hi{fill:none;stroke:#A93226;stroke-width:3.4;opacity:0;}
+.wg-seal{fill:#A93226;}
+.wg-seal-t{font-family:var(--serif);font-size:23px;font-weight:700;fill:#FFF7EC;}
+.wg-name{font-family:var(--serif);font-size:29px;font-weight:700;fill:var(--ink);letter-spacing:.04em;}
+.wg-l1{font-family:var(--sans);font-size:18px;font-weight:600;fill:var(--ink-2);}
+.wg-l2{font-family:var(--sans);font-size:15.5px;fill:var(--mute);}
+.wg-eg{fill:rgba(139,133,122,.08);stroke:rgba(139,133,122,.58);stroke-width:2.2;stroke-dasharray:7 6;}
+.wg-eg-t{font-family:var(--serif);font-size:25px;font-weight:700;fill:#6C665D;}
+.wg-eg-s{font-family:var(--sans);font-size:16.5px;fill:#7D766B;}
+.wg-eg-x{font-family:var(--sans);font-size:24px;font-weight:700;fill:#A93226;}
+
+/* ---------- 36 wugong_table：五贡细目表 ---------- */
+.wt-grid{display:grid;grid-template-columns:150px 410px 390px 520px;width:1500px;
+  margin-top:10px;background:rgba(255,253,248,.88);border:2px solid rgba(27,26,23,.16);
+  border-radius:18px;overflow:hidden;opacity:0;}
+.wt-cell{padding:11px 16px;border-bottom:1px solid rgba(27,26,23,.11);
+  font-family:var(--sans);font-size:19px;line-height:1.42;color:var(--ink-2);}
+.wt-h{font-size:19px;font-weight:700;letter-spacing:.12em;color:var(--mute);
+  background:rgba(27,26,23,.045);border-bottom:1.6px solid var(--ink-2);padding:13px 16px;}
+.wt-name{font-family:var(--serif);font-size:29px;font-weight:700;color:var(--ink);
+  padding-top:9px;letter-spacing:.04em;display:flex;flex-direction:column;gap:2px;}
+.wt-name.hot{color:var(--red);}
+.wt-star{font-family:var(--sans);font-size:13.5px;font-weight:700;color:var(--red);
+  letter-spacing:.04em;opacity:.85;}
+.wt-cell.on{background:rgba(169,50,38,.085);}
+.wt-cell.on:first-child{box-shadow:inset 5px 0 0 var(--red);}
+.wt-cell{border-right:1px solid rgba(27,26,23,.07);}
+.wt-cell:nth-child(4n){border-right:none;}
+.wt-row:last-child .wt-cell{border-bottom:none;}
+
+/* ---------- 37 zheng_tu：正途异途分流图 + 天花板 ---------- */
+.zt-bg{fill:#FFFDF8;stroke:rgba(27,26,23,.16);stroke-width:2.4;}
+.zt-teal{stroke:#2E6B63;stroke-width:2.6;}
+.zt-red{stroke:#A93226;stroke-width:2.6;}
+.zt-gray{stroke:rgba(107,100,90,.55);stroke-width:2.2;stroke-dasharray:7 6;}
+.zt-card{fill:#FFFDF8;stroke:rgba(27,26,23,.14);stroke-width:2;}
+.zt-card-red{fill:#FFF7F4;stroke:rgba(169,50,38,.48);stroke-width:2.2;}
+.zt-card-teal{fill:#F3FAF7;stroke:rgba(46,107,99,.45);stroke-width:2.2;}
+.zt-title{font-family:var(--serif);font-size:30px;font-weight:700;fill:var(--ink);letter-spacing:.05em;}
+.zt-s{font-family:var(--sans);font-size:18px;fill:var(--ink-2);}
+.zt-m{font-family:var(--sans);font-size:16px;fill:var(--mute);}
+.zt-flag{font-family:var(--sans);font-size:14.5px;fill:var(--mute);opacity:0;}
+.zt-card-t{font-family:var(--serif);font-size:27px;font-weight:700;fill:var(--ink);}
+.zt-quote{font-family:var(--serif);font-size:20.5px;font-weight:600;fill:#A93226;letter-spacing:.01em;}
+.zt-path-bg{fill:none;stroke:rgba(27,26,23,.10);stroke-width:4;stroke-dasharray:6 8;stroke-linecap:round;}
+.zt-path{fill:none;stroke-width:4.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;}
+.zt-dot-k{fill:#A93226;}
+.zt-dot-w{fill:#2E6B63;}
+.zt-dot-y{fill:#7D766B;}
+.zt-lbl{font-family:var(--sans);font-size:17px;font-weight:700;fill:var(--ink-2);}
+.zt-badge{fill:#A93226;}
+.zt-badge-t{font-family:var(--sans);font-size:15px;font-weight:700;fill:#FFF7EC;letter-spacing:.06em;}
+.zt-lock-body{fill:#A93226;}
+.zt-lock-arc{fill:none;stroke:#A93226;stroke-width:4.2;stroke-linecap:round;}
+.zt-barrier{stroke:#A93226;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;}
+.zt-x{stroke:#A93226;stroke-width:4.4;stroke-linecap:round;}
+
+/* ---------- 38 record_board：榜、录、碑 ---------- */
+.rb-bg{fill:#FFFDF8;stroke:rgba(27,26,23,.16);stroke-width:2.4;}
+.rb-ico{fill:none;stroke:#2E6B63;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}
+.rb-t{font-family:var(--serif);font-size:30px;font-weight:700;fill:var(--ink);letter-spacing:.02em;}
+.rb-l1{font-family:var(--sans);font-size:18.5px;font-weight:600;fill:var(--ink-2);}
+.rb-l2{font-family:var(--sans);font-size:16.5px;fill:var(--mute);}
+.rb-tag{fill:var(--red);}
+.rb-tag-t{font-family:var(--sans);font-size:14px;font-weight:700;fill:#FFF7EC;letter-spacing:.08em;}
+.rb-stele{fill:#E5DED0;stroke:#5B5144;stroke-width:2.8;}
+.rb-stele-in{fill:#EEE8DB;stroke:rgba(91,81,68,.35);stroke-width:1.4;}
+.rb-stele-t{font-family:var(--serif);font-size:33px;font-weight:700;fill:#3D352B;letter-spacing:.12em;}
+.rb-stele-s{font-family:var(--sans);font-size:16.5px;fill:#6A5D4B;}
+.rb-row{fill:#5B5144;opacity:0;}
+.rb-row-t{font-family:var(--serif);font-size:14.5px;fill:#4A4135;opacity:0;}
+.rb-note{font-family:var(--sans);font-size:15.5px;fill:var(--mute);}
+
+/* ---------- 39 references：片尾资料来源屏 ---------- */
+.rf{position:absolute;inset:0;display:flex;flex-direction:column;padding:58px 108px 108px;}
+.rf-kicker{font-family:var(--sans);font-size:21px;letter-spacing:.36em;color:var(--mute);
+  margin-bottom:8px;opacity:0;}
+.rf-title{font-family:var(--serif);font-size:78px;font-weight:700;color:var(--ink);
+  letter-spacing:.08em;line-height:1.05;opacity:0;}
+.rf-rule{height:2px;background:var(--ink);opacity:0;margin:16px 0 18px;width:0;}
+.rf-cols{display:flex;gap:58px;flex:1;min-height:0;align-items:stretch;}
+.rf-col{flex:1;min-width:0;display:flex;flex-direction:column;}
+.rf-colh{font-family:var(--serif);font-size:29px;font-weight:700;color:var(--red);
+  letter-spacing:.1em;padding-bottom:9px;border-bottom:1.5px solid rgba(169,50,38,.32);
+  margin-bottom:0;flex:0 0 auto;opacity:0;}
+.rf-item{flex:1;display:flex;gap:14px;align-items:center;padding:4px 0;
+  border-bottom:1px solid rgba(27,26,23,.10);opacity:0;}
+.rf-no{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--red);
+  line-height:1.4;width:28px;flex:0 0 28px;}
+.rf-it{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.36;color:var(--ink);}
+.rf-iu{font-family:Menlo,"SF Mono",monospace;font-size:16px;line-height:1.4;color:var(--mute);
+  margin-top:2px;word-break:break-all;}
+.rf-foot{font-family:var(--sans);font-size:17.5px;line-height:1.55;color:var(--mute);
+  margin-top:12px;border-top:1px solid var(--line);padding-top:10px;letter-spacing:.02em;opacity:0;}
+.rf-seal{position:absolute;right:64px;top:58px;width:60px;height:90px;font-size:27px;padding:9px 5px;opacity:0;}
+
+/* 竖版播放器里来源条随 stage 缩放（仅兜底，科举期暂无竖版） */
+body.portrait .cite-bar{bottom:94px;font-size:22px;}
+.zt-arrow{fill:none;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;}
+.zt-block-base{fill:none;stroke:rgba(169,50,38,.30);stroke-width:3;stroke-dasharray:6 7;stroke-linecap:round;}
+.zt-block-on{fill:none;stroke:#A93226;stroke-width:3.4;stroke-linecap:round;
+  stroke-dasharray:1;stroke-dashoffset:1;}
