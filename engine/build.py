@@ -65,8 +65,12 @@ def synth(text, dst_wav, voice_cfg):
             emotion=voice_cfg.get("emotion"))
     else:
         raise SystemExit(f"未知配音引擎：{eng}")
-    run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3),
-         "-ac", "1", "-ar", str(SR), "-c:a", "pcm_s16le", str(dst_wav)])
+    conv = ["ffmpeg", "-y", "-v", "error", "-i", str(mp3)]
+    fx = (voice_cfg.get("fx") or "").strip()
+    if fx:
+        conv += ["-af", fx]
+    conv += ["-ac", "1", "-ar", str(SR), "-c:a", "pcm_s16le", str(dst_wav)]
+    run(conv)
 
 
 def main():

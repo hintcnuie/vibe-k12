@@ -7,7 +7,7 @@
 改版：删去开篇程氏/庄氏家族例子，开宗明义直接讲五贡；主题改淡蓝科技风。
 台词规矩：短句；生僻字/多音字走 say；凡画面出现古文、史料统计、制度条文，
         场景顶层带 cite（播放器在画面下方常驻来源条）。
-配音：IndexTTS Gateway（engine=index，音色 adult_male_narrator），不用 Edge TTS。
+配音：IndexTTS Gateway（engine=index，音色 news_f 新闻主播女声 + 人声通透滤镜），不用 Edge TTS。
 """
 import json
 from pathlib import Path
@@ -36,8 +36,8 @@ META = {
     "doc_ref": "`docs/keju-wugong.md`；`docs/keju-wugong-transcript.md`",
     "dialogue_note": (
         "本期是 **S07 科举与制度** 第 1 期，面向中学生/大学生的知识向单人口播。"
-        "配音改用 IndexTTS Gateway（`engine: index`，音色 `adult_male_narrator`，`speed 1.04`），不再使用 Edge TTS。\n\n"
-        "全片 16 屏 / 40 句 1015 字，约 3 分 33 秒；逐屏旁白、画面要点、来源栏与考据说明见 `docs/keju-wugong-transcript.md`。\n\n"
+        "配音改用 IndexTTS Gateway（`engine: index`，音色 `news_f` 新闻主播女声，`speed 1.06` + 人声通透滤镜），不再使用 Edge TTS。\n\n"
+        "全片 16 屏 / 40 句 1015 字，约 4 分 16 秒；逐屏旁白、画面要点、来源栏与考据说明见 `docs/keju-wugong-transcript.md`。\n\n"
         "硬要求：\n\n"
         "1. **古文必带来源栏**：凡画面出现古文/引文（第 6、7、12、13、14 屏），场景带 `cite`，播放器在画面下方字幕上方常驻来源条。\n"
         "2. **片尾资料来源屏**：最后一屏为独立 `references` 模板，两栏十项古籍与论文，停留 5 秒以上。\n"
@@ -48,8 +48,9 @@ META = {
 }
 
 VOICES = {
-    "narr": {"engine": "index", "name": "adult_male_narrator",
-             "speed": 1.04, "duration_factor": 1.0},
+    "narr": {"engine": "index", "name": "news_f",
+             "speed": 1.06, "duration_factor": 1.0,
+             "fx": "highpass=f=70,equalizer=f=280:t=q:w=1.0:g=-1.5,equalizer=f=1000:t=q:w=0.9:g=1.0,equalizer=f=3200:t=q:w=1.0:g=1.5,treble=g=1.0:f=6500,acompressor=threshold=-20dB:ratio=2.2:attack=5:release=90:makeup=1.5dB,alimiter=limit=0.95"},
 }
 
 CITE_X = "《清史稿·选举志一》·《钦定大清会典》卷三十三"
