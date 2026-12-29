@@ -137,11 +137,11 @@
     cover(p_) {
       const multi = (p_.title || '').includes('<br>') ? ' cv-multi' : '';
       const el = mk('div', 'cover' + (p_.art ? ' has-art' : ''), `
-        ${p_.art ? `<img class="cv-art" src="${p_.art}" alt="">` : ''}
-        <div class="cv-kicker">${p_.kicker || ''}</div>
+        ${p_.art ? `<img class="cv-art" src="${p_.art}" alt=""${p_.artStyle ? ` style="${p_.artStyle}"` : ''}>` : ''}
+        <div class="cv-kicker"${p_.kickerStyle ? ` style="${p_.kickerStyle}"` : ''}>${p_.kicker || ''}</div>
         <div class="cv-title${multi}"${p_.size ? ` style="font-size:${p_.size}px"` : ''}>${p_.title || ''}</div>
         <div class="cv-rule"></div>
-        <div class="cv-sub">${p_.sub || ''}</div>
+        <div class="cv-sub"${p_.subStyle ? ` style="${p_.subStyle}"` : ''}>${p_.sub || ''}</div>
         <div class="cv-seal seal" style="width:74px;height:118px;">${p_.seal || ''}</div>
         <div class="cv-corner">${p_.corner || ''}</div>`);
       const q = s => el.querySelector(s);
@@ -3280,7 +3280,7 @@
             <circle class="gy-ring" cx="596" cy="286" r="62"/>
             <circle class="gy-ring2" cx="596" cy="286" r="72"/>
             <text class="gy-big" x="596" y="309" text-anchor="middle">贡</text>
-            <text class="gy-core-t" x="596" y="384" text-anchor="middle">贡士于京师</text>
+            <text class="gy-core-t" x="596" y="384" text-anchor="middle">贡<tspan class="gy-q">“</tspan>士<tspan class="gy-q">”</tspan>于京师</text>
             <text class="gy-core-s" x="596" y="410" text-anchor="middle">把生员选送国子监</text>
           </g>
           <path class="gy-arrow" d="M662 292 H730" pathLength="1"/>

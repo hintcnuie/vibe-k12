@@ -1478,6 +1478,7 @@ body.portrait .cite-bar{bottom:94px;font-size:22px;}
 .gy-ring2{fill:none;stroke:rgba(169,50,38,.55);stroke-width:2.2;stroke-dasharray:6 7;opacity:0;}
 .gy-big{font-family:var(--serif);font-size:64px;font-weight:700;fill:#A93226;}
 .gy-core-t{font-family:var(--serif);font-size:23px;font-weight:700;fill:var(--ink);letter-spacing:.06em;}
+.gy-q{font-family:var(--sans);font-size:15px;font-weight:700;fill:#A93226;letter-spacing:0;}
 .gy-core-s{font-family:var(--sans);font-size:16.5px;fill:var(--mute);}
 .gy-out-bg{fill:#F8FCFF;stroke:rgba(46,139,240,.28);stroke-width:2;stroke-dasharray:6 6;}
 .gy-out-k{fill:#E8F3FF;stroke:#2E8BF0;stroke-width:2;}
