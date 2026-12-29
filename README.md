@@ -151,7 +151,8 @@ vibe-k12/
 │   │   └── sudu.json
 │   ├── lucheng-lesson.md  # 课本梳理 + 讲稿 + 易错点
 │   ├── storyboard.md      # 立冬分镜
-│   └── alphapi-storyboard.md  # AlphaPi 分期分镜（17 屏，从 content/alphapi.json 生成）
+│   ├── alphapi-storyboard.md  # AlphaPi 分期分镜（17 屏，从 content/alphapi.json 生成）
+│   └── keju-wugong-lessons.md # 科举第 1 期经验总结（内容边界、版式、制作流程、B 站发布）
 └── requirements.txt    # 依赖清单（装在 conda 环境 vibe12 里，不用 .venv）
 ```
 
