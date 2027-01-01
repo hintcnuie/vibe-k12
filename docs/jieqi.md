@@ -8,7 +8,9 @@
   - `deliverables/圭表与二十四节气-ThreeJS互动演示.html`（在线：https://www.zwchen.com/guibiao/ ）
   - `deliverables/圭表-北京刻度计算表.csv`
 - v1 留档：`out/jieqi/archive/S02-jieqi-v1.mp4`（192.7s）、`out/jieqi/archive/audio-v1/`
-- 发布状态：**待人工审核；尚未更新 B 站**（审核通过后再更新已有 B 站视频）
+- 发布状态：**已人工审核通过并更新 B 站**（2027-01-02）：[BV19x1XzNEM7](https://www.bilibili.com/video/BV19x1XzNEM7/)
+- NAS 备份：`/Volumes/video/2026/二十四节气/二十四节气的由来/S02-jieqi-二十四节气的由来.mp4`（v2，sha256 `cf2607c526bf95d36e2c5bea4ec5a4a5f80f1a4ffb67dc4c32c499088e2a19a0`）；v1 留档同目录 `S02-jieqi-二十四节气的由来-v1.mp4`
+- GitHub issue：[#56](https://github.com/hintcnuie/vibe-k12/issues/56)
 
 ## v1 → v2 改了什么
 
@@ -54,3 +56,12 @@ TTS_BASE=http://127.0.0.1:8080 ~/miniconda3/envs/vibe12/bin/python engine/build.
 ```
 
 校验结果：`tools/check_video.py` 通过（`faststart: True`、H.264 High 1920×1080 30fps、AAC 44.1kHz 2ch）；总时长 321.17s（5:21），混音峰值 -1.0 dBFS。关键帧见 `docs/issues/jieqi-guibiao-v2/`。
+
+## B 站更新与 NAS 归档（2027-01-02）
+
+- 平台：哔哩哔哩 BV19x1XzNEM7（原 v1 2026-11-30 发布），在创作中心编辑页「更换视频」上传 v2，审核通过后更新。
+- 标题：`不只是背节气歌：古人用圭表量出二十四节气，5 分钟讲清由来`
+- 简介：841 字（v2 改动说明 + 资料链接 + 16 段章节时间 + 适合人群）
+- 分区/标签/创作声明/封面：沿用原稿件（知识 / 二十四节气等 / 含AI生成内容 / 原圆盘封面）
+- 更新后公开 API 校验：`code=0`、`state=0`、`duration=322`、标题与 841 字简介均已生效。
+- NAS 归档：`/Volumes/video/2026/二十四节气/二十四节气的由来/S02-jieqi-二十四节气的由来.mp4`（v2，22MB，sha256 与本地成片一致）；旧版保留为同目录 `S02-jieqi-二十四节气的由来-v1.mp4`（12MB）。

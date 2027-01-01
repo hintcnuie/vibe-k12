@@ -113,7 +113,7 @@ vibe-k12/
 │   ├── dong.json       # 「冬」字演变（竖版 3:4，69.7s，汉字/节气）
 │   ├── xue.json       # 「雪」字演变（竖版 3:4，70.3s，汉字/冬天，含落雪与接雪化水动画）
 │   ├── daxue.json     # 大雪节气 + 「兆」字演变（横版 16:9 · B站，97.4s，拓片贴图）
-│   ├── jieqi.json     # 二十四节气的由来（横版 16:9 · B站，192.7s，黄道圆盘 24 格动画，Index 童音 boy_hero；2026-12-21 圆盘重排）
+│   ├── jieqi.json     # 二十四节气的由来（横版 16:9 · B站，321.2s，16 屏；v2 加入圭表科普、3D 打印北京版圭表实物、北京真实影长刻度、Three.js 互动演示截帧动画与《太初历》时间轴；黄道圆盘 24 格动画，Index 童音 boy_hero；2027-01-02 v2 已更新 B 站 https://www.bilibili.com/video/BV19x1XzNEM7/）
 │   ├── dianci.json    # 电磁铁与电磁起重机（横版 16:9 · B站，~224s，通电吸起/断电掉落演示 + 拼装步骤，Index 童音 boy_hero）
 │   ├── dongzhi.json   # 冬至的故事（横版 16:9 · B站，219.9s，圆盘聚焦冬至 + 九九消寒图 81 瓣染色，Index 童音 boy_hero）
 │   ├── keju-wugong.json # 贡生有五种，也是科举正途，你知道吗？——科举与五贡（S07 第 1 期 · 横版 16:9 · B站，22 屏，淡蓝科技风（无横线）/ 生员基础与生员三等两屏 / 生员注册·县学与太学 / 阶梯 / 举人（左宗棠像）+ 进士 + 科举功名金字塔 / 五贡组成图 / 贡生缘起 + 五贡演变时间轴 / 正途异途 + 古文来源栏 + 片尾资料来源屏，IndexTTS news_f 新闻主播女声 + 人声通透滤镜）
@@ -167,7 +167,7 @@ vibe-k12/
 | `out/dong/S02-dong.mp4` | 「冬」字演变（汉字/节气 · 竖版 3:4 · 童趣主题 · 楷体→甲骨→金文→小篆） | 69.7s | `content/dong.json` |
 | `out/xue/S02-xue.mp4` | 「雪」字演变（汉字/冬天 · 竖版 3:4 · 童趣主题 · 落雪 + 接雪化水动画） | 70.3s | `content/xue.json` |
 | `out/daxue/S02-daxue.mp4` | 大雪节气 + 《江雪》+ 瑞雪民俗 + 「兆」字演变（横版 16:9 · B站 · 拓片贴图 + 封面插图漂浮） | 97.4s | `content/daxue.json` |
-| `out/jieqi/S02-jieqi.mp4` | 二十四节气的由来（横版 16:9 · B站 · 黄道圆盘 24 格动画 · 立春置顶+四季四象限底色 · 四等分/十二等分线统一 1.6px · Index TTS 真人童音 boy_hero · 节气歌竖排；2026-12-21 重渲 · 封面 `covers/jieqi/cover-bili-16x9.png`） | 192.7s | `content/jieqi.json` |
+| `out/jieqi/S02-jieqi.mp4` | 二十四节气的由来（横版 16:9 · B站 · **v2 圭表增补版** 16 屏 1394 字 321.2s · 在 v1 基础上新增：夏至/冬至正午影长、圭表=表+圭、3D 打印北京版圭表实物、北京真实刻度（夏至 23.64 / 秋分 66.90 / 冬至 159.36 mm）、Three.js 互动演示 360 帧动画（地球公转+24 节气+圭表影长，20fps 放 18s）、周公→《太初历》→一行→郭守敬三千年接力 · 保留黄道圆盘 24 格动画/节气分组/节气歌 · Index TTS 真人童音 boy_hero · 资料源 `guibiao-beijing-solar-terms`；2027-01-02 v2 已更新 B 站 https://www.bilibili.com/video/BV19x1XzNEM7/ · 封面 `covers/jieqi/cover-bili-16x9.png`） | 321.2s | `content/jieqi.json` |
 | `out/dianci/S06-dianci.mp4` | 电磁铁与电磁起重机（横版 16:9 · B站 · 通电吸起/断电掉落演示 · 五步拼装流程 · Index TTS 真人童音 boy_hero） | ~224s | `content/dianci.json` |
 | `english/unit5-weather/out/S04-unit5-weather.mp4` | 第五单元 Weather 课文跟读（人教五上 · 横版 16:9 · 课本页镜头跟随 + 英中字幕条 · Index 童音 · 语速 90%） | 294.2s | `english/unit5-weather/dialogue.json` |
 | `out/dongzhi/S02-dongzhi.mp4` | 冬至的故事（横版 16:9 · B站 · 节气圆盘聚焦冬至（立春置顶/四季色块/冬至左上 315°）· 张仲景与娇耳汤 · 九九消寒图 81 瓣逐日染色 · Index TTS 真人童音 boy_hero；2026-12-21 重渲 · 封面 `covers/dongzhi/cover-dial.png`） | 219.9s | `content/dongzhi.json` |
