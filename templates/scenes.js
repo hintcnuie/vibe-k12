@@ -325,7 +325,7 @@
       };
       const [hlx, hly] = pt(LR, fi >= 0 ? fi : 0);
 
-      const el = mk('div', 'tc', `
+      const el = mk('div', 'tc tc-circle', `
         <div class="tc-head">${p_.head || '黄道二十四节气圆盘'}</div>
         <div class="tc-dial">
           <svg class="tc-svg" viewBox="0 0 600 600">
@@ -605,7 +605,7 @@
     /* 09 补冬 */
     food(p_) {
       const cards = p_.items || [];
-      const el = mk('div', 'fd', `
+      const el = mk('div', 'fd' + (p_.tight ? ' tight' : ''), `
         <div class="fd-title">${p_.title || ''}</div>
         <div class="fd-cards">${cards.map(c => `
           <div class="fd-card">
@@ -4066,6 +4066,38 @@
           seal.style.opacity = (sp * .9).toFixed(3);
           seal.style.transform = `scale(${(1.25 - .25 * sp).toFixed(3)}) rotate(${(-7 + 7 * sp).toFixed(2)}deg)`;
           foot.style.opacity = eo(l, 2.55, .8).toFixed(3);
+        }
+      };
+    },
+
+    /* 24 圭表：Three.js 互动网页「播放公转」逐帧动画 */
+    guibiao_clip(p_) {
+      const N = p_.count || 360, FPS = p_.fps || 30;
+      let imgs = '';
+      for (let i = 0; i < N; i++) {
+        imgs += `<img class="${i === 0 ? 'on' : ''}" src="assets/clip/f_${String(i).padStart(4, '0')}.webp" alt="">`;
+      }
+      const el = mk('div', 'gbclip', `
+        <div class="gbc-head">${p_.head || '地球转一圈，影子走一年'}</div>
+        <div class="gbc-frame">${imgs}</div>
+        <div class="gbc-cap">${p_.caption || '左：地球公转与黄道 ｜ 右：北京正午圭表测影'}</div>`);
+      const nodes = [...el.querySelectorAll('.gbc-frame img')];
+      const head = el.querySelector('.gbc-head'), cap = el.querySelector('.gbc-cap');
+      const frame = el.querySelector('.gbc-frame');
+      let cur = 0;
+      return {
+        el, update(l) {
+          const idx = Math.min(N - 1, Math.max(0, Math.floor(l * FPS)));
+          if (idx !== cur) {
+            nodes[cur].classList.remove('on');
+            nodes[idx].classList.add('on');
+            cur = idx;
+          }
+          const pr = eo(l, 0, .7);
+          frame.style.opacity = pr.toFixed(3);
+          frame.style.transform = `translateY(${(1 - pr) * 18}px)`;
+          head.style.opacity = eo(l, 0, .55).toFixed(3);
+          cap.style.opacity = eo(l, .4, .7).toFixed(3);
         }
       };
     },
