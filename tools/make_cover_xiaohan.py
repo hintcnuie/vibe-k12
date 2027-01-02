@@ -23,7 +23,7 @@ def data_uri(path: Path, mime="image/png") -> str:
     return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode()
 
 
-DEER = data_uri(ROOT / "assets/xiaohan/images/cover-deer.png")
+SANHOU = data_uri(ROOT / "assets/xiaohan/images/cover-sanhou.png")
 
 HTML = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 *{{margin:0;padding:0;box-sizing:border-box}}
@@ -31,30 +31,30 @@ html,body{{width:1920px;height:1080px;overflow:hidden}}
 body{{font-family:{BASE_SANS}}}
 #stage{{position:absolute;inset:0;overflow:hidden;
   background:
-    radial-gradient(280px 280px at 4% 4%,rgba(255,197,61,.42) 0%,rgba(255,197,61,0) 70%),
-    radial-gradient(340px 340px at 99% 10%,rgba(46,139,240,.24) 0%,rgba(46,139,240,0) 72%),
-    radial-gradient(360px 360px at -2% 98%,rgba(22,199,154,.22) 0%,rgba(22,199,154,0) 72%),
-    radial-gradient(300px 300px at 98% 96%,rgba(255,91,91,.22) 0%,rgba(255,91,91,0) 72%),
-    linear-gradient(180deg,#FBF7EE 0%,#F3EADB 48%,#E9DDC8 100%);}}
-#stage::after{{content:"";position:absolute;inset:0;pointer-events:none;opacity:.75;
-  background-image:radial-gradient(rgba(96,76,48,.07) 2.6px,transparent 3px);background-size:76px 76px;}}
+    radial-gradient(420px 420px at 4% 2%,rgba(150,205,240,.52) 0%,rgba(150,205,240,0) 72%),
+    radial-gradient(500px 500px at 100% 8%,rgba(105,175,225,.40) 0%,rgba(105,175,225,0) 72%),
+    radial-gradient(500px 500px at -4% 100%,rgba(175,225,245,.58) 0%,rgba(175,225,245,0) 72%),
+    radial-gradient(460px 460px at 96% 100%,rgba(205,235,250,.68) 0%,rgba(205,235,250,0) 72%),
+    linear-gradient(180deg,#F7FCFF 0%,#E4F1FA 46%,#C9E2F1 100%);}}
+#stage::after{{content:"";position:absolute;inset:0;pointer-events:none;opacity:.70;
+  background-image:radial-gradient(rgba(255,255,255,.70) 2.8px,transparent 3.2px);background-size:76px 76px;}}
 .safe{{position:absolute;left:240px;top:0;width:1440px;height:1080px}}
 .txt{{position:absolute;left:74px;top:160px;width:660px}}
-.kicker{{font-size:27px;letter-spacing:.4em;color:#8A5A36;font-weight:700;margin-bottom:22px}}
+.kicker{{font-size:27px;letter-spacing:.4em;color:#4B7590;font-weight:700;margin-bottom:22px}}
 .title{{font-family:{BASE_SERIF};font-size:246px;line-height:1;letter-spacing:.08em;
-  color:#1D3448;font-weight:700;text-indent:.08em}}
+  color:#16364D;font-weight:700;text-indent:.08em}}
 .rule{{width:230px;height:6px;margin:32px 0 26px;border-radius:4px;
-  background:linear-gradient(90deg,#FFC53D,#FF7A59,#2E8BF0)}}
-.sub{{font-family:{BASE_SERIF};font-size:58px;line-height:1.35;color:#3E5466;letter-spacing:.06em}}
+  background:linear-gradient(90deg,#7EC8E8,#3A8FC7,#DDF4FF)}}
+.sub{{font-family:{BASE_SERIF};font-size:58px;line-height:1.35;color:#34546A;letter-spacing:.06em}}
 .tags{{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}}
-.tag{{display:inline-block;border-radius:999px;background:#fff;border:3px solid rgba(46,139,240,.42);
-  color:#236FA8;letter-spacing:.08em;padding:12px 24px;font-size:25px;font-weight:600}}
-.tag.red{{color:#B6472E;border-color:rgba(255,91,91,.45)}}
-.tag.green{{color:#0E8A6B;border-color:rgba(22,199,154,.5)}}
-.corner{{position:absolute;left:74px;bottom:58px;font-size:23px;letter-spacing:.18em;color:#81725E}}
+.tag{{display:inline-block;border-radius:999px;background:#fff;border:3px solid rgba(52,143,196,.46);
+  color:#2B79A8;letter-spacing:.08em;padding:12px 24px;font-size:25px;font-weight:600}}
+.tag.red{{color:#B6472E;border-color:rgba(228,87,61,.45)}}
+.tag.green{{color:#147C84;border-color:rgba(68,170,180,.5)}}
+.corner{{position:absolute;left:74px;bottom:58px;font-size:23px;letter-spacing:.18em;color:#5D7C8E}}
 .card{{position:absolute;left:744px;top:132px;width:620px;height:800px;border-radius:38px;
-  background:#E8DDC9;border:10px solid #fff;overflow:hidden;transform:rotate(1.8deg);
-  box-shadow:0 28px 64px rgba(72,54,30,.22);z-index:1}}
+  background:#DDECF6;border:10px solid #fff;overflow:hidden;transform:rotate(1.8deg);
+  box-shadow:0 28px 64px rgba(20,60,90,.24);z-index:1}}
 .card img{{width:100%;height:100%;object-fit:cover;object-position:50% 48%;display:block}}
 .badge{{position:absolute;z-index:3;left:700px;top:106px;transform:rotate(-4deg);background:#E4573D;color:#fff;
   font-size:26px;font-weight:800;padding:12px 24px;border-radius:14px;letter-spacing:.08em;
@@ -68,7 +68,7 @@ body{{font-family:{BASE_SANS}}}
     <div class="tags"><span class="tag">黄经 285°</span><span class="tag red">「寒」字的来历</span><span class="tag green">圭表测影</span></div>
   </div>
   <div class="badge">天文 · 汉字 · 腊八</div>
-  <div class="card"><img src="{DEER}"></div>
+  <div class="card"><img src="{SANHOU}"></div>
   <div class="corner">二十四节气 · 小寒｜炉火与腊八粥，等春天</div>
 </div></div></body></html>"""
 

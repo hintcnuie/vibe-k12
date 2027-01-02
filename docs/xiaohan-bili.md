@@ -11,7 +11,7 @@
 | 类型 | 自制 |
 | 创作声明 | 含AI生成内容（配音为本地 IndexTTS 合成，画面与讲解由 AI 辅助制作） |
 | 标签（10 个） | 二十四节气、小寒、圭表、天文科普、传统文化、元稹、腊八粥、节气、科普、知识 |
-| 封面 | `covers/xiaohan/cover-bili-16x9.png`（1920×1080，620,885B，md5 `0dbf4c8f7708a283001b1531cb88de8f`）；4:3 预览 `covers/xiaohan/preview-4x3.png`；B 站上传若只收 JPG，用同图转 JPG |
+| 封面 | `covers/xiaohan/cover-bili-16x9.png`（1920×1080，1,236,412B，md5 `6fe7dc7ee7169a7fd46dc8701efb364f`）；4:3 预览 `covers/xiaohan/preview-4x3.png`；冰蓝雪景底色，右侧插图改为小寒三候（雁北乡/鹊始巢/雉始雊）与腊八粥动画风插画；B 站上传若只收 JPG，用同图转 JPG |
 | 成片 | `out/xiaohan/S99-xiaohan.mp4`（1920×1080 · 30fps · H.264 High + AAC 44.1kHz 2ch · 289.30s = 4:49 · 20,321,535B，faststart；sha256 `d7b06357584e972119d508085597689579230829dfc5bec7e86cd07c55ef974d`，md5 `7adeba28738d9df0baea166ece0284e2`） |
 | 字幕 | 画面已烧录字幕，不上传外挂字幕 |
 
