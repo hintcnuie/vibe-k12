@@ -5,7 +5,7 @@
 - 联系表：`out/xiaohan/sheet.jpg`；对话稿：`docs/xiaohan-dialogue.md`；B 站资料：`docs/xiaohan-bili.md`
 - 封面：`covers/xiaohan/cover-bili-16x9.png`（1920×1080，16:9，冰蓝雪景配色 + 小寒三候/腊八粥动画风插画 `assets/xiaohan/images/cover-sanhou.png`）、`covers/xiaohan/preview-4x3.png`
 - 资料源：用户提供的 9 张节气资料图（`assets/xiaohan/src/`）＋ 圭表资料 `/Users/think/Documents-Local/dev/guibiao-beijing-solar-terms`（`圭表与二十四节气-ThreeJS互动演示.html`，在线：https://www.zwchen.com/guibiao/ ）
-- 发布状态：**待人工审核**；审核通过后再更新 B 站（封面、标题、简介、章节时间已备好）
+- 发布状态：**已投稿，B 站审核中**（2027-01-02 11:54，BV1XcmTzrEAn：上传与 360P～1080P 转码完成，稿件审核中）
 - GitHub issue：见本次提交末尾 `Refs #N`
 
 ## 15 屏结构
