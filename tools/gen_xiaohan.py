@@ -35,18 +35,14 @@ cfg = {
         "duration_factor": 1.0,
     },
     "scenes": [
-        # 01 封面
+        # 01 封面（首屏直接展示新版 16:9 封面图）
         {
             "template": "cover",
             "pad": 1.2,
             "narration": "隆冬时节，梅花开了。一年里最冷的日子到了。今天认识二十四节气里的第二十三个节气——小寒。",
             "props": {
-                "kicker": "二十四节气 · 冬",
-                "title": "小寒",
-                "sub": "小寒连大吕，欢鹊垒新巢",
-                "corner": "天文 · 汉字 · 民俗",
-                "art": "assets/images/cover-deer.png",
-                "artStyle": "height:69%;bottom:13%;",
+                "full": "assets/images/cover-bili-16x9.png",
+                "hideSub": True,
             },
         },
         # 02 小寒的时间与含义
@@ -271,6 +267,28 @@ def main():
     out.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     total = sum(len(s.get("narration", "")) for s in cfg["scenes"])
     print(f"✔ {out}  {len(cfg['scenes'])} 屏 / {total} 字")
+
+    # 抖音竖版：同一套配音与时间轴，1080×1920 原生竖屏（meta.layout=douyin），首屏换用 9:16 封面
+    dy = json.loads(json.dumps(cfg))
+    dy["meta"].update({
+        "id": "xiaohan-dy",
+        "title": "小寒（抖音竖版）",
+        "subtitle": "小寒连大吕 · 欢鹊垒新巢",
+        "width": 1080,
+        "height": 1920,
+        "layout": "douyin",
+        "base_id": "xiaohan",
+    })
+    dy["scenes"][0]["props"] = {
+        "full": "assets/images/cover-douyin-9x16.png",
+        "hideSub": True,
+    }
+    # 竖屏引文不放左侧梅枝图，给八列诗句留出完整宽度
+    dy["scenes"][8]["props"].pop("img", None)
+    dy["scenes"][8]["props"].pop("imgCap", None)
+    out_dy = ROOT / "content" / "xiaohan-dy.json"
+    out_dy.write_text(json.dumps(dy, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"✔ {out_dy}  {len(dy['scenes'])} 屏 / {total} 字")
 
 
 if __name__ == "__main__":

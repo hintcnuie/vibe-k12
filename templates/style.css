@@ -62,6 +62,11 @@ body{ -webkit-font-smoothing:antialiased; }
 .cv-seal{position:absolute;right:16%;top:26%;}
 .cv-corner{position:absolute;left:9%;bottom:12%;font-family:var(--sans);
   font-size:20px;letter-spacing:.24em;color:var(--mute);}
+/* 整图封面：首屏直接展示平台封面图（16:9 横版 / 9:16 竖版） */
+.cover.full{padding:0;display:block;}
+.cover.full .cv-full{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;display:block;}
+
 /* 封面配图：横版右侧插图，文字块左移 */
 .cover.has-art{align-items:flex-start;justify-content:center;padding-left:9%;padding-right:46%;}
 .cv-art{position:absolute;right:5%;bottom:7%;height:76%;border-radius:30px;
@@ -1081,6 +1086,14 @@ body.douyin .cv-rule{margin:56px 0 44px;}
 body.douyin .cv-sub{font-size:38px;letter-spacing:.2em;}
 body.douyin .cv-corner{font-size:23px;left:8%;bottom:7%;}
 body.douyin .cv-seal{right:9%;top:19%;font-size:34px;padding:18px 10px;}
+/* 抖音竖版首屏：9:16 整图封面铺满 1080×1920（字幕已按 hideSub 关闭） */
+body.douyin .cover.full{position:fixed;left:0;top:0;width:1080px;height:1920px;z-index:2;}
+body.douyin .cover.full .cv-full{width:1080px;height:1920px;object-fit:cover;}
+/* 抖音竖版圭表动画：16:9 帧盒缩进 1080 宽内，标题/说明上下居中 */
+body.douyin .gbclip{padding-top:0;justify-content:center;}
+body.douyin .gbclip .gbc-head{font-size:42px;margin-bottom:18px;padding:0 40px;}
+body.douyin .gbc-frame{width:1000px;height:562px;border-radius:22px;}
+body.douyin .gbc-cap{font-size:22px;line-height:1.4;margin-top:12px;padding:6px 18px;max-width:980px;text-align:center;}
 
 body.douyin .st-l1{font-size:82px;}
 body.douyin .st-l2{font-size:106px;margin-top:22px;}

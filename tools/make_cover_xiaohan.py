@@ -99,3 +99,8 @@ if __name__ == "__main__":
     bili = ROOT / "covers/xiaohan/cover-bili-16x9.png"
     shoot(HTML, bili, 1920, 1080)
     preview_4x3(bili, ROOT / "covers/xiaohan/preview-4x3.png")
+    # 供成片首屏整图封面使用（engine/build.py 会把 assets/<id> 复制到 out/<id>/assets）
+    asset = ROOT / "assets/xiaohan/images/cover-bili-16x9.png"
+    asset.parent.mkdir(parents=True, exist_ok=True)
+    asset.write_bytes(bili.read_bytes())
+    print("✔", asset)

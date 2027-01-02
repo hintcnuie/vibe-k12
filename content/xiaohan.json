@@ -23,12 +23,8 @@
       "pad": 1.2,
       "narration": "隆冬时节，梅花开了。一年里最冷的日子到了。今天认识二十四节气里的第二十三个节气——小寒。",
       "props": {
-        "kicker": "二十四节气 · 冬",
-        "title": "小寒",
-        "sub": "小寒连大吕，欢鹊垒新巢",
-        "corner": "天文 · 汉字 · 民俗",
-        "art": "assets/images/cover-deer.png",
-        "artStyle": "height:69%;bottom:13%;"
+        "full": "assets/images/cover-bili-16x9.png",
+        "hideSub": true
       }
     },
     {

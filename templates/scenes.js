@@ -135,6 +135,10 @@
 
     /* 01 封面 */
     cover(p_) {
+      if (p_.full) {
+        const el = mk('div', 'cover full', `<img class="cv-full" src="${p_.full}" alt="">`);
+        return { el, update() {} };
+      }
       const multi = (p_.title || '').includes('<br>') ? ' cv-multi' : '';
       const el = mk('div', 'cover' + (p_.art ? ' has-art' : ''), `
         ${p_.art ? `<img class="cv-art" src="${p_.art}" alt=""${p_.artStyle ? ` style="${p_.artStyle}"` : ''}>` : ''}
